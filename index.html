@@ -13,9 +13,20 @@
 <meta property="og:image" content="https://shellschool.net/assets/icon-512.png">
 <meta property="og:url" content="https://shellschool.net">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before first paint to avoid a flash of the wrong theme */
+  (function(){
+    try{
+      var saved = localStorage.getItem('ss-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    }catch(e){}
+  })();
+</script>
 <style>
   :root{
     --surface:#0A0E0C;
@@ -30,6 +41,16 @@
     --display:'Space Grotesk',sans-serif;
     --mono:'JetBrains Mono',monospace;
     --body:'Inter',sans-serif;
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  html[data-theme="light"]{
+    --surface:#FFFFFF;
+    --surface-raised:#F3F6F5;
+    --border:#E2E8E6;
+    --ink:#0A0E0C;
+    --ink-muted:#5B6866;
+    --brand-green:#19B566;
+    --brand-blue:#0E96D1;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -41,17 +62,30 @@
     font-size:16px;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
+    transition:background-color .35s var(--ease), color .35s var(--ease);
   }
   a{color:inherit;text-decoration:none;}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
 
-  /* subtle dot-grid backdrop, echoing the Cover component pattern */
+  *, *::before, *::after{
+    border-color:inherit;
+  }
+  header, .how-card, .catalog-item, .catalog-panel-inner, .mini-card, .cta-band, footer, .btn-secondary, .eyebrow, .module-row, .theme-toggle, .filter-tab, .search-box{
+    transition:background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+    html{scroll-behavior:auto;}
+  }
+
   .bg-grid{
     position:fixed;inset:0;z-index:-1;
     background-image:radial-gradient(var(--border) 1px, transparent 1px);
     background-size:28px 28px;
     opacity:.35;
     mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 85%);
+    transition:background-image .3s var(--ease);
   }
 
   header{
@@ -71,6 +105,24 @@
     padding:9px 18px;border-radius:var(--radius-pill);
     font-weight:600;font-size:14px;
   }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(52,226,122,.25);}
+
+  .theme-toggle{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--surface-raised);border:1px solid var(--border);
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;flex-shrink:0;
+    position:relative;
+  }
+  .theme-toggle:hover{border-color:var(--brand-blue);transform:translateY(-1px);}
+  .theme-toggle svg{position:absolute;width:18px;height:18px;transition:opacity .25s var(--ease), transform .4s var(--ease);}
+  .theme-toggle .icon-sun{color:var(--brand-blue);opacity:0;transform:rotate(-60deg) scale(.6);}
+  .theme-toggle .icon-moon{color:var(--brand-blue);opacity:1;transform:rotate(0) scale(1);}
+  html[data-theme="light"] .theme-toggle .icon-sun{opacity:1;transform:rotate(0) scale(1);}
+  html[data-theme="light"] .theme-toggle .icon-moon{opacity:0;transform:rotate(60deg) scale(.6);}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease), transform .6s var(--ease);}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
 
   .hero{padding:96px 0 72px;text-align:center;}
   .eyebrow{
@@ -80,7 +132,11 @@
     padding:6px 14px;border-radius:var(--radius-pill);
     margin-bottom:28px;
   }
-  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--brand-green);}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--brand-green);animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:.4;transform:scale(.7);}
+  }
   h1{
     font-family:var(--display);font-weight:700;
     font-size:clamp(36px,6vw,64px);line-height:1.08;
@@ -96,10 +152,11 @@
     display:inline-flex;align-items:center;gap:8px;
     padding:13px 26px;border-radius:var(--radius-pill);
     font-weight:600;font-size:15px;border:1px solid transparent;
-    transition:transform .15s, border-color .15s;
+    transition:transform .15s, border-color .15s, box-shadow .15s;
   }
-  .btn:hover{transform:translateY(-1px);}
+  .btn:hover{transform:translateY(-2px);}
   .btn-primary{background:var(--brand-green);color:var(--surface);}
+  .btn-primary:hover{box-shadow:0 10px 24px rgba(52,226,122,.25);}
   .btn-secondary{background:transparent;color:var(--ink);border-color:var(--border);}
   .btn-secondary:hover{border-color:var(--brand-blue);}
 
@@ -117,33 +174,91 @@
     background:var(--surface-raised);border:1px solid var(--border);
     border-radius:var(--radius-md);padding:28px;
   }
+  .how-card:hover{transform:translateY(-3px);border-color:var(--brand-blue);}
   .how-card .num{font-family:var(--mono);color:var(--brand-blue);font-size:13px;margin-bottom:12px;display:block;}
   .how-card h3{font-family:var(--display);font-size:18px;margin:0 0 8px;}
   .how-card p{color:var(--ink-muted);font-size:14px;margin:0;}
 
-  .tier-label{
-    display:flex;align-items:center;gap:12px;margin:0 0 24px;
+  /* ---- Catalog (module directory) ---- */
+  .catalog-controls{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    flex-wrap:wrap;margin-bottom:28px;
   }
+  .filter-tabs{display:flex;gap:8px;background:var(--surface-raised);border:1px solid var(--border);padding:4px;border-radius:var(--radius-pill);}
+  .filter-tab{
+    font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink-muted);
+    padding:7px 16px;border-radius:var(--radius-pill);cursor:pointer;border:none;background:transparent;
+  }
+  .filter-tab.active{background:var(--brand-green);color:var(--surface);}
+  .search-box{
+    position:relative;flex:1;max-width:280px;min-width:200px;
+  }
+  .search-box input{
+    width:100%;padding:10px 14px 10px 36px;border-radius:var(--radius-pill);
+    background:var(--surface-raised);border:1px solid var(--border);color:var(--ink);
+    font-family:var(--body);font-size:13px;outline:none;
+  }
+  .search-box input:focus{border-color:var(--brand-blue);}
+  .search-box input::placeholder{color:var(--ink-muted);}
+  .search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--ink-muted);pointer-events:none;}
+
+  .tier-label{display:flex;align-items:center;gap:12px;margin:36px 0 16px;}
   .tier-label span{font-family:var(--mono);font-size:13px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;}
   .tier-label .line{height:1px;background:var(--border);flex:1;}
+  .tier-label:first-of-type{margin-top:0;}
 
-  .track-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:48px;}
-  .track-card{
+  .catalog-item{
     background:var(--surface-raised);border:1px solid var(--border);
-    border-radius:var(--radius-md);padding:22px;
-    display:flex;flex-direction:column;gap:10px;
-    transition:border-color .15s;
+    border-radius:var(--radius-md);margin-bottom:12px;overflow:hidden;
   }
-  .track-card:hover{border-color:var(--brand-green);}
-  .track-top{display:flex;align-items:center;justify-content:space-between;}
-  .track-card h4{font-family:var(--display);font-size:16px;margin:0;}
+  .catalog-item:hover{border-color:var(--brand-green);}
+  .catalog-item.no-match{display:none;}
+  .catalog-head{
+    width:100%;display:flex;align-items:center;gap:18px;
+    padding:20px 22px;background:transparent;border:none;cursor:pointer;
+    text-align:left;color:var(--ink);font-family:var(--body);
+  }
+  .catalog-index{
+    font-family:var(--mono);font-size:13px;color:var(--brand-blue);
+    width:28px;flex-shrink:0;
+  }
+  .catalog-titles{flex:1;min-width:0;}
+  .catalog-titles h4{font-family:var(--display);font-size:16px;margin:0 0 4px;}
+  .catalog-titles p{color:var(--ink-muted);font-size:13px;margin:0;}
+  .catalog-meta{display:flex;align-items:center;gap:10px;flex-shrink:0;}
   .track-badge{
     font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:var(--radius-pill);
     background:rgba(52,226,122,.12);color:var(--brand-green);white-space:nowrap;
   }
   .track-badge.optional{background:rgba(79,195,247,.12);color:var(--brand-blue);}
-  .track-card p{color:var(--ink-muted);font-size:13px;margin:0;}
-  .track-meta{font-family:var(--mono);font-size:12px;color:var(--ink-muted);}
+  .catalog-count{font-family:var(--mono);font-size:12px;color:var(--ink-muted);white-space:nowrap;}
+  .chevron{width:16px;height:16px;color:var(--ink-muted);transition:transform .3s var(--ease);flex-shrink:0;}
+  .catalog-item.open .chevron{transform:rotate(180deg);}
+
+  .catalog-panel{
+    display:grid;grid-template-rows:0fr;
+    transition:grid-template-rows .35s var(--ease);
+  }
+  .catalog-item.open .catalog-panel{grid-template-rows:1fr;}
+  .catalog-panel-inner{overflow:hidden;}
+  .module-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    padding:0 22px 20px;
+  }
+  .module-row{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px;border-radius:var(--radius-sm);
+    font-size:13px;
+  }
+  .module-row:hover{background:var(--surface);}
+  .module-row.no-match{display:none;}
+  .module-num{font-family:var(--mono);font-size:11px;color:var(--brand-blue);width:22px;flex-shrink:0;}
+  .module-name{flex:1;color:var(--ink);}
+  .module-labs{font-family:var(--mono);font-size:11px;color:var(--ink-muted);white-space:nowrap;}
+  mark{background:rgba(52,226,122,.3);color:var(--ink);border-radius:3px;padding:0 1px;}
+
+  .catalog-empty{display:none;text-align:center;color:var(--ink-muted);padding:40px 0;font-size:14px;}
+  .catalog-empty.show{display:block;}
 
   .optional-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
   .mini-card{
@@ -166,18 +281,22 @@
     display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
   }
   footer .brand{font-size:15px;}
-  footer .links{display:flex;gap:24px;}
+  footer .links{display:flex;gap:24px;flex-wrap:wrap;}
   footer .links a{color:var(--ink-muted);font-size:13px;}
   footer .links a:hover{color:var(--ink);}
   .copyright{color:var(--ink-muted);font-size:12px;width:100%;text-align:center;margin-top:24px;}
 
   @media (max-width:860px){
-    .how-grid,.track-grid{grid-template-columns:1fr 1fr;}
+    .how-grid{grid-template-columns:1fr 1fr;}
     .optional-grid{grid-template-columns:1fr 1fr;}
-    nav{display:none;}
+    .module-grid{grid-template-columns:1fr;}
+    nav a:not(.nav-cta){display:none;}
+    .catalog-controls{flex-direction:column;align-items:stretch;}
+    .search-box{max-width:none;}
   }
   @media (max-width:560px){
-    .how-grid,.track-grid,.optional-grid{grid-template-columns:1fr;}
+    .how-grid,.optional-grid{grid-template-columns:1fr;}
+    .catalog-meta .catalog-count{display:none;}
   }
 </style>
 </head>
@@ -194,10 +313,14 @@
       <a href="#how-it-works">How it works</a>
       <a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener" class="nav-cta">Watch builds</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
     </nav>
   </header>
 
-  <section class="hero">
+  <section class="hero reveal">
     <span class="eyebrow"><span class="dot"></span>Early build — tracks launching on a rolling basis</span>
     <h1>Learn hacking<br><span class="accent">in your browser.</span></h1>
     <p class="lede">Shell School is a free, hands-on cybersecurity platform. No VM, no install — every lab is a realistic, interactive simulation of the tools professionals actually use.</p>
@@ -208,23 +331,23 @@
   </section>
 
   <section id="how-it-works">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="kicker">How it works</span>
       <h2>Every lab runs where you already are</h2>
       <p>No lab rentals, no VPN, no snapshots to reset. Open a module and you're straight into the console.</p>
     </div>
     <div class="how-grid">
-      <div class="how-card">
+      <div class="how-card reveal">
         <span class="num">01</span>
         <h3>Pick a track</h3>
         <p>Each security domain is its own open-source repo — foundations, web, network, cloud, AD, and more.</p>
       </div>
-      <div class="how-card">
+      <div class="how-card reveal">
         <span class="num">02</span>
         <h3>Run the simulation</h3>
         <p>Every module ships an interactive browser recreation — a terminal, a proxy suite, a target desktop — built for that topic.</p>
       </div>
-      <div class="how-card">
+      <div class="how-card reveal">
         <span class="num">03</span>
         <h3>Build real skill</h3>
         <p>Labs are mapped to OWASP, MITRE ATT&amp;CK and NIST so what you practice lines up with what the industry tests for.</p>
@@ -233,84 +356,30 @@
   </section>
 
   <section id="tracks">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="kicker">Curriculum</span>
-      <h2>26 tracks, one per security domain</h2>
-      <p>Core tracks form the main offensive-security path. Specialist tracks go deep on a single area once the core is live.</p>
+      <h2>25 tracks, 349 modules, one catalog</h2>
+      <p>Every security domain, broken down module by module. Core tracks form the main offensive-security path; specialist tracks go deep on a single area.</p>
     </div>
 
-    <div class="tier-label"><span>Core path</span><div class="line"></div></div>
-    <div class="track-grid">
-      <div class="track-card">
-        <div class="track-top"><h4>Foundations</h4><span class="track-badge">Core</span></div>
-        <p>Computers, Linux &amp; Windows, networking, web basics, crypto, and the frameworks every other track builds on.</p>
-        <span class="track-meta">32 modules</span>
+    <div class="catalog-controls reveal">
+      <div class="filter-tabs" role="tablist" aria-label="Filter tracks">
+        <button class="filter-tab active" data-filter="all" type="button">All tracks</button>
+        <button class="filter-tab" data-filter="core" type="button">Core</button>
+        <button class="filter-tab" data-filter="optional" type="button">Specialist</button>
       </div>
-      <div class="track-card">
-        <div class="track-top"><h4>Web Application Security</h4><span class="track-badge">Core</span></div>
-        <p>Auth, injection, SSRF, XXE, request smuggling, and the full OWASP-style exploitation path.</p>
-        <span class="track-meta">23 modules</span>
-      </div>
-      <div class="track-card">
-        <div class="track-top"><h4>Network Security</h4><span class="track-badge">Core</span></div>
-        <p>Scanning, enumeration, exploitation, pivoting, and reporting against a simulated network.</p>
-        <span class="track-meta">17 modules</span>
-      </div>
-      <div class="track-card">
-        <div class="track-top"><h4>Active Directory</h4><span class="track-badge">Core</span></div>
-        <p>Kerberoasting, NTLM relay, ACL abuse, AD CS, and domain dominance — the full AD attack path.</p>
-        <span class="track-meta">18 modules</span>
-      </div>
-      <div class="track-card">
-        <div class="track-top"><h4>Cloud Security</h4><span class="track-badge">Core</span></div>
-        <p>AWS, Azure and GCP enumeration and privilege escalation, plus multi-cloud tooling and IR.</p>
-        <span class="track-meta">17 modules</span>
-      </div>
-      <div class="track-card">
-        <div class="track-top"><h4>API Security</h4><span class="track-badge">Core</span></div>
-        <p>BOLA, broken auth, GraphQL, JWT/OAuth attacks, and the OWASP API Top 10 end to end.</p>
-        <span class="track-meta">17 modules</span>
-      </div>
-      <div class="track-card">
-        <div class="track-top"><h4>AI / LLM Security</h4><span class="track-badge">Core</span></div>
-        <p>Prompt injection, jailbreaks, RAG attacks, MCP and agent privilege escalation.</p>
-        <span class="track-meta">12 modules</span>
-      </div>
-      <div class="track-card">
-        <div class="track-top"><h4>Privilege Escalation</h4><span class="track-badge">Core</span></div>
-        <p>Linux and Windows local escalation paths, from SUID abuse to kernel and driver exploits.</p>
-        <span class="track-meta">14 modules</span>
-      </div>
-      <div class="track-card">
-        <div class="track-top"><h4>Red Teaming</h4><span class="track-badge">Core</span></div>
-        <p>Operation planning, C2, evasion, lateral movement, and purple-team reporting.</p>
-        <span class="track-meta">16 modules</span>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="moduleSearch" placeholder="Search 349 modules (e.g. Kerberoasting, SSRF, JWT)...">
       </div>
     </div>
 
-    <div class="tier-label"><span>Specialist tracks</span><div class="line"></div></div>
-    <div class="optional-grid">
-      <div class="mini-card"><span class="name">Android Security</span><span class="meta">14 modules</span></div>
-      <div class="mini-card"><span class="name">iOS Security</span><span class="meta">11 modules</span></div>
-      <div class="mini-card"><span class="name">Thick Client</span><span class="meta">10 modules</span></div>
-      <div class="mini-card"><span class="name">Thin Client / VDI</span><span class="meta">7 modules</span></div>
-      <div class="mini-card"><span class="name">Containers &amp; Kubernetes</span><span class="meta">12 modules</span></div>
-      <div class="mini-card"><span class="name">Wireless</span><span class="meta">10 modules</span></div>
-      <div class="mini-card"><span class="name">IoT</span><span class="meta">11 modules</span></div>
-      <div class="mini-card"><span class="name">Firmware</span><span class="meta">10 modules</span></div>
-      <div class="mini-card"><span class="name">Reverse Engineering</span><span class="meta">13 modules</span></div>
-      <div class="mini-card"><span class="name">Binary Exploitation</span><span class="meta">14 modules</span></div>
-      <div class="mini-card"><span class="name">Malware Analysis</span><span class="meta">13 modules</span></div>
-      <div class="mini-card"><span class="name">DFIR</span><span class="meta">15 modules</span></div>
-      <div class="mini-card"><span class="name">Detection Engineering</span><span class="meta">13 modules</span></div>
-      <div class="mini-card"><span class="name">OSINT</span><span class="meta">13 modules</span></div>
-      <div class="mini-card"><span class="name">Threat Intelligence</span><span class="meta">10 modules</span></div>
-      <div class="mini-card"><span class="name">Darknet &amp; OPSEC</span><span class="meta">7 modules</span></div>
-    </div>
+    <div id="catalogRoot"></div>
+    <p class="catalog-empty" id="catalogEmpty">No modules match your search.</p>
   </section>
 
   <section>
-    <div class="cta-band">
+    <div class="cta-band reveal">
       <h2>Tracks publish as they're built</h2>
       <p>Star the org on GitHub to get notified the moment Foundations goes live, or follow along as each module gets built on YouTube.</p>
       <div class="cta-row">
@@ -334,6 +403,162 @@
     <div class="copyright">&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only — all targets are fictional.</div>
   </footer>
 </div>
+
+<script>
+(function(){
+  // ---- Theme toggle ----
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme') || 'dark';
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('ss-theme', next); }catch(e){}
+  });
+
+  // ---- Scroll reveal ----
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry, i){
+        if(entry.isIntersecting){
+          entry.target.style.transitionDelay = (i % 6) * 60 + 'ms';
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.1, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  // ---- Module catalog ----
+  var catalogRoot = document.getElementById('catalogRoot');
+  var catalogEmpty = document.getElementById('catalogEmpty');
+  var searchInput = document.getElementById('moduleSearch');
+  var filterTabs = document.querySelectorAll('.filter-tab');
+  var currentFilter = 'all';
+  var data = null;
+
+  function esc(s){
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function highlight(text, q){
+    if(!q) return esc(text);
+    var idx = text.toLowerCase().indexOf(q.toLowerCase());
+    if(idx === -1) return esc(text);
+    return esc(text.slice(0,idx)) + '<mark>' + esc(text.slice(idx,idx+q.length)) + '</mark>' + esc(text.slice(idx+q.length));
+  }
+
+  fetch('/assets/modules.json').then(function(r){ return r.json(); }).then(function(json){
+    data = json;
+    render();
+  }).catch(function(){
+    catalogRoot.innerHTML = '<p style="color:var(--ink-muted);text-align:center;">Could not load the module catalog — browse it directly on <a href="https://github.com/shellschool" target="_blank" rel="noopener" style="color:var(--brand-blue);">GitHub</a>.</p>';
+  });
+
+  function render(){
+    var order = Object.keys(data);
+    var core = order.filter(function(k){ return data[k].tier === 'core'; });
+    var optional = order.filter(function(k){ return data[k].tier === 'optional'; });
+
+    var html = '';
+    html += '<div class="tier-label"><span>Core path</span><div class="line"></div></div>';
+    core.forEach(function(key, i){ html += renderItem(key, data[key], i+1); });
+    html += '<div class="tier-label"><span>Specialist tracks</span><div class="line"></div></div>';
+    optional.forEach(function(key, i){ html += renderItem(key, data[key], core.length + i + 1); });
+
+    catalogRoot.innerHTML = html;
+
+    catalogRoot.querySelectorAll('.catalog-head').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var item = btn.closest('.catalog-item');
+        var isOpen = item.classList.contains('open');
+        item.classList.toggle('open', !isOpen);
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    });
+
+    applyFilters();
+  }
+
+  function renderItem(key, track, index){
+    var num = String(index).padStart(2,'0');
+    var badgeClass = track.tier === 'core' ? 'track-badge' : 'track-badge optional';
+    var badgeLabel = track.tier === 'core' ? 'Core' : 'Specialist';
+    var modulesHtml = track.modules.map(function(m, i){
+      return '<div class="module-row" data-name="' + esc(m.n.toLowerCase()) + '">' +
+        '<span class="module-num">' + String(i+1).padStart(2,'0') + '</span>' +
+        '<span class="module-name" data-raw="' + esc(m.n) + '">' + esc(m.n) + '</span>' +
+        '<span class="module-labs">' + m.labs + ' labs</span>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="catalog-item" data-tier="' + track.tier + '" data-track="' + esc(track.name.toLowerCase()) + '">' +
+      '<button class="catalog-head" aria-expanded="false">' +
+        '<span class="catalog-index">' + num + '</span>' +
+        '<div class="catalog-titles"><h4>' + esc(track.name) + '</h4><p>' + esc(track.description) + '</p></div>' +
+        '<div class="catalog-meta">' +
+          '<span class="catalog-count">' + track.modules.length + ' modules</span>' +
+          '<span class="' + badgeClass + '">' + badgeLabel + '</span>' +
+        '</div>' +
+        '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>' +
+      '</button>' +
+      '<div class="catalog-panel"><div class="catalog-panel-inner"><div class="module-grid">' + modulesHtml + '</div></div></div>' +
+    '</div>';
+  }
+
+  function applyFilters(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var items = catalogRoot.querySelectorAll('.catalog-item');
+    var visibleCount = 0;
+
+    items.forEach(function(item){
+      var tier = item.getAttribute('data-tier');
+      var tierMatch = currentFilter === 'all' || currentFilter === tier;
+
+      var rows = item.querySelectorAll('.module-row');
+      var anyRowMatch = false;
+      var trackNameMatch = !q || item.getAttribute('data-track').indexOf(q) !== -1;
+
+      rows.forEach(function(row){
+        var name = row.getAttribute('data-name');
+        var rowMatch = !q || name.indexOf(q) !== -1;
+        if(rowMatch) anyRowMatch = true;
+        row.classList.toggle('no-match', !rowMatch && !trackNameMatch);
+        var nameEl = row.querySelector('.module-name');
+        var raw = nameEl.getAttribute('data-raw');
+        nameEl.innerHTML = (q && rowMatch) ? highlight(raw, q) : esc(raw);
+      });
+
+      var searchMatch = !q || anyRowMatch || trackNameMatch;
+      var show = tierMatch && searchMatch;
+      item.classList.toggle('no-match', !show);
+      if(show) visibleCount++;
+
+      if(q && show && (anyRowMatch || trackNameMatch)){
+        item.classList.add('open');
+      } else if(!q){
+        item.classList.remove('open');
+      }
+    });
+
+    catalogEmpty.classList.toggle('show', visibleCount === 0);
+  }
+
+  filterTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      filterTabs.forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      currentFilter = tab.getAttribute('data-filter');
+      applyFilters();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilters);
+})();
+</script>
 
 </body>
 </html>
