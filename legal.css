@@ -38,14 +38,15 @@ a:hover{text-decoration:underline;}
 
 header{
   display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;row-gap:12px;
   padding:28px 0;
   border-bottom:1px solid var(--border);
 }
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;flex-shrink:0;}
 .brand .glyph{color:var(--brand-blue);}
 .brand .school{color:var(--brand-green);}
-nav{display:flex;gap:28px;align-items:center;}
-nav a{color:var(--ink-muted);font-size:14px;font-weight:500;transition:color .15s;}
+nav{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;}
+nav a{color:var(--ink-muted);font-size:14px;font-weight:500;transition:color .15s;white-space:nowrap;}
 nav a:hover{color:var(--ink);text-decoration:none;}
 
 .doc{max-width:760px;margin:0 auto;padding:40px 0 96px;}
@@ -77,6 +78,12 @@ footer .links a{color:var(--ink-muted);font-size:13px;}
 footer .links a:hover{color:var(--ink);}
 .copyright{color:var(--ink-muted);font-size:12px;width:100%;text-align:center;margin-top:24px;}
 
-@media (max-width:860px){
-  nav{display:none;}
+@media (max-width:620px){
+  .wrap{padding:0 16px;}
+  .brand{font-size:17px;}
+  nav{width:100%;gap:10px 16px;}
+  nav a{font-size:13px;}
+  .doc{padding:28px 0 64px;}
+  .doc .callout{padding:16px 18px;}
+  footer .links{gap:14px 18px;}
 }
