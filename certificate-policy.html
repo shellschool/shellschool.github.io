@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate Policy — Shell School</title>
+<meta name="description" content="How Shell School completion certificates work, what they are and aren't, and how verification IDs are issued.">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/legal.css">
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>
+    <nav>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/certificate-policy.html">Certificates</a>
+    </nav>
+  </header>
+
+  <div class="draft-banner">
+    DRAFT — pending professional legal review. This is a working draft and has not yet been checked by a lawyer or accountant. Do not treat it as final, and do not rely on it once the platform begins accepting payment.
+  </div>
+
+  <main class="doc">
+    <span class="kicker">Legal</span>
+    <h1>Certificate Policy</h1>
+    <p class="updated">Last updated: 25 December 2026 (draft)</p>
+
+    <p>Shell School issues a free completion certificate when you finish a track or module, once that track's certificate feature is live. This page explains what these certificates are, what they aren't, and how verification works.</p>
+
+    <h2>1. What a certificate is</h2>
+    <p>A Shell School certificate is a personal record of completion and a portfolio artifact — something you can point to as evidence you worked through a specific track's labs and lessons.</p>
+
+    <h2>2. What a certificate is not</h2>
+    <div class="callout">
+      <p>Shell School certificates are <strong>not accredited</strong> by any certification body, and are not equivalent to industry certifications such as OSCP, CEH, or CompTIA Security+. They carry no formal industry recognition and are not a guarantee that you will pass any third-party certification exam.</p>
+    </div>
+
+    <h2>3. How issuing works</h2>
+    <p>When you complete the requirements for a track, you'll be asked to enter the name you'd like printed on the certificate. We then generate a unique, cryptographically signed verification ID through a small serverless function. Anyone — including a recruiter or hiring manager — can visit the public verification page at <strong>shellschool.net/verify/&lt;id&gt;</strong> to confirm the certificate's authenticity, the track completed, and its issue date.</p>
+
+    <h2>4. Data stored</h2>
+    <p>To support the public verification page, we store the name you provided, the track completed, the issue date, and the signed ID. See the <a href="/privacy.html">Privacy Policy</a> for how this fits into our overall data handling. You can request that a certificate record be removed by emailing <a href="mailto:hello@shellschool.net">hello@shellschool.net</a> — note that removal also deletes its public verification record, so the certificate can no longer be confirmed as genuine afterward.</p>
+
+    <h2>5. Integrity</h2>
+    <p>Certificate IDs are cryptographically signed. We do not back-date, alter, or issue certificates for tracks that weren't actually completed. Attempting to forge, tamper with, or misrepresent a certificate or its verification ID is a violation of our <a href="/terms.html">Terms of Use</a>.</p>
+
+    <h2>6. Cost</h2>
+    <p>Certificates are issued free of charge at launch. If this ever changes, we'll update this policy and the Terms of Use accordingly before any charge applies.</p>
+
+    <h2>7. Contact</h2>
+    <p>Questions about a certificate, or a request to remove one, can be sent to <a href="mailto:hello@shellschool.net">hello@shellschool.net</a>.</p>
+  </main>
+
+  <footer>
+    <div class="brand"><span class="glyph" style="font-size:14px;">&gt;_</span> Shell<span class="school">School</span></div>
+    <div class="links">
+      <a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:hello@shellschool.net">hello@shellschool.net</a>
+    </div>
+    <div class="copyright">&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo.</div>
+  </footer>
+</div>
+</body>
+</html>
