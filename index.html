@@ -42,6 +42,7 @@
     --ink:#F3F6F5;
     --ink-muted:#93A1A1;
     --brand-green:#34E27A;
+    --ring-left:#F5A524;
     --brand-blue:#4FC3F7;
     --space-4:4px; --space-8:8px; --space-16:16px; --space-24:24px; --space-40:40px;
     --radius-sm:8px; --radius-md:16px; --radius-lg:32px; --radius-pill:999px;
@@ -57,6 +58,7 @@
     --ink:#0A0E0C;
     --ink-muted:#5B6866;
     --brand-green:#19B566;
+    --ring-left:#E8930C;
     --brand-blue:#0E96D1;
   }
   *{box-sizing:border-box;}
@@ -260,6 +262,23 @@
   .module-row:hover{background:var(--surface);}
   .module-row.is-live .module-labs{color:var(--brand-green);font-weight:600;}
   .module-row.no-match{display:none;}
+  .ring{position:relative;flex-shrink:0;width:42px;height:42px;display:grid;place-items:center;}
+  .ring svg{position:absolute;inset:0;transform:rotate(-90deg);}
+  .ring circle{fill:none;stroke-width:4;}
+  .ring .r-left{stroke:var(--ring-left);}
+  .ring .r-done{stroke:var(--brand-green);stroke-linecap:round;transition:stroke-dasharray .7s ease;}
+  .ring b{position:relative;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .ring.full{border-radius:50%;background:var(--brand-green);}
+  .ring.full svg{display:none;}
+  .ring.full b{color:var(--surface);display:grid;}
+  .ring.soon circle{stroke:var(--ink-muted);stroke-width:2;stroke-dasharray:3 5;opacity:.55;}
+  .ring.big{width:50px;height:50px;}
+  .ring.big b{font-size:12.5px;}
+  .ring-key{display:flex;flex-wrap:wrap;gap:6px 18px;padding:2px 14px 12px;font-size:13px;color:var(--ink-muted);}
+  .ring-key span{display:inline-flex;align-items:center;gap:7px;}
+  .ring-key i{width:11px;height:11px;border-radius:50%;background:var(--brand-green);}
+  .ring-key .k-left{background:var(--ring-left);}
+  .ring-key .k-soon{background:none;border:2px dashed var(--ink-muted);}
   .module-num{font-family:var(--mono);font-size:11px;color:var(--brand-blue);width:22px;flex-shrink:0;}
   .module-name{flex:1;color:var(--ink);}
   .module-labs{font-family:var(--mono);font-size:11px;color:var(--ink-muted);white-space:nowrap;}
@@ -502,12 +521,20 @@
     return esc(text.slice(0,idx)) + '<mark>' + esc(text.slice(idx,idx+q.length)) + '</mark>' + esc(text.slice(idx+q.length));
   }
 
-  fetch('/assets/modules.json?v=3').then(function(r){ return r.json(); }).then(function(json){
+  fetch('/assets/modules.json?v=4').then(function(r){ return r.json(); }).then(function(json){
     data = json;
     render();
   }).catch(function(){
     catalogRoot.innerHTML = '<p style="color:var(--ink-muted);text-align:center;">Could not load the module catalog — browse it directly on <a href="https://github.com/shellschool" target="_blank" rel="noopener" style="color:var(--brand-blue);">GitHub</a>.</p>';
   });
+
+  // back from a lab: draw the circles again, and keep the open track open
+  function refresh(){
+    if(!data) return; var open = [].map.call(catalogRoot.querySelectorAll('.catalog-item.open'), function(x){ return x.dataset.track; }); render();
+    [].forEach.call(catalogRoot.querySelectorAll('.catalog-item'), function(x){ if(open.indexOf(x.dataset.track) >= 0){ x.classList.add('open'); x.querySelector('.catalog-head').setAttribute('aria-expanded', 'true'); } });
+  }
+  addEventListener('pageshow', function(e){ if(e.persisted) refresh(); });
+  addEventListener('storage', function(e){ if(e.key === 'ss-foundations-v1') refresh(); });
 
   function render(){
     var order = Object.keys(data);
@@ -534,16 +561,42 @@
     applyFilters();
   }
 
+  // Progress of the labs. It is kept in this browser by /foundations/, and never leaves it.
+  // Each lab counts 20% for the lesson, 60% for the mission and 20% for the quiz.
+  function progress(m){
+    var d = {}; try { d = (JSON.parse(localStorage.getItem('ss-foundations-v1')) || {}).labs || {}; } catch(e) {}
+    var id = (m.url || '').split('/m/')[1], sum = 0, full = 0;
+    (m.p || []).forEach(function(l){
+      var r = d[id + '/' + l[0]] || {}, n = Object.keys(r.done || {}).length;
+      var part = r.solved ? 1 : Math.min(1, n / l[1]);
+      sum += Math.floor((r.read ? 20 : 0) + part * 60 + (r.quiz ? 20 : 0));
+      if(r.read && part === 1 && r.quiz) full++;
+    });
+    return { sum: sum, full: full, n: (m.p || []).length };
+  }
+  function ring(sum, full, n, cls){
+    if(!n) return '<span class="ring soon" role="img" aria-label="Coming soon" title="Coming soon"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="17"/></svg></span>';
+    var pct = Math.floor(sum / n), c = 2 * Math.PI * 18, gap = pct && pct < 100 ? 5 : 0, on = c * pct / 100;
+    var say = pct + '% done, ' + (100 - pct) + '% pending. ' + full + ' of ' + n + ' labs complete';
+    if(pct === 100) return '<span class="ring full ' + (cls || '') + '" role="img" aria-label="' + say + '" title="' + say + '"><b><svg style="display:block;position:static;transform:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4.5 4.5L19 7.5"/></svg></b></span>';
+    return '<span class="ring ' + (cls || '') + '" role="img" aria-label="' + say + '" title="' + say + '"><svg viewBox="0 0 42 42">' +
+      '<circle class="r-left" cx="21" cy="21" r="18" stroke-dasharray="' + Math.max(0, c - on - gap * 2) + ' ' + c + '" stroke-dashoffset="' + (-(on + gap)) + '"/>' +
+      (pct ? '<circle class="r-done" cx="21" cy="21" r="18" stroke-dasharray="' + on + ' ' + c + '"/>' : '') + '</svg><b>' + pct + '%</b></span>';
+  }
+
   function renderItem(key, track, index){
     var num = String(index).padStart(2,'0');
     var badgeClass = track.tier === 'core' ? 'track-badge' : 'track-badge optional';
     var badgeLabel = track.tier === 'core' ? 'Core' : 'Specialist';
+    var P = track.modules.map(progress), live = P.some(function(x){ return x.n; });
+    var all = P.reduce(function(a, x){ return { sum: a.sum + x.sum, full: a.full + x.full, n: a.n + x.n }; }, { sum: 0, full: 0, n: 0 });
     var modulesHtml = track.modules.map(function(m, i){
       var tag = m.url ? 'a' : 'div';
       return '<' + tag + (m.url ? ' href="' + esc(m.url) + '"' : '') + ' class="module-row' + (m.url ? ' is-live' : '') + '" data-name="' + esc(m.n.toLowerCase()) + '">' +
         '<span class="module-num">' + String(i+1).padStart(2,'0') + '</span>' +
         '<span class="module-name" data-raw="' + esc(m.n) + '">' + esc(m.n) + '</span>' +
         '<span class="module-labs">' + m.labs + ' labs' + (m.url ? ' · Open' : '') + '</span>' +
+        (live ? ring(P[i].sum, P[i].full, P[i].n) : '') +
       '</' + tag + '>';
     }).join('');
 
@@ -554,10 +607,11 @@
         '<div class="catalog-meta">' +
           '<span class="catalog-count">' + track.modules.length + ' modules</span>' +
           '<span class="' + badgeClass + '">' + badgeLabel + '</span>' +
+          (live ? ring(all.sum, all.full, all.n, 'big') : '') +
         '</div>' +
         '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>' +
       '</button>' +
-      '<div class="catalog-panel"><div class="catalog-panel-inner"><div class="module-grid">' + modulesHtml + '</div></div></div>' +
+      '<div class="catalog-panel"><div class="catalog-panel-inner">' + (live ? '<div class="ring-key"><span><i></i>Done</span><span><i class="k-left"></i>Still to do</span><span><i class="k-soon"></i>Coming soon</span></div>' : '') + '<div class="module-grid">' + modulesHtml + '</div></div></div>' +
     '</div>';
   }
 
