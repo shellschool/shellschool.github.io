@@ -223,24 +223,18 @@
   .catalog-item:hover{border-color:var(--brand-green);}
   .catalog-item.no-match{display:none;}
   .catalog-head{
-    width:100%;display:flex;align-items:center;gap:18px;
-    padding:20px 22px;background:transparent;border:none;cursor:pointer;
+    width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) 88px 66px 16px;align-items:center;column-gap:16px;
+    height:78px;padding:0 22px;background:transparent;border:none;cursor:pointer;
     text-align:left;color:var(--ink);font-family:var(--body);
   }
   .catalog-index{
     font-family:var(--mono);font-size:13px;color:var(--brand-blue);
-    width:28px;flex-shrink:0;
   }
-  .catalog-titles{flex:1;min-width:0;}
-  .catalog-titles h4{font-family:var(--display);font-size:16px;margin:0 0 4px;}
-  .catalog-titles p{color:var(--ink-muted);font-size:13px;margin:0;}
-  .catalog-meta{display:flex;align-items:center;gap:10px;flex-shrink:0;}
-  .track-badge{
-    font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:var(--radius-pill);
-    background:rgba(52,226,122,.12);color:var(--brand-green);white-space:nowrap;
-  }
-  .track-badge.optional{background:rgba(79,195,247,.12);color:var(--brand-blue);}
-  .catalog-count{font-family:var(--mono);font-size:12px;color:var(--ink-muted);white-space:nowrap;}
+  .catalog-titles{min-width:0;}
+  .catalog-titles h4{font-family:var(--display);font-size:16.5px;line-height:1.3;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .catalog-titles p{color:var(--ink-muted);font-size:13.5px;line-height:1.4;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .catalog-head .soon,.catalog-head .prog{justify-self:end;}
+  .catalog-count{font-family:var(--mono);font-size:12px;color:var(--ink-muted);white-space:nowrap;text-align:right;}
   .chevron{width:16px;height:16px;color:var(--ink-muted);transition:transform .3s var(--ease);flex-shrink:0;}
   .catalog-item.open .chevron{transform:rotate(180deg);}
 
@@ -271,8 +265,6 @@
   .prog .r-done{stroke:var(--brand-green);transition:stroke-dasharray .7s ease;}
   .prog.full{color:var(--brand-green);}
   .prog.full svg{transform:none;}
-  .prog.big{font-size:13px;}
-  .prog.big svg{width:24px;height:24px;}
   .soon{color:var(--ink-muted);font-family:var(--mono);font-size:11px;text-align:right;}
   .ring-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:0 22px;padding:10px 0;border-top:1px solid var(--border);font-size:12.5px;color:var(--ink-muted);}
   .ring-key b{font-weight:500;color:var(--ink);margin-right:auto;}
@@ -333,7 +325,9 @@
   }
   @media (max-width:560px){
     .how-grid,.optional-grid{grid-template-columns:1fr;}
-    .catalog-meta .catalog-count{display:none;}
+    .catalog-head{grid-template-columns:minmax(0,1fr) 58px 16px;height:auto;padding:15px 16px;column-gap:12px;}
+    .catalog-count,.catalog-index{display:none;}
+    .catalog-titles p{white-space:normal;}
     .subscribe-row{flex-direction:column;}
   }
   @media (max-width:480px){
@@ -344,10 +338,7 @@
     .nav-cta{padding:8px 16px;font-size:13px;}
     .hero{padding:56px 0 48px;}
     .lede{font-size:16px;}
-    .catalog-head{padding:16px;gap:12px;}
     .catalog-titles h4{font-size:15px;}
-    .catalog-meta{gap:6px;}
-    .catalog-index{display:none;}
     .module-grid{padding:0 16px 14px;}
     .ring-key{margin:0 16px;}
     .has-prog .module-row{grid-template-columns:20px minmax(0,1fr) 58px;column-gap:10px;}
@@ -526,7 +517,7 @@
     return esc(text.slice(0,idx)) + '<mark>' + esc(text.slice(idx,idx+q.length)) + '</mark>' + esc(text.slice(idx+q.length));
   }
 
-  fetch('/assets/modules.json?v=5').then(function(r){ return r.json(); }).then(function(json){
+  fetch('/assets/modules.json?v=6').then(function(r){ return r.json(); }).then(function(json){
     data = json;
     render();
   }).catch(function(){
@@ -591,8 +582,6 @@
 
   function renderItem(key, track, index){
     var num = String(index).padStart(2,'0');
-    var badgeClass = track.tier === 'core' ? 'track-badge' : 'track-badge optional';
-    var badgeLabel = track.tier === 'core' ? 'Core' : 'Specialist';
     var P = track.modules.map(progress), live = P.some(function(x){ return x.n; });
     var all = P.reduce(function(a, x){ return { sum: a.sum + x.sum, full: a.full + x.full, n: a.n + x.n }; }, { sum: 0, full: 0, n: 0 });
     var modulesHtml = track.modules.map(function(m, i){
@@ -609,11 +598,8 @@
       '<button class="catalog-head" aria-expanded="false">' +
         '<span class="catalog-index">' + num + '</span>' +
         '<div class="catalog-titles"><h4>' + esc(track.name) + '</h4><p>' + esc(track.description) + '</p></div>' +
-        '<div class="catalog-meta">' +
-          '<span class="catalog-count">' + track.modules.length + ' modules</span>' +
-          '<span class="' + badgeClass + '">' + badgeLabel + '</span>' +
-          (live ? ring(all.sum, all.full, all.n, 'big') : '') +
-        '</div>' +
+        '<span class="catalog-count">' + track.modules.length + ' modules</span>' +
+        ring(all.sum, all.full, all.n) +
         '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>' +
       '</button>' +
       '<div class="catalog-panel"><div class="catalog-panel-inner">' + (live ? '<div class="ring-key"><b>' + all.full + ' of ' + all.n + ' open labs complete</b><span><i></i>Done</span><span><i class="k-left"></i>To do</span></div>' : '') + '<div class="module-grid' + (live ? ' has-prog' : '') + '">' + modulesHtml + '</div></div></div>' +
