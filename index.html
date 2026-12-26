@@ -355,7 +355,7 @@
   </header>
 
   <section class="hero reveal">
-    <span class="eyebrow"><span class="dot"></span>Foundations is open: 23 labs</span>
+    <span class="eyebrow"><span class="dot"></span>Foundations is open: 36 labs</span>
     <h1>Learn hacking<br><span class="accent">in your browser.</span></h1>
     <p class="lede">Shell School is a free, hands-on cybersecurity platform. No VM, no install — every lab is a realistic, interactive simulation of the tools professionals actually use.</p>
     <div class="cta-row">
@@ -502,7 +502,7 @@
     return esc(text.slice(0,idx)) + '<mark>' + esc(text.slice(idx,idx+q.length)) + '</mark>' + esc(text.slice(idx+q.length));
   }
 
-  fetch('/assets/modules.json?v=2').then(function(r){ return r.json(); }).then(function(json){
+  fetch('/assets/modules.json?v=3').then(function(r){ return r.json(); }).then(function(json){
     data = json;
     render();
   }).catch(function(){
