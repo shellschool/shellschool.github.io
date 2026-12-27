@@ -20,3 +20,7 @@ Nothing here is live until `config.js` has values and the branch is merged.
 - Run `supabase/certificates.sql` once, after `schema.sql`.
 - When a module opens or its labs change: run `badges.py` (updates `assets/badges/modules.json`), then `node accounts-src/cert-modules.mjs` and paste its output into the SQL editor.
 - `assets/share/NN.png` is the picture LinkedIn shows for a shared certificate link. `/verify/NN/` pages come from `build.mjs`.
+
+## Demo
+
+`/demo/` shows the account pages with made-up people, no login and no server. Its stand-in server is `accounts-src/demo/backend.js`; `build.mjs` builds it into `assets/demo/demo.js`.

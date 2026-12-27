@@ -3,6 +3,10 @@ import { build } from 'esbuild'; import { mkdirSync, writeFileSync, cpSync } fro
 const S = new URL('.', import.meta.url).pathname, R = S + '../', A = R + 'assets/accounts/'; mkdirSync(A, { recursive: true });
 const r = await build({ entryPoints: [S + 'app.js', S + 'sync.js'], outdir: A, bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2022', chunkNames: 'lib-[hash]', metafile: true });
 for (const f of ['account.css', 'theme.js']) cpSync(S + f, A + f);
+// The demo uses the same pages with a stand-in server, so its files are built apart and never include the real one.
+const swap = { name: 'swap', setup(b) { b.onResolve({ filter: /^\.\.?\/(sync|place)\.js$/ }, (a) => ({ path: S + 'demo/' + (a.path.includes('place') ? 'place' : 'backend') + '.js' })); } };
+await build({ stdin: { contents: "import './demo/demo.js'; import './app.js';", resolveDir: S }, outfile: R + 'assets/demo/demo.js', bundle: true, format: 'esm', minify: true, target: 'es2022', plugins: [swap] });
+const dv = createHash('sha1').update(readFileSync(R + 'assets/demo/demo.js')).update(readFileSync(A + 'account.css')).digest('hex').slice(0, 8);
 const v = createHash('sha1').update(readFileSync(A + 'app.js')).update(readFileSync(A + 'account.css')).digest('hex').slice(0, 8);
 const page = (id, title, gate, more = '') => `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
@@ -32,6 +36,7 @@ ${gate ? `<div class="scr" aria-hidden="true"><div class="t"><i></i><i></i><i></
 </html>
 `;
 for (const [id, t, g] of [['login', 'Log in', 1], ['signup', 'Create account', 1], ['account', 'My account', 0], ['admin', 'Users', 0]]) { mkdirSync(R + id, { recursive: true }); writeFileSync(R + id + '/index.html', page(id, t, g)); }
+for (const [id, t] of [['demo', 'Demo'], ['account', 'Demo account'], ['admin', 'Demo users'], ['verify', 'Demo certificate check']]) { const d = R + 'demo/' + (id === 'demo' ? '' : id + '/'); mkdirSync(d, { recursive: true }); writeFileSync(d + 'index.html', page(id, t, 0).replace(`/assets/accounts/app.js?v=${v}`, `/assets/demo/demo.js?v=${dv}`).replace(' https://kpfqrqujjolmoletszcv.supabase.co', '')); }
 // The certificate check, and one address per module so a shared link shows that module's picture.
 const M = JSON.parse(readFileSync(R + 'assets/badges/modules.json')), og = (t, d, img, u) => `\n<meta property="og:type" content="website"><meta property="og:site_name" content="Shell School"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="https://shellschool.net${u}"><meta property="og:image" content="https://shellschool.net/assets/share/${img}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">`;
 for (const [no, m] of [['', null], ...Object.entries(M)]) { const d = R + 'verify/' + (no && no + '/'); mkdirSync(d, { recursive: true }); writeFileSync(d + 'index.html', page('verify', 'Certificate check', 0, m ? og(`${m.name} certificate, Shell School`, `Every lab finished. ${m.skills}`.replaceAll('&', '&amp;'), no, `/verify/${no}/`) : '')); }

@@ -35,6 +35,7 @@ export async function drawCert(canvas, c, theme = 'dark') {
   say(c.id, L, 1290, `700 32px ${MO}`, T.ink); say('A record of completed practice labs. Scan the code to check it.', L, 1332, `400 25px ${IN}`, T.mut);
   // code to check it
   const q = qrcode(0, 'M'); q.addData(c.url); q.make(); const n = q.getModuleCount(), s = Math.floor(230 / (n + 6)), full = s * (n + 6), qx = Math.round(cx - full / 2), qy = H - 96 - full; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(qx, qy, full, full, 18); g.fill(); g.fillStyle = '#0A0E0C'; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (q.isDark(i, j)) g.fillRect(qx + (j + 3) * s, qy + (i + 3) * s, s, s);
+  if (c.sample) { g.save(); g.translate(690, 760); g.rotate(-.42); g.textAlign = 'center'; g.globalAlpha = .2; say('SAMPLE', 0, 90, `700 330px ${SG}`, T.mut); g.restore(); }
   return canvas;
 }
 function wrap(g, t, w) { const o = []; let l = ''; for (const k of t.split(' ')) { if (l && g.measureText(l + ' ' + k).width > w) { o.push(l); l = k; } else l = l ? l + ' ' + k : k; } o.push(l); return o.slice(0, 3); }
