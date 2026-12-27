@@ -1,4 +1,4 @@
-import{c as he}from"./chunk.HBWQU6BK.js";import{D as X,H as b,K as _e,L as Ae,M as E,N as O,O as je,Z as Ie,a as Z,b as K,c as q}from"./chunk.2FNZ6AN3.js";import{a as k,d as Y}from"./chunk.M2FWXG5W.js";import"./chunk.CMTR2JIU.js";import{b as A}from"./chunk.6UTTXHVY.js";import{m as de}from"./chunk.BSJCNOG3.js";import"./chunk.TRQ67A2D.js";import"./chunk.SKSJMR27.js";import{b as z}from"./chunk.JYSITELL.js";var Le=t=>`#!/usr/bin/env python3
+import{D as X,H as b,K as _e,L as Ae,M as E,N as O,O as je,Z as Ie,a as Z,b as K,c as q}from"./chunk.2FNZ6AN3.js";import{c as he}from"./chunk.HBWQU6BK.js";import{a as k,d as Y}from"./chunk.M2FWXG5W.js";import"./chunk.CMTR2JIU.js";import{b as A}from"./chunk.6UTTXHVY.js";import{m as de}from"./chunk.BSJCNOG3.js";import"./chunk.TRQ67A2D.js";import"./chunk.SKSJMR27.js";import{b as z}from"./chunk.JYSITELL.js";var Le=t=>`#!/usr/bin/env python3
 # ${t}: starts the web application. Change settings.py, not this file.
 import settings
 from ${t} import create_app

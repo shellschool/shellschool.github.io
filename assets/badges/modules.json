@@ -154,7 +154,9 @@
 "short": "Security",
 "color": "#34E27A",
 "skills": "Confidentiality, integrity, availability, threats and risk.",
-"labs": 10
+"labs": 12,
+"tasks": 143,
+"id": "19-security-concepts"
 },
 "20": {
 "name": "Cryptography basics",
