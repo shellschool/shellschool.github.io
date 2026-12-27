@@ -11,12 +11,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Binary Exploitation | Shell School</title>
-<meta name="description" content="Binary Exploitation: Overflows, ROP chains, format strings and mitigations. 14 modules with 84 hands-on labs planned.">
+<meta name="description" content="Binary Exploitation: Overflows, ROP chains, format strings and mitigations. 19 modules with 296 hands-on labs planned.">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <meta property="og:title" content="Binary Exploitation | Shell School">
-<meta property="og:description" content="Binary Exploitation: Overflows, ROP chains, format strings and mitigations. 14 modules with 84 hands-on labs planned.">
+<meta property="og:description" content="Binary Exploitation: Overflows, ROP chains, format strings and mitigations. 19 modules with 296 hands-on labs planned.">
 <meta property="og:image" content="https://shellschool.net/assets/icon-512.png">
 <meta property="og:url" content="https://shellschool.net/tracks/binexp/">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,27 +74,32 @@
     <div>
       <div class="top"><h1>Binary Exploitation</h1><span class="tag">Coming soon</span></div>
       <p class="sum">Overflows, ROP chains, format strings and mitigations.</p>
-      <dl class="facts"><div><dt>Modules</dt><dd>14<small>one topic each</small></dd></div><div><dt>Labs</dt><dd>84<small>planned, all hands-on</small></dd></div><div><dt>Study time</dt><dd>About 60 hours<small>at 45 minutes for each lab</small></dd></div></dl>
+      <dl class="facts"><div><dt>Modules</dt><dd>19<small>one topic each</small></dd></div><div><dt>Labs</dt><dd>296<small>planned, all hands-on</small></dd></div><div><dt>Study time</dt><dd>About 220 hours<small>at 45 minutes for each lab</small></dd></div></dl>
       <div class="cta-row"><a class="btn btn-primary" href="/foundations/">Start with Foundations</a><a class="btn btn-secondary" href="#notify">Tell me when it opens</a></div>
     </div>
   </section>
   <section class="sub">
-    <div class="sub-h"><h2>What you will learn</h2><p>14 modules, in this order. Grey ones are still to come.</p></div>
+    <div class="sub-h"><h2>What you will learn</h2><p>19 modules, in this order. Grey ones are still to come.</p></div>
     <ol class="bwall">
-<li id="m1" class="off"><img src="/assets/badges/binexp/01.svg" width="160" height="148" alt="" loading="lazy"><b>Memory layout and C basics</b><small>Coming</small></li>
-<li id="m2" class="off"><img src="/assets/badges/binexp/02.svg" width="160" height="148" alt="" loading="lazy"><b>Debugging with gdb and pwndbg</b><small>Coming</small></li>
-<li id="m3" class="off"><img src="/assets/badges/binexp/03.svg" width="160" height="148" alt="" loading="lazy"><b>Stack buffer overflow</b><small>Coming</small></li>
-<li id="m4" class="off"><img src="/assets/badges/binexp/04.svg" width="160" height="148" alt="" loading="lazy"><b>Shellcode</b><small>Coming</small></li>
-<li id="m5" class="off"><img src="/assets/badges/binexp/05.svg" width="160" height="148" alt="" loading="lazy"><b>Format strings</b><small>Coming</small></li>
-<li id="m6" class="off"><img src="/assets/badges/binexp/06.svg" width="160" height="148" alt="" loading="lazy"><b>ROP and NX bypass</b><small>Coming</small></li>
-<li id="m7" class="off"><img src="/assets/badges/binexp/07.svg" width="160" height="148" alt="" loading="lazy"><b>ASLR, PIE and info leaks</b><small>Coming</small></li>
-<li id="m8" class="off"><img src="/assets/badges/binexp/08.svg" width="160" height="148" alt="" loading="lazy"><b>Heap exploitation</b><small>Coming</small></li>
-<li id="m9" class="off"><img src="/assets/badges/binexp/09.svg" width="160" height="148" alt="" loading="lazy"><b>Windows exploitation basics</b><small>Coming</small></li>
-<li id="m10" class="off"><img src="/assets/badges/binexp/10.svg" width="160" height="148" alt="" loading="lazy"><b>Exploit mitigations</b><small>Coming</small></li>
-<li id="m11" class="off"><img src="/assets/badges/binexp/11.svg" width="160" height="148" alt="" loading="lazy"><b>Fuzzing</b><small>Coming</small></li>
-<li id="m12" class="off" title="Linux kernel exploitation introduction"><img src="/assets/badges/binexp/12.svg" width="160" height="148" alt="" loading="lazy"><b>Linux kernel exploitation</b><small>Coming</small></li>
-<li id="m13" class="off" title="Advanced heap and Windows heap exploitation"><img src="/assets/badges/binexp/13.svg" width="160" height="148" alt="" loading="lazy"><b>Advanced heap exploitation</b><small>Coming</small></li>
-<li id="m14" class="off" title="Exploit dev workflow and writeups"><img src="/assets/badges/binexp/14.svg" width="160" height="148" alt="" loading="lazy"><b>Exploit development workflow</b><small>Coming</small></li>
+<li id="m1" class="off" title="Memory layout and C basics (Pointers, stack, heap, loading and what the compiler makes of C)"><img src="/assets/badges/binexp/01.svg" width="160" height="148" alt="" loading="lazy"><b>Memory layout and C basics</b><small>Coming</small></li>
+<li id="m2" class="off" title="Debugging with gdb and pwndbg (Breakpoints, memory, crashes and scripts for exploit work)"><img src="/assets/badges/binexp/02.svg" width="160" height="148" alt="" loading="lazy"><b>Debugging with gdb and pwndbg</b><small>Coming</small></li>
+<li id="m3" class="off" title="Reading C code for bugs (Reviewing source for memory flaws before anything runs)"><img src="/assets/badges/binexp/03.svg" width="160" height="148" alt="" loading="lazy"><b>Reading C code for bugs</b><small>Coming</small></li>
+<li id="m4" class="off" title="Stack buffer overflow (From too much input to control, and what the defender sees)"><img src="/assets/badges/binexp/04.svg" width="160" height="148" alt="" loading="lazy"><b>Stack buffer overflow</b><small>Coming</small></li>
+<li id="m5" class="off" title="Integer, type and logic bugs (Overflows in numbers, type confusion, races and other flaws behind memory bugs)"><img src="/assets/badges/binexp/05.svg" width="160" height="148" alt="" loading="lazy"><b>Integer, type and logic bugs</b><small>Coming</small></li>
+<li id="m6" class="off" title="Shellcode (Small position-independent code, run in the simulator, and how it is caught)"><img src="/assets/badges/binexp/06.svg" width="160" height="148" alt="" loading="lazy"><b>Shellcode</b><small>Coming</small></li>
+<li id="m7" class="off" title="Format strings (Reading and writing memory through a printing mistake)"><img src="/assets/badges/binexp/07.svg" width="160" height="148" alt="" loading="lazy"><b>Format strings</b><small>Coming</small></li>
+<li id="m8" class="off" title="ROP and NX bypass (Reusing existing code: libc returns, gadgets, chains and pivots)"><img src="/assets/badges/binexp/08.svg" width="160" height="148" alt="" loading="lazy"><b>ROP and NX bypass</b><small>Coming</small></li>
+<li id="m9" class="off" title="ASLR, PIE and info leaks (Random addresses, leaks, partial writes and brute force limits)"><img src="/assets/badges/binexp/09.svg" width="160" height="148" alt="" loading="lazy"><b>ASLR, PIE and info leaks</b><small>Coming</small></li>
+<li id="m10" class="off" title="Sandboxes and seccomp (System call filters, jails and what an exploit can do inside them)"><img src="/assets/badges/binexp/10.svg" width="160" height="148" alt="" loading="lazy"><b>Sandboxes and seccomp</b><small>Coming</small></li>
+<li id="m11" class="off" title="Heap exploitation (Allocator basics, use after free, bins and first corruption techniques)"><img src="/assets/badges/binexp/11.svg" width="160" height="148" alt="" loading="lazy"><b>Heap exploitation</b><small>Coming</small></li>
+<li id="m12" class="off" title="Windows exploitation basics (Windows stack flaws, SEH, DEP, ASLR and process hardening)"><img src="/assets/badges/binexp/12.svg" width="160" height="148" alt="" loading="lazy"><b>Windows exploitation basics</b><small>Coming</small></li>
+<li id="m13" class="off" title="ARM64 exploitation (Overflows, chains and new protections on ARM processors)"><img src="/assets/badges/binexp/13.svg" width="160" height="148" alt="" loading="lazy"><b>ARM64 exploitation</b><small>Coming</small></li>
+<li id="m14" class="off" title="Exploit mitigations (NX, canaries, RELRO, CFI, shadow stacks and how to switch them on)"><img src="/assets/badges/binexp/14.svg" width="160" height="148" alt="" loading="lazy"><b>Exploit mitigations</b><small>Coming</small></li>
+<li id="m15" class="off" title="Fuzzing (Harnesses, coverage, sanitizers, triage and fuzzing in the build)"><img src="/assets/badges/binexp/15.svg" width="160" height="148" alt="" loading="lazy"><b>Fuzzing</b><small>Coming</small></li>
+<li id="m16" class="off" title="Linux kernel exploitation (Drivers, privileges, kernel memory and defences on a toy kernel)"><img src="/assets/badges/binexp/16.svg" width="160" height="148" alt="" loading="lazy"><b>Linux kernel exploitation</b><small>Coming</small></li>
+<li id="m17" class="off" title="Advanced heap exploitation (Modern glibc, Windows heaps, other allocators and data-only attacks)"><img src="/assets/badges/binexp/17.svg" width="160" height="148" alt="" loading="lazy"><b>Advanced heap exploitation</b><small>Coming</small></li>
+<li id="m18" class="off" title="Browser and engine bugs (Script engines, JIT compilers and browser sandboxes on a toy engine)"><img src="/assets/badges/binexp/18.svg" width="160" height="148" alt="" loading="lazy"><b>Browser and engine bugs</b><small>Coming</small></li>
+<li id="m19" class="off" title="Exploit development workflow (From crash to reliable proof, reporting, disclosure and writeups)"><img src="/assets/badges/binexp/19.svg" width="160" height="148" alt="" loading="lazy"><b>Exploit development workflow</b><small>Coming</small></li>
     </ol>
   </section>
   <section class="more">

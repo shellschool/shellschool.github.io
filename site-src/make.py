@@ -172,6 +172,14 @@ def page(k):
     wr(H+f'tracks/{k}/index.html',h+link+hdr+body+'\n'+plain+'})();\n</script>\n'+find+'\n\n</body>\n</html>\n')
 for k in KEYS: page(k)
 wr(H+'tracks/index.html','<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>All tracks | Shell School</title><link rel="canonical" href="https://shellschool.net/"><meta http-equiv="refresh" content="0;url=/#tracks"></head><body><p><a href="/#tracks">See all main modules</a></p></body></html>\n')
+# the numbers and module lists of the exams follow modules.json
+def exam(m):
+    k=m[1]; T2=[T(z) for z in next(b for a,b in EX if a=='root-'+k).split()]; n=sum(len(t['modules']) for t in T2); lb=sum(x['labs'] for t in T2 for x in t['modules']); h=m[0]
+    h=re.sub(r'(<dt>Study time</dt><dd>)About \d+ hours<small>\d+ labs',lambda q:q[1]+f'About {round(lb*.75/10)*10} hours<small>{lb} labs',h)
+    h=re.sub(r'(<dt>Modules to complete</dt><dd>)\d+ modules',lambda q:q[1]+f'{n} modules',h); h=re.sub(r'Show all \d+ modules',f'Show all {n} modules',h)
+    box=''.join(f'<h4>{e(t["name"])}<span>{len(t["modules"])} modules, {sum(x["labs"] for x in t["modules"])} labs</span></h4><ul class="mods">'+''.join(f'<li title="{e(x.get("d") or x["n"])}">{e(x["n"])}</li>' for x in t['modules'])+'</ul>' for t in T2)
+    return re.sub(r'<div class="modbox">.*?</div></details>',lambda q:f'<div class="modbox">{box}</div></details>',h,flags=re.S)
+c=re.sub(r'<article class="cert" id="root-(\w+)">.*?</article>',exam,c,flags=re.S)
 # the finder on the certifications page
 if 'find.js' in c: c2=re.sub(r'find\.js\?v=\w+','find.js?v='+FV,c)
 else: c2=c.replace('</body>',find+'\n</body>')
