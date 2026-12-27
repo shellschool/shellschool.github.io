@@ -140,7 +140,9 @@
 "short": "Architecture",
 "color": "#8FA8FF",
 "skills": "Clients, servers, APIs and how web applications fit together.",
-"labs": 10
+"labs": 15,
+"tasks": 199,
+"id": "17-web-architecture"
 },
 "18": {
 "name": "Databases and SQL basics",
