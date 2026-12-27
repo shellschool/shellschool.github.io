@@ -112,7 +112,9 @@
 "short": "Firewalls",
 "color": "#FF6B63",
 "skills": "Firewall rules, VPNs, proxies and network devices.",
-"labs": 12
+"labs": 16,
+"tasks": 213,
+"id": "13-firewalls"
 },
 "14": {
 "name": "HTTP in depth",
