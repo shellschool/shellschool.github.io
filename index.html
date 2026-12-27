@@ -430,7 +430,7 @@
   <section>
     <div class="cta-band reveal">
       <h2>Tracks publish as they're built</h2>
-      <p>The first two Foundations modules are open. Star the org on GitHub to hear when the next one is ready, hang out with other learners on Discord, or follow the build on YouTube.</p>
+      <p>Foundations modules open one at a time. Star the org on GitHub to hear when the next one is ready, hang out with other learners on Discord, or follow the build on YouTube.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/shellschool" target="_blank" rel="noopener">Star on GitHub</a>
         <a class="btn btn-secondary" href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Join the Discord</a>
@@ -517,7 +517,7 @@
     return esc(text.slice(0,idx)) + '<mark>' + esc(text.slice(idx,idx+q.length)) + '</mark>' + esc(text.slice(idx+q.length));
   }
 
-  fetch('/assets/modules.json?v=8').then(function(r){ return r.json(); }).then(function(json){
+  fetch('/assets/modules.json?v=9').then(function(r){ return r.json(); }).then(function(json){
     data = json;
     render();
   }).catch(function(){
