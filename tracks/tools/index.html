@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-THPSJ7RM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Tools | Shell School</title>
+<meta name="description" content="Security Tools: Every tool a security person needs, learned completely in simulation. 50 modules with 402 hands-on labs planned.">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<meta property="og:title" content="Security Tools | Shell School">
+<meta property="og:description" content="Security Tools: Every tool a security person needs, learned completely in simulation. 50 modules with 402 hands-on labs planned.">
+<meta property="og:image" content="https://shellschool.net/assets/icon-512.png">
+<meta property="og:url" content="https://shellschool.net/tracks/tools/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before first paint to avoid a flash of the wrong theme */
+  (function(){
+    try{
+      var saved = localStorage.getItem('ss-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    }catch(e){}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/pages.css?v=65aa3c57">
+</head><body>
+<div class="bg-grid"></div>
+
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>
+    <nav class="nav-main" aria-label="Main">
+      <a href="/foundations/">Foundations</a>
+      <a href="/#tracks">Tracks</a>
+      <a href="/certifications/">Certifications</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <div class="nav-side">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="/login/" class="nav-login" data-out>Log in</a>
+      <a href="/signup/" class="nav-cta" data-out>Join free</a>
+      <a href="/account/" class="nav-cta" data-in hidden>My account</a>
+      <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
+      <a href="/foundations/">Foundations</a>
+      <a href="/#tracks">Tracks</a>
+      <a href="/certifications/">Certifications</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+        <button type="button" class="menu-theme">Dark or light</button>
+      </div></details>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+
+  <main>
+  <nav class="crumb" aria-label="You are here"><a href="/#tracks">All tracks</a></nav>
+  <section class="th">
+    <img src="/assets/stickers/tools.svg" width="320" height="320" alt="Security Tools badge">
+    <div>
+      <div class="top"><h1>Security Tools</h1><span class="tag">Coming soon</span></div>
+      <p class="sum">Every tool a security person needs, learned completely in simulation.</p>
+      <dl class="facts"><div><dt>Modules</dt><dd>50<small>one topic each</small></dd></div><div><dt>Labs</dt><dd>402<small>planned, all hands-on</small></dd></div><div><dt>Study time</dt><dd>About 300 hours<small>at 45 minutes for each lab</small></dd></div></dl>
+      <div class="cta-row"><a class="btn btn-primary" href="/foundations/">Start with Foundations</a><a class="btn btn-secondary" href="#notify">Tell me when it opens</a></div>
+    </div>
+  </section>
+  <section class="sub">
+    <div class="sub-h"><h2>What you will learn</h2><p>50 modules, in this order</p></div>
+    <ol class="subs">
+<li id="m1"><span>01</span><div><b>Command-line kit</b><p>tmux, SSH, curl, screen capture and clean notes</p></div><small>8 labs</small></li>
+<li id="m2"><span>02</span><div><b>Netcat and socat</b><p>Listeners, transfers and tunnels</p></div><small>6 labs</small></li>
+<li id="m3"><span>03</span><div><b>Nmap</b><p>Discovery, ports, versions, scripts, timing and output</p></div><small>12 labs</small></li>
+<li id="m4"><span>04</span><div><b>Wireshark</b><p>Capture, filters, streams, decryption and expert info</p></div><small>12 labs</small></li>
+<li id="m5"><span>05</span><div><b>tcpdump and tshark</b><p>Capture and filter in the terminal</p></div><small>6 labs</small></li>
+<li id="m6"><span>06</span><div><b>Burp Suite</b><p>Proxy, Repeater, Intruder, Decoder, Comparer, Sequencer, scope and extensions</p></div><small>16 labs</small></li>
+<li id="m7"><span>07</span><div><b>ZAP</b><p>Proxy, spider, active scan and automation</p></div><small>8 labs</small></li>
+<li id="m8"><span>08</span><div><b>ffuf and Gobuster</b><p>Directories, parameters, virtual hosts and filters</p></div><small>8 labs</small></li>
+<li id="m9"><span>09</span><div><b>Nuclei</b><p>Templates, workflows and writing your own checks</p></div><small>8 labs</small></li>
+<li id="m10"><span>10</span><div><b>sqlmap</b><p>Detection, options, tuning and reading its output</p></div><small>8 labs</small></li>
+<li id="m11"><span>11</span><div><b>Amass and Subfinder</b><p>Subdomains and attack surface</p></div><small>6 labs</small></li>
+<li id="m12"><span>12</span><div><b>Shodan and Censys</b><p>Searching exposed systems the legal way</p></div><small>6 labs</small></li>
+<li id="m13"><span>13</span><div><b>Maltego and theHarvester</b><p>Link analysis and open sources</p></div><small>6 labs</small></li>
+<li id="m14"><span>14</span><div><b>Metasploit</b><p>Modules, payloads, sessions, post modules and pivoting</p></div><small>12 labs</small></li>
+<li id="m15"><span>15</span><div><b>Hydra and password testing</b><p>Online checks with limits and lockouts</p></div><small>6 labs</small></li>
+<li id="m16"><span>16</span><div><b>Hashcat</b><p>Modes, masks, rules and benchmarks</p></div><small>10 labs</small></li>
+<li id="m17"><span>17</span><div><b>John the Ripper</b><p>Formats, rules and wordlists</p></div><small>7 labs</small></li>
+<li id="m18"><span>18</span><div><b>BloodHound</b><p>Collectors, paths, queries and fixes</p></div><small>10 labs</small></li>
+<li id="m19"><span>19</span><div><b>Impacket</b><p>SMB, Kerberos and remote tools</p></div><small>10 labs</small></li>
+<li id="m20"><span>20</span><div><b>NetExec</b><p>SMB, WinRM, LDAP and MSSQL checks at scale</p></div><small>8 labs</small></li>
+<li id="m21"><span>21</span><div><b>Responder</b><p>Name poisoning, relay and how to stop it</p></div><small>6 labs</small></li>
+<li id="m22"><span>22</span><div><b>Chisel and Ligolo</b><p>Tunnels and pivoting</p></div><small>6 labs</small></li>
+<li id="m23"><span>23</span><div><b>Aircrack-ng</b><p>Monitor mode, handshakes and reports</p></div><small>8 labs</small></li>
+<li id="m24"><span>24</span><div><b>Bettercap</b><p>Network and Bluetooth inspection</p></div><small>6 labs</small></li>
+<li id="m25"><span>25</span><div><b>Nessus</b><p>Policies, credentialed scans, results and tuning</p></div><small>8 labs</small></li>
+<li id="m26"><span>26</span><div><b>Greenbone OpenVAS</b><p>Feeds, tasks and reports</p></div><small>7 labs</small></li>
+<li id="m27"><span>27</span><div><b>Splunk</b><p>SPL, fields, dashboards and alerts</p></div><small>12 labs</small></li>
+<li id="m28"><span>28</span><div><b>Elastic and Kibana</b><p>KQL, Discover, dashboards and rules</p></div><small>10 labs</small></li>
+<li id="m29"><span>29</span><div><b>Microsoft Sentinel and KQL</b><p>Tables, joins, rules and hunting</p></div><small>10 labs</small></li>
+<li id="m30"><span>30</span><div><b>Wazuh</b><p>Agents, rules, file integrity and response</p></div><small>8 labs</small></li>
+<li id="m31"><span>31</span><div><b>Suricata and Snort</b><p>Rules, alerts and tuning</p></div><small>8 labs</small></li>
+<li id="m32"><span>32</span><div><b>Zeek</b><p>Logs, scripts and hunting</p></div><small>7 labs</small></li>
+<li id="m33"><span>33</span><div><b>Sigma</b><p>Portable detection rules</p></div><small>6 labs</small></li>
+<li id="m34"><span>34</span><div><b>YARA</b><p>Rules for files and memory</p></div><small>8 labs</small></li>
+<li id="m35"><span>35</span><div><b>Velociraptor</b><p>Artifacts, hunts and live response</p></div><small>8 labs</small></li>
+<li id="m36"><span>36</span><div><b>Volatility</b><p>Processes, network and injected code in memory</p></div><small>8 labs</small></li>
+<li id="m37"><span>37</span><div><b>Autopsy and Sleuth Kit</b><p>Disk images, timelines and deleted files</p></div><small>8 labs</small></li>
+<li id="m38"><span>38</span><div><b>CyberChef</b><p>Recipes, encodings and decoding puzzles</p></div><small>6 labs</small></li>
+<li id="m39"><span>39</span><div><b>Ghidra</b><p>Listing, decompiler, types and scripts</p></div><small>12 labs</small></li>
+<li id="m40"><span>40</span><div><b>GDB and pwndbg</b><p>Breakpoints, memory and crashes</p></div><small>8 labs</small></li>
+<li id="m41"><span>41</span><div><b>x64dbg</b><p>Windows debugging step by step</p></div><small>8 labs</small></li>
+<li id="m42"><span>42</span><div><b>Frida and Objection</b><p>Hooks for mobile and desktop apps</p></div><small>8 labs</small></li>
+<li id="m43"><span>43</span><div><b>JADX and Apktool</b><p>Reading and rebuilding Android apps</p></div><small>7 labs</small></li>
+<li id="m44"><span>44</span><div><b>MobSF</b><p>Automatic mobile app review</p></div><small>6 labs</small></li>
+<li id="m45"><span>45</span><div><b>Semgrep and CodeQL</b><p>Finding bugs in source code</p></div><small>8 labs</small></li>
+<li id="m46"><span>46</span><div><b>Gitleaks and TruffleHog</b><p>Secrets in code and history</p></div><small>5 labs</small></li>
+<li id="m47"><span>47</span><div><b>Trivy and Grype</b><p>Images, packages and SBOMs</p></div><small>6 labs</small></li>
+<li id="m48"><span>48</span><div><b>Prowler and ScoutSuite</b><p>Cloud configuration review</p></div><small>7 labs</small></li>
+<li id="m49"><span>49</span><div><b>kubectl and kube-bench</b><p>Cluster checks and hardening</p></div><small>7 labs</small></li>
+<li id="m50"><span>50</span><div><b>MISP and OpenCTI</b><p>Sharing and linking threat intelligence</p></div><small>7 labs</small></li>
+    </ol>
+  </section>
+  <section class="more">
+    <h2>More tracks</h2>
+    <div class="strip" tabindex="0" role="group" aria-label="More tracks"><a href="/tracks/cves/"><img src="/assets/stickers/cves.svg" width="320" height="320" alt="" loading="lazy">Real-World CVEs</a><a href="/tracks/field/"><img src="/assets/stickers/field.svg" width="320" height="320" alt="" loading="lazy">Field Simulator</a><a href="/foundations/"><img src="/assets/stickers/foundations.svg" width="320" height="320" alt="" loading="lazy">Foundations</a><a href="/tracks/web/"><img src="/assets/stickers/web.svg" width="320" height="320" alt="" loading="lazy">Web Application Security</a><a href="/tracks/api/"><img src="/assets/stickers/api.svg" width="320" height="320" alt="" loading="lazy">API Security</a><a href="/tracks/network/"><img src="/assets/stickers/network.svg" width="320" height="320" alt="" loading="lazy">Network Security</a><a href="/tracks/ad/"><img src="/assets/stickers/ad.svg" width="320" height="320" alt="" loading="lazy">Active Directory</a><a href="/tracks/privesc/"><img src="/assets/stickers/privesc.svg" width="320" height="320" alt="" loading="lazy">Privilege Escalation</a><a href="/tracks/wireless/"><img src="/assets/stickers/wireless.svg" width="320" height="320" alt="" loading="lazy">Wireless</a><a href="/tracks/thickclient/"><img src="/assets/stickers/thickclient.svg" width="320" height="320" alt="" loading="lazy">Thick Client</a><a href="/tracks/thinclient/"><img src="/assets/stickers/thinclient.svg" width="320" height="320" alt="" loading="lazy">Thin Client / VDI</a><a href="/tracks/redteam/"><img src="/assets/stickers/redteam.svg" width="320" height="320" alt="" loading="lazy">Red Teaming</a><a href="/tracks/cloud/"><img src="/assets/stickers/cloud.svg" width="320" height="320" alt="" loading="lazy">Cloud Security</a><a href="/tracks/k8s/"><img src="/assets/stickers/k8s.svg" width="320" height="320" alt="" loading="lazy">Containers &amp; Kubernetes</a><a href="/tracks/llm/"><img src="/assets/stickers/llm.svg" width="320" height="320" alt="" loading="lazy">AI / LLM Security</a><a href="/tracks/android/"><img src="/assets/stickers/android.svg" width="320" height="320" alt="" loading="lazy">Android Security</a><a href="/tracks/ios/"><img src="/assets/stickers/ios.svg" width="320" height="320" alt="" loading="lazy">iOS Security</a><a href="/tracks/iot/"><img src="/assets/stickers/iot.svg" width="320" height="320" alt="" loading="lazy">IoT</a><a href="/tracks/firmware/"><img src="/assets/stickers/firmware.svg" width="320" height="320" alt="" loading="lazy">Firmware</a><a href="/tracks/re/"><img src="/assets/stickers/re.svg" width="320" height="320" alt="" loading="lazy">Reverse Engineering</a><a href="/tracks/binexp/"><img src="/assets/stickers/binexp.svg" width="320" height="320" alt="" loading="lazy">Binary Exploitation</a><a href="/tracks/malware/"><img src="/assets/stickers/malware.svg" width="320" height="320" alt="" loading="lazy">Malware Analysis</a><a href="/tracks/detection/"><img src="/assets/stickers/detection.svg" width="320" height="320" alt="" loading="lazy">Detection Engineering</a><a href="/tracks/dfir/"><img src="/assets/stickers/dfir.svg" width="320" height="320" alt="" loading="lazy">DFIR</a><a href="/tracks/threatintel/"><img src="/assets/stickers/threatintel.svg" width="320" height="320" alt="" loading="lazy">Threat Intelligence</a><a href="/tracks/osint/"><img src="/assets/stickers/osint.svg" width="320" height="320" alt="" loading="lazy">OSINT</a><a href="/tracks/darknet/"><img src="/assets/stickers/darknet.svg" width="320" height="320" alt="" loading="lazy">Darknet &amp; OPSEC</a></div>
+  </section>
+  <section class="end">
+    <div><h2>Not open yet</h2><p>Foundations is open and free. Security Tools builds on it, so it is the right place to start.</p></div>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/shellschool" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/shellschool', 'popupwindow')" class="subscribe-form" id="notify">
+      <label for="bd-email" class="subscribe-label">Get an email when a new module or track opens</label>
+      <div class="subscribe-row"><input type="email" name="email" id="bd-email" placeholder="you@example.com" required><input type="hidden" value="1" name="embed"><button type="submit" class="btn btn-primary">Subscribe</button></div>
+    </form>
+  </section>
+  </main>
+
+  <footer>
+    <div class="brand"><span class="glyph" style="font-size:14px;">&gt;_</span> Shell<span class="school">School</span></div>
+    <div class="links">
+      <a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a>
+      <a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a>
+      <a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:hello@shellschool.net">hello@shellschool.net</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/certifications/">Certifications</a>
+      <a href="/certificate-policy.html">Certificate policy</a>
+    </div>
+    <div class="copyright">&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // ---- Theme toggle ----
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme') || 'dark';
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('ss-theme', next); }catch(e){}
+  });
+
+
+  // ---- Signed in? Show the account button instead of Log in and Join ----
+  try{ if(localStorage.getItem('ss-auth')){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
+  document.querySelector('.menu-theme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
+  document.addEventListener('click', function(e){ var m = document.querySelector('.nav-menu[open]'); if(m && (!m.contains(e.target) || e.target.closest('.nav-menu a'))) m.open = false; });
+
+})();
+</script>
+<script src="/assets/find.js?v=4ecf7ca2" defer></script>
+
+</body>
+</html>
