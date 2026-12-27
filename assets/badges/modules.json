@@ -94,7 +94,9 @@
 "short": "Protocols",
 "color": "#FF8FB8",
 "skills": "FTP, SSH, SMTP, SMB, SNMP, LDAP and RDP, and how each one is attacked and protected.",
-"labs": 14
+"labs": 16,
+"tasks": 201,
+"id": "11-protocols"
 },
 "12": {
 "name": "Packet analysis",
