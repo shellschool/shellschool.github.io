@@ -49,14 +49,18 @@
 "short": "Python",
 "color": "#FFC53D",
 "skills": "Scripts that read files, talk to the network and speed up security work.",
-"labs": 14
+"labs": 16,
+"tasks": 192,
+"id": "06-python"
 },
 "07": {
 "name": "Virtualisation and cloud",
 "short": "Cloud basics",
 "color": "#4FC3F7",
 "skills": "Virtual machines, containers and the building blocks of the cloud.",
-"labs": 12
+"labs": 16,
+"tasks": 210,
+"id": "07-virtualisation"
 },
 "08": {
 "name": "Networking fundamentals",
