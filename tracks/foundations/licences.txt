@@ -66,3 +66,63 @@ This work product was created in part using generative AI.
 [DISTRIBUTION STATEMENT A] This material has been approved for public release and unlimited distribution.  Please see Copyright notice for non-US Government use and distribution.
 
 DM24-0278
+
+==============================================================================
+ATT&CK: names, numbers and connections of ATT&CK for Enterprise, version 20.2
+Used in: Technique Library, Coverage Map, Mapping Table (module 24)
+Source:  https://github.com/mitre-attack/attack-stix-data
+Changed: stored in a shorter form, the explanations are in our own words
+==============================================================================
+
+LICENSE
+
+The MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use ATT&CK(R) for research, development, and commercial purposes. Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.
+
+"(C) 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation."
+
+DISCLAIMERS
+
+MITRE does not claim ATT&CK enumerates all possibilities for the types of actions and behaviors documented as part of its adversary model and framework of techniques. Using the information contained within ATT&CK to address or cover full categories of techniques will not guarantee full defensive coverage as there may be undisclosed techniques or variations on existing techniques not documented by ATT&CK.
+
+ALL DOCUMENTS AND THE INFORMATION CONTAINED THEREIN ARE PROVIDED ON AN "AS IS" BASIS AND THE CONTRIBUTOR, THE ORGANIZATION HE/SHE REPRESENTS OR IS SPONSORED BY (IF ANY), THE MITRE CORPORATION, ITS BOARD OF TRUSTEES, OFFICERS, AGENTS, AND EMPLOYEES, DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION THEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. See our FAQ for more information on how to use and represent the ATT&CK name.
+
+==============================================================================
+CIS Controls, version 8.1: titles of the 18 controls, numbers of safeguards
+Used in: controls.csv in the lab "CIS Controls" (module 24)
+Source:  https://www.cisecurity.org/controls
+Licence: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0
+         International, https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+Changed: nothing in the titles. The explanations in the lab are our own words.
+==============================================================================
+
+CIS Controls is a registered trademark of the Center for Internet Security, Inc.
+This project has no connection with CIS, and CIS has not checked or approved it.
+
+==============================================================================
+D3FEND: names, numbers and short definitions, version 1.6.0
+Used in: Defence Library (module 24)
+Source:  https://github.com/d3fend/d3fend-ontology
+Changed: stored in a shorter form
+==============================================================================
+
+MIT License
+
+Copyright (c) 2022 The MITRE Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

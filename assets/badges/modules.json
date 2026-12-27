@@ -205,7 +205,9 @@
 "short": "Frameworks",
 "color": "#8FA8FF",
 "skills": "ATT&CK, the kill chain, PTES and NIST, and the jobs that use them.",
-"labs": 10
+"labs": 15,
+"tasks": 183,
+"id": "24-frameworks"
 },
 "25": {
 "name": "Pentest methodology",
@@ -257,7 +259,9 @@
 "short": "SOC basics",
 "color": "#4FC3F7",
 "skills": "Monitoring, alerts, triage and the daily work of a SOC.",
-"labs": 14
+"labs": 16,
+"tasks": 201,
+"id": "30-security-operations"
 },
 "31": {
 "name": "Compliance and standards",
