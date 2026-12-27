@@ -1,7 +1,7 @@
 const {chromium}=require('/opt/npm-tools/node_modules/playwright');const http=require('http'),fs=require('fs'),path=require('path');
 (async()=>{const {PGlite}=await import('@electric-sql/pglite');const {execFileSync}=require('child_process');
 const R='/tmp/acc-site';execFileSync('rm',['-rf',R]);fs.cpSync('/home/claude/w/accounts',R,{recursive:true,filter:f=>!f.includes('node_modules')&&!/\/\.git$/.test(f)});
-fs.symlinkSync('/home/claude/accounts-build/node_modules',R+'/accounts-src/node_modules');fs.copyFileSync('/home/claude/accounts-build/config.test.js',R+'/accounts-src/config.js');execFileSync('node',[R+'/accounts-src/build.mjs']);
+fs.symlinkSync('/home/claude/accounts-build/node_modules',R+'/accounts-src/node_modules');fs.copyFileSync('/home/claude/accounts-build/config.test.js',R+'/accounts-src/config.js');fs.writeFileSync(R+'/accounts-src/build.mjs',fs.readFileSync(R+'/accounts-src/build.mjs','utf8').replace('kpfqrqujjolmoletszcv.supabase.co','demo.supabase.co'));execFileSync('node',[R+'/accounts-src/build.mjs']);
 if(fs.existsSync('/tmp/acc-found'))fs.cpSync('/tmp/acc-found',R+'/foundations',{recursive:true});
 const db=new PGlite();const t=fs.readFileSync('db.test.mjs','utf8');await db.exec(/db\.exec\(`(create role anon[\s\S]*?)`\)/.exec(t)[1]);await db.exec(fs.readFileSync('/home/claude/w/accounts/supabase/schema.sql','utf8'));
 let n=0;const uid=()=>`00000000-0000-4000-8000-${String(++n).padStart(12,'0')}`;const factors={};const b64=o=>Buffer.from(JSON.stringify(o)).toString('base64url');
