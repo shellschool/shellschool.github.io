@@ -85,7 +85,9 @@
 "short": "DNS and DHCP",
 "color": "#C792FF",
 "skills": "How names, addresses and routes get traffic to the right place.",
-"labs": 12
+"labs": 14,
+"tasks": 181,
+"id": "10-dns-routing"
 },
 "11": {
 "name": "Common protocols",
