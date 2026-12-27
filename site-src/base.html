@@ -296,15 +296,6 @@
   .subscribe-row input[type="email"]:focus{outline:none;border-color:var(--brand-green);}
   .subscribe-row .btn{padding:12px 22px;white-space:nowrap;}
 
-  footer{
-    border-top:1px solid var(--border);padding:40px 0;
-    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
-  }
-  footer .brand{font-size:15px;}
-  footer .links{display:flex;gap:24px;flex-wrap:wrap;}
-  footer .links a{color:var(--ink-muted);font-size:13px;}
-  footer .links a:hover{color:var(--ink);}
-  .copyright{color:var(--ink-muted);font-size:12px;width:100%;text-align:center;margin-top:24px;}
 
   @media (max-width:860px){
     .optional-grid{grid-template-columns:1fr 1fr;}
@@ -393,13 +384,11 @@
 
 <header>
   <div class="wrap topbar">
-    <div class="brand">
-      <span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span>
-    </div>
+    <a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>
     <nav class="nav-main" aria-label="Main">
-      <a href="/foundations/">Foundations</a>
-      <a href="#tracks">Tracks</a>
+      <a href="/#tracks">Tracks</a>
       <a href="/certifications/">Certifications</a>
+      <a href="/tracks/foundations/#/commands">Commands</a>
       <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
     </nav>
     <div class="nav-side">
@@ -407,14 +396,16 @@
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
+      <a href="/account/" class="nav-me" data-out aria-label="My profile" title="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg></a>
       <a href="/login/" class="nav-login" data-out>Log in</a>
       <a href="/signup/" class="nav-cta" data-out>Join free</a>
-      <a href="/account/" class="nav-cta" data-in hidden>My account</a>
+      <a href="/account/" class="nav-cta" data-in hidden>My profile</a>
       <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
-      <a href="/foundations/">Foundations</a>
-      <a href="#tracks">Tracks</a>
+      <a href="/#tracks">Tracks</a>
       <a href="/certifications/">Certifications</a>
+      <a href="/tracks/foundations/#/commands">Commands</a>
       <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+      <a href="/account/" data-out>My profile</a>
         <button type="button" class="menu-theme">Dark or light</button>
       </div></details>
     </div>
@@ -427,7 +418,7 @@
     <h1>Learn hacking in your browser.</h1>
     <p class="lede">Real skills on simulated Linux and Windows computers. Start free, from your very first command.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" id="heroGo" href="/foundations/">Start learning free</a>
+      <a class="btn btn-primary" id="heroGo" href="/tracks/foundations/">Start learning free</a>
       <a class="btn btn-secondary" href="/signup/" data-out>Join free</a>
     </div>
     <ul class="ticks" id="heroNote"><li>No install</li><li>No card</li><li>No experience needed</li></ul>
@@ -441,15 +432,15 @@
       <div class="show-frame">
         <div class="player" id="player">
           <div class="screen">
-          <div role="tabpanel" id="show-build" aria-labelledby="tab-build" data-t="Build a PC" data-m="How computers work" data-u="/foundations/#/m/01-how-computers-work/01-build-and-boot"><video src="/assets/film/build.mp4" poster="/assets/film/build.webp" width="1680" height="1050" muted playsinline preload="metadata" aria-label="Silent clip: a motherboard is fitted with memory, an SSD, a graphics card and a power cable, then switched on"></video></div>
-          <div role="tabpanel" id="show-hunt" aria-labelledby="tab-hunt" data-t="Hunt a hacker" data-m="Linux 101" data-u="/foundations/#/m/02-linux-101/13-the-break-in" hidden><video src="/assets/film/hunt.mp4" poster="/assets/film/hunt.webp" width="1680" height="1050" muted playsinline preload="none" aria-label="Silent clip: a terminal search finds the attacker's login, then every page that address opened"></video></div>
-          <div role="tabpanel" id="show-logs" aria-labelledby="tab-logs" data-t="Read Windows logs" data-m="Windows 101" data-u="/foundations/#/m/04-windows-101/09-event-logs" hidden><video src="/assets/film/logs.mp4" poster="/assets/film/logs.webp" width="1680" height="1050" muted playsinline preload="none" aria-label="Silent clip: Event Viewer is filtered to event 4625 and shows 23 failed sign-ins"></video></div>
+          <div role="tabpanel" id="show-build" aria-labelledby="tab-build" data-t="Build a PC" data-m="How computers work" data-u="/tracks/foundations/#/m/01-how-computers-work/01-build-and-boot"><video src="/assets/film/build.mp4" poster="/assets/film/build.webp" width="1680" height="1050" muted playsinline preload="metadata" aria-label="Silent clip: a motherboard is fitted with memory, an SSD, a graphics card and a power cable, then switched on"></video></div>
+          <div role="tabpanel" id="show-hunt" aria-labelledby="tab-hunt" data-t="Hunt a hacker" data-m="Linux 101" data-u="/tracks/foundations/#/m/02-linux-101/13-the-break-in" hidden><video src="/assets/film/hunt.mp4" poster="/assets/film/hunt.webp" width="1680" height="1050" muted playsinline preload="none" aria-label="Silent clip: a terminal search finds the attacker's login, then every page that address opened"></video></div>
+          <div role="tabpanel" id="show-logs" aria-labelledby="tab-logs" data-t="Read Windows logs" data-m="Windows 101" data-u="/tracks/foundations/#/m/04-windows-101/09-event-logs" hidden><video src="/assets/film/logs.mp4" poster="/assets/film/logs.webp" width="1680" height="1050" muted playsinline preload="none" aria-label="Silent clip: Event Viewer is filtered to event 4625 and shows 23 failed sign-ins"></video></div>
           <button class="big-play" type="button" aria-label="Play" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></button>
           </div>
           <div class="player-bar">
             <button class="pb-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="i-play" d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg><span>Pause</span></button>
             <p><b id="pbT">Build a PC</b><span id="pbM">How computers work</span></p>
-            <a id="pbGo" href="/foundations/#/m/01-how-computers-work/01-build-and-boot">Try this lab</a>
+            <a id="pbGo" href="/tracks/foundations/#/m/01-how-computers-work/01-build-and-boot">Try this lab</a>
             <button class="pb-full" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
           </div>
         </div>
@@ -529,7 +520,7 @@
       <h2>Your first lab takes a few minutes</h2>
       <p>Start now without an account. New Foundations modules open one at a time.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/foundations/">Start learning free</a>
+        <a class="btn btn-primary" href="/tracks/foundations/">Start learning free</a>
         <a class="btn btn-secondary" href="/signup/" data-out>Join free</a>
       </div>
       <form
@@ -549,22 +540,7 @@
     </div>
   </section>
 
-  <footer>
-    <div class="brand"><span class="glyph" style="font-size:14px;">&gt;_</span> Shell<span class="school">School</span></div>
-    <div class="links">
-      <a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a>
-      <a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a>
-      <a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a>
-      <a href="mailto:hello@shellschool.net">hello@shellschool.net</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/disclaimer.html">Disclaimer</a>
-      <a href="/certifications/">Certifications</a>
-      <a href="/certificate-policy.html">Certificate policy</a>
-    </div>
-    <div class="copyright">&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</div>
-  </footer>
+
 </div>
 
 <script>
@@ -635,7 +611,7 @@
   }
   function choose(b){ goal = b.dataset.g; tabs.forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); x.tabIndex = x === b ? 0 : -1; }); drawPath(); }
   tabs.forEach(function(b, i){ b.addEventListener('click', function(){ choose(b); }); b.addEventListener('keydown', function(e){ var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if(n){ var t = tabs[(i + n + tabs.length) % tabs.length]; t.focus(); choose(t); } }); });
-  [path, document.getElementById('zones')].forEach(function(box){ box.addEventListener('click', function(e){ var b = e.target.closest('.step'); if(!b) return; if(b.dataset.t === 'foundations'){ location.href = '/foundations/'; return; }
+  [path, document.getElementById('zones')].forEach(function(box){ box.addEventListener('click', function(e){ var b = e.target.closest('.step'); if(!b) return; if(b.dataset.t === 'foundations'){ location.href = '/tracks/foundations/'; return; }
     var it = catalogRoot.querySelector('.catalog-item[data-key="' + b.dataset.t + '"]'); if(!it) return; it.classList.add('open'); it.querySelector('.catalog-head').setAttribute('aria-expanded', 'true'); it.scrollIntoView({ block: 'start' }); it.querySelector('.catalog-head').focus({ preventScroll: true }); }); });
 
   // ---- Numbers, and a way back for people who have already started ----
@@ -643,7 +619,7 @@
     var live = openMods(), labs = 0, sum = 0, full = 0; live.forEach(function(m){ var p = progress(m); labs += m.labs; sum += p.sum; full += p.full; });
     document.getElementById('fLabs').textContent = labs; if(!sum) return;
     var last = ''; try{ last = (JSON.parse(localStorage.getItem('ss-foundations-v1')) || {}).last || ''; }catch(e){}
-    var go = document.getElementById('heroGo'); go.textContent = 'Continue learning'; go.href = /^[\w-]+\/[\w-]+$/.test(last) ? '/foundations/#/m/' + last : '/foundations/';
+    var go = document.getElementById('heroGo'); go.textContent = 'Continue learning'; go.href = /^[\w-]+\/[\w-]+$/.test(last) ? '/tracks/foundations/#/m/' + last : '/tracks/foundations/';
     document.getElementById('heroNote').innerHTML = '<li class="now">' + (full ? full + ' of ' + labs + ' labs complete' : 'You have started. Finish your first lab next.') + '</li>';
   }
 

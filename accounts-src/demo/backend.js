@@ -1,7 +1,8 @@
 // Stand-in for the real server. Everything is made up and lives only in this browser tab. It never contacts the database.
 const KEY = 'ss-demo', DAY = 864e5, now = Date.now(), iso = (d) => new Date(now - d * DAY).toISOString();
 const MODS = await fetch('/assets/modules.json').then((r) => r.json()).then((j) => j['shellschool-foundations'].modules.filter((m) => m.p?.length));
-const progress = (k) => { const labs = {}; let n = 0; for (const m of MODS) for (const [l, t] of m.p) { if (n++ >= k) break; labs[`${m.url.split('/m/')[1]}/${l}`] = { read: 1, solved: now, best: 100, quiz: [4, 4], full: now, done: Object.fromEntries(Array.from({ length: t }, (_, i) => ['t' + i, now])) }; } return { v: 1, labs, eggs: {}, cmds: {}, started: now - 40 * DAY, days: {} }; };
+const CMDS = await fetch('/assets/commands.json').then((r) => r.json()).then((j) => j.flatMap(([, L]) => L.map(([c]) => c))).catch(() => []);
+const progress = (k) => { const labs = {}; let n = 0; for (const m of MODS) for (const [l, t] of m.p) { if (n++ >= k) break; labs[`${m.url.split('/m/')[1]}/${l}`] = { read: 1, solved: now, best: 100, quiz: [4, 4], full: now, done: Object.fromEntries(Array.from({ length: t }, (_, i) => ['t' + i, now - Math.floor(Math.max(0, k - n) / 4) * (n % 3 ? 1 : 1.4) * DAY])) }; } return { v: 1, labs, eggs: {}, cmds: k > 100 ? Object.fromEntries(CMDS.map((c, i) => [c, (i * 7) % 5 ? 1 + ((i * 13) % 14) : 0]).filter(([, x]) => x)) : k ? { ls: 12, cd: 11, cat: 7, pwd: 3, grep: 2 } : {}, started: now - 40 * DAY, days: {} }; };
 const ALL = MODS.reduce((a, m) => a + m.p.length, 0);
 const FIRST = 'Emma Jack Olivia Harry Charlotte George Amelia Thomas Grace Oliver Chloe Henry Lucy Ethan Hannah Logan Megan Dylan Abigail Connor Ellie Mason Lauren Austin Sophie Caleb Rachel Jacob Molly Hunter Rebecca Wyatt Holly Luke Natalie Cole'.split(' '), LAST = 'Bennett Carter Hughes Parker Foster Coleman Reed Morgan Turner Hayes Brooks Collins Walsh Sanders Price Griffin Barnes Fletcher Palmer Dawson Ellis Harper Webb Lawson Pearson Hudson Mills Spencer Chapman Holt Gibson Porter Shaw Barrett Knight Lane'.split(' ');
 let r = 7; const rnd = (n) => Math.floor((r = (r * 16807) % 2147483647) / 2147483647 * n);
@@ -29,4 +30,4 @@ export const sb = {
   rpc: async (f, a) => { const x = rpcs[f](a ?? {}); save(); return structuredClone(x); },
   from: (t) => ({ select: () => t === 'certificates' ? Promise.resolve(ok(structuredClone(D.certs.filter((c) => c.user_id === as)))) : { eq: () => ({ maybeSingle: async () => ok(structuredClone(me())) }) }, update: (v) => ({ eq: async () => { Object.assign(me(), v); save(); return ok(); } }) }),
 };
-export const ready = true, sync = async () => ({ ok: true }), forget = () => {}, local = { get data() { return progress(as === 'tester' ? ALL : me()?.labs_done ?? 0); } };
+export const ready = true, sync = async () => ({ ok: true }), forget = () => {}, local = { import: () => {}, get data() { return progress(as === 'tester' ? ALL : me()?.labs_done ?? 0); } };

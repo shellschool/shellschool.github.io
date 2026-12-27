@@ -13,16 +13,20 @@ base=re.sub(r"  header, \.how-card.*?\n  \}\n","  header,.btn-secondary,.theme-t
 pl=[l for l in st.split('\n') if re.match(r"  (\.show-tabs|\.player|\.screen|\.big-play|\.player-bar|html\[data-theme=\"light\"\] \.player)",l)]
 pl.append("  @media (max-width:480px){ .show-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;} .show-tabs button{padding:6px 4px;font-size:13px;line-height:1.25;border-radius:12px;min-height:46px;} .show-tabs i{left:14px;right:14px;bottom:4px;} .player{border-radius:14px;} .screen{aspect-ratio:741/700;} .screen video{object-position:100% 50%;} .big-play{width:68px;height:68px;margin:-34px 0 0 -34px;} .player-bar{gap:8px;padding:8px;} .player-bar p{display:none;} .player-bar button,.player-bar a{flex:1;justify-content:center;min-height:44px;padding:0 6px;font-size:13px;gap:6px;min-width:0;} }")
 S=base+css+'\n'.join(pl)+'\n'+tail
-wr(H+'assets/pages.css',S); wr(H+'assets/find.js',rd(D+'find.js')); hv=lambda s:hashlib.sha1(s.encode()).hexdigest()[:8]; CV,FV=hv(S),hv(rd(D+'find.js'))
-head=o[:o.index('<style>')]; header=o[o.index('</style>')+8:o.index('</header>')+9]; foot=o[o.index('  <footer>'):o.index('</footer>')+9]
+hv=lambda s:hashlib.sha1(s.encode()).hexdigest()[:8]
+# shell/: the top bar, the footer, the falling characters and the search box, the same on every page
+sh=lambda f:rd(D+'shell/'+f); foot=sh('foot.html').strip(); footcss=sh('me.css')+sh('foot.css'); fjs=rd(D+'find.js').replace('find.css?v=0','find.css?v='+hv(sh('find.css')))
+for f,x in {'pages.css':S,'find.js':fjs,'find.css':sh('find.css'),'shell.css':sh('shell.css'),'foot.css':footcss,'shell.js':sh('shell.js'),'rain.js':sh('rain.js')}.items(): wr(H+'assets/'+f,x)
+CV,FV,QV=hv(S),hv(fjs),hv(footcss); RAIN=f'<script src="/assets/rain.js?v={hv(sh("rain.js"))}" defer></script>'
+head=o[:o.index('<style>')]; header=o[o.index('</style>')+8:o.index('</header>')+9]
 s=o[o.rindex('<script>'):]; s=s[:s.index('  // ---- Pick a goal ----')]; plain=s[:s.index('  // ---- Watch a lab')]
 tabs=re.search(r'      <div class="show-tabs".*?</div>\n',o,re.S)[0]; i=o.index('        <div class="player" id="player">'); player=o[i:o.index('        <img class="stick s1"')]
-find=f'<script src="/assets/find.js?v={FV}" defer></script>'; link=f'<link rel="stylesheet" href="/assets/pages.css?v={CV}">\n</head>'
+find=f'<script src="/assets/find.js?v={FV}" defer></script>'; fl=f'<link rel="stylesheet" href="/assets/foot.css?v={QV}">'; foot+='\n'+RAIN; link=f'<link rel="stylesheet" href="/assets/pages.css?v={CV}">\n{fl}\n</head>'
 JOBS=[('break','Break into systems','web api network ad privesc wireless thickclient thinclient redteam'),('cloud','Cloud and AI','cloud k8s llm'),('devices','Phones and gadgets','android ios iot firmware'),('software','Take software apart','re binexp malware'),('catch','Catch attackers','detection dfir threatintel osint darknet'),('zones','Practise','tools cves field')]
 KEYS=[k for _,_,x in JOBS for k in x.split()]; assert len(KEYS)==27 and len(J)==28
 EX=[('root-web','web api'),('root-net','network privesc'),('root-ad','ad'),('root-cloud','cloud k8s'),('root-mobile','android ios'),('root-device','iot firmware wireless'),('root-client','thickclient thinclient'),('root-ai','llm'),('root-red','redteam')]
 hours=lambda n:'About '+str(5*int(n*.75/5+.5) if n*.75<40 else 10*int(n*.75/10+.5))+' hours'
-href=lambda k:'/foundations/' if k=='foundations' else f'/tracks/{k}/'
+href=lambda k:'/tracks/foundations/' if k=='foundations' else f'/tracks/{k}/'
 COL={'tools':'#34E27A','cves':'#FF5A52','field':'#C792FF','web':'#34E27A','network':'#4FC3F7','ad':'#FFC53D','cloud':'#8FA8FF','api':'#FF8FB8','llm':'#C792FF','privesc':'#FF9A4D','redteam':'#FF5A52','android':'#FF8FB8','ios':'#8FA8FF','thickclient':'#2ED3B7','thinclient':'#C9E64A','k8s':'#4FC3F7','wireless':'#FFC53D','iot':'#FF9A4D','firmware':'#34E27A','re':'#C792FF','binexp':'#FF5A52','malware':'#C9E64A','dfir':'#4FC3F7','detection':'#34E27A','osint':'#FFC53D','threatintel':'#FF9A4D','darknet':'#C792FF'}
 CAT={'break':('#34E27A','The work of a penetration tester, from one web page to a whole company.'),'cloud':('#8FA8FF','What companies build today, and how it breaks.'),'devices':('#FF9A4D','Take apart what people carry and plug in.'),'software':('#C792FF','Read programs without their source code.'),'catch':('#4FC3F7','Find attackers, follow them and stop them.'),'zones':('#FFC53D','Three zones for real tools, famous holes and work with your hands.')}
 sys.path.insert(0,D+'badges'); from subbadges import MAP
@@ -46,7 +50,7 @@ ex=''.join(f'<li><a href="/certifications/#root-{k}"><img src="/assets/certs/roo
 glass='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.3-4.3"/></svg>'
 # the school in numbers: stickers with the whole plan, and what is open today under each
 ST=T('foundations')['stats']; ALLM=sum(len(t['modules']) for t in J.values()); ALLL=sum(m['labs'] for t in J.values() for m in t['modules']); OPM=sum(1 for m in F if m.get('url'))
-NUM=[('Tracks',len(J),'#34E27A','1 open today','#tracks'),('Modules',ALLM,'#4FC3F7',f'{OPM} open today','/foundations/'),('Labs',ALLL,'#FFC53D',f'{labs} open today','/foundations/'),('Tasks',ST['tasks'],'#FF9A4D','all open today','/foundations/'),('Quiz',ST['quiz'],'#FF8FB8','questions, all open today','/foundations/'),('Exams',len(EX),'#C792FF','planned','/certifications/')]
+NUM=[('Tracks',len(J),'#34E27A','1 open today','#tracks'),('Modules',ALLM,'#4FC3F7',f'{OPM} open today','/tracks/foundations/'),('Labs',ALLL,'#FFC53D',f'{labs} open today','/tracks/foundations/'),('Tasks',ST['tasks'],'#FF9A4D','all open today','/tracks/foundations/'),('Quiz',ST['quiz'],'#FF8FB8','questions, all open today','/tracks/foundations/'),('Exams',len(EX),'#C792FF','planned','/certifications/')]
 STATS=''.join(f'<li style="--c:{c}"><a href="{u}"><span class="tl"><span class="sk"><b data-n="{n}">{n:,}</b></span><span class="pl"><i>#</i> {t}</span></span><small>{d}</small></a></li>' for t,n,c,d,u in NUM)
 stick=lambda k,c,t:f'<a class="{c}" href="{href(k)}"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="{t}"></a>'
 home=f'''
@@ -57,7 +61,7 @@ home=f'''
     <div>
       <h1>Learn hacking in your browser.</h1>
       <p class="lede">Real computers, simulated in a browser tab. You read a short lesson, solve a real problem and earn a badge. Start from your very first command.</p>
-      <div class="cta-row"><a class="btn btn-primary" id="heroGo" href="/foundations/">Start learning free</a><a class="btn btn-secondary" href="#tracks">See all tracks</a></div>
+      <div class="cta-row"><a class="btn btn-primary" id="heroGo" href="/tracks/foundations/">Start learning free</a><a class="btn btn-secondary" href="#tracks">See all tracks</a></div>
       <ul class="note" id="heroNote"><li>No install</li><li>No card</li><li>No experience needed</li></ul>
     </div>
     <div class="rig" aria-label="Watch a lab">
@@ -73,13 +77,13 @@ home=f'''
 
   <section class="f1" id="start">
     <div class="f1-t">
-      <a href="/foundations/" tabindex="-1" aria-hidden="true"><img src="/assets/stickers/foundations.svg" width="320" height="320" alt=""></a>
+      <a href="/tracks/foundations/" tabindex="-1" aria-hidden="true"><img src="/assets/stickers/foundations.svg" width="320" height="320" alt=""></a>
       <div>
         <h2>Everybody starts with Foundations</h2>
         <p>Computers, Linux, Windows, networks, code, web and cryptography. Every other track builds on it, and it is free.</p>
         <div class="f1-n"><div><b>{sum(1 for m in F if m.get("url"))} of {len(F)}</b><span>modules open</span></div><div><b id="fLabs">{labs}</b><span>labs open</span></div><div><b>{hours(labs).replace("About ","").replace(" hours","")}</b><span>hours of practice</span></div></div>
       </div>
-      <div class="f1-c"><a class="btn" id="fGo" href="/foundations/">Open Foundations</a><small id="fNote"></small></div>
+      <div class="f1-c"><a class="btn" id="fGo" href="/tracks/foundations/">Open Foundations</a><small id="fNote"></small></div>
     </div>
     <ul class="f1-b" aria-label="Foundations modules">{FB}</ul>
     <p class="f1-l" id="fLine">Pick a badge. The grey ones are being built.</p>
@@ -102,7 +106,7 @@ home=f'''
     <div class="rt-j" role="group" aria-label="Jobs">{RB}</div>
     <p class="rt-s" id="jobText" role="status"></p>
     <ol class="rt-l" id="route"></ol>
-    <div class="rt-e"><div><b id="jobLabs"></b><small>labs, open and planned</small></div><div><b id="jobHours"></b><small>hours of practice</small></div><div class="rt-x" id="jobExams"></div><a class="btn btn-primary" href="/foundations/">Start this way</a></div>
+    <div class="rt-e"><div><b id="jobLabs"></b><small>labs, open and planned</small></div><div><b id="jobHours"></b><small>hours of practice</small></div><div class="rt-x" id="jobExams"></div><a class="btn btn-primary" href="/tracks/foundations/">Start this way</a></div>
     <script type="application/json" id="routes">{RJ}</script>
   </section>
 
@@ -122,18 +126,17 @@ home=f'''
   </section>
 
   <section class="end">
-    <div><h2>Your first lab takes a few minutes</h2><p>Start without an account. Your progress is saved in your browser.</p><div class="cta-row"><a class="btn btn-primary" href="/foundations/">Start learning free</a><a class="btn btn-secondary" href="/signup/" data-out>Join free</a></div></div>
+    <div><h2>Your first lab takes a few minutes</h2><p>Start without an account. Your progress is saved in your browser.</p><div class="cta-row"><a class="btn btn-primary" href="/tracks/foundations/">Start learning free</a><a class="btn btn-secondary" href="/signup/" data-out>Join free</a></div></div>
     {news}
   </section>
   </main>
 
-{foot}
 </div>
+{foot}
 '''
-out=head+link.replace('\n</head>','\n<style>\n'+rd(D+'home.css')+'</style>\n</head>')+header[header.index('<body>'):]+home+'\n'+s+wall+'})();\n</script>\n'+find+'\n\n</body>\n</html>\n'
+out=head+link.replace('\n</head>','\n<style>\n'+rd(D+'home.css')+'</style>\n</head>')+header[header.index('<body>'):].replace('href="/#tracks"','href="#tracks"')+home+'\n'+s+wall+'})();\n</script>\n'+find+'\n\n</body>\n</html>\n'
 out=re.sub(r'(/assets/film/\w+\.(?:mp4|webp))"',r'\1?v=2"',out); wr(H+'index.html',out)
-hdr=header[header.index('<body>'):].replace('href="#tracks"','href="/#tracks"').replace('<div class="brand">\n      <span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span>\n    </div>','<a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>')
-assert '<a class="brand" href="/">' in hdr
+hdr=header[header.index('<body>'):]
 def page(k):
     t=T(k); M=t['modules']; n=sum(m['labs'] for m in M); u=f'https://shellschool.net/tracks/{k}/'; N=e(t['name']); desc=e(f"{t['name']}: {t['description']}. {len(M)} modules with {n} hands-on labs planned.")
     h=re.sub(r'<title>.*?</title>',f'<title>{N} | Shell School</title>',head)
@@ -158,7 +161,7 @@ def page(k):
       <div class="top"><h1>{N}</h1><span class="tag">Coming soon</span></div>
       <p class="sum">{e(t["description"])}.</p>
       <dl class="facts"><div><dt>Modules</dt><dd>{len(M)}<small>one topic each</small></dd></div><div><dt>Labs</dt><dd>{n}<small>planned, all hands-on</small></dd></div><div><dt>Study time</dt><dd>{hours(n)}<small>at 45 minutes for each lab</small></dd></div></dl>
-      <div class="cta-row"><a class="btn btn-primary" href="/foundations/">Start with Foundations</a><a class="btn btn-secondary" href="#notify">Tell me when it opens</a></div>
+      <div class="cta-row"><a class="btn btn-primary" href="/tracks/foundations/">Start with Foundations</a><a class="btn btn-secondary" href="#notify">Tell me when it opens</a></div>
     </div>
   </section>
   <section class="sub">
@@ -176,12 +179,14 @@ def page(k):
   </section>
   </main>
 
-{foot}
 </div>
+{foot}
 '''
     wr(H+f'tracks/{k}/index.html',h+link+hdr+body+'\n'+plain+'})();\n</script>\n'+find+'\n\n</body>\n</html>\n')
 for k in KEYS: page(k)
 wr(H+'tracks/index.html','<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>All tracks | Shell School</title><link rel="canonical" href="https://shellschool.net/"><meta http-equiv="refresh" content="0;url=/#tracks"></head><body><p><a href="/#tracks">See all main modules</a></p></body></html>\n')
+# Foundations used to live at /foundations/. Old links keep working, with the lab they point to.
+wr(H+'foundations/index.html','<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Foundations | Shell School</title><link rel="canonical" href="https://shellschool.net/tracks/foundations/"><meta name="robots" content="noindex"><script>location.replace("/tracks/foundations/"+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=/tracks/foundations/"></noscript></head><body><p><a href="/tracks/foundations/">Foundations has moved here</a></p></body></html>\n')
 # the numbers and module lists of the exams follow modules.json
 def exam(m):
     k=m[1]; T2=[T(z) for z in next(b for a,b in EX if a=='root-'+k).split()]; n=sum(len(t['modules']) for t in T2); lb=sum(x['labs'] for t in T2 for x in t['modules']); h=m[0]
@@ -190,7 +195,15 @@ def exam(m):
     box=''.join(f'<h4>{e(t["name"])}<span>{len(t["modules"])} modules, {sum(x["labs"] for x in t["modules"])} labs</span></h4><ul class="mods">'+''.join(f'<li title="{e(x.get("d") or x["n"])}">{e(x["n"])}</li>' for x in t['modules'])+'</ul>' for t in T2)
     return re.sub(r'<div class="modbox">.*?</div></details>',lambda q:f'<div class="modbox">{box}</div></details>',h,flags=re.S)
 c=re.sub(r'<article class="cert" id="root-(\w+)">.*?</article>',exam,c,flags=re.S)
-# the finder on the certifications page
-if 'find.js' in c: c2=re.sub(r'find\.js\?v=\w+','find.js?v='+FV,c)
-else: c2=c.replace('</body>',find+'\n</body>')
-wr(H+'certifications/index.html',c2); print(len(out),V,labs,CV,FV)
+# the parts of shell/ on the pages that are not made here
+def put(s,k,x): return re.sub(rf'<!--{k}-->.*?<!--/{k}-->',lambda _:f'<!--{k}-->{x}<!--/{k}-->',s,flags=re.S)
+top=sh('top.html').strip(); SH=f'<link rel="stylesheet" href="/assets/shell.css?v={hv(sh("shell.css"))}">\n{fl}'; TOP=f'<div class="bg-grid"></div>\n{top}'; END=f'{foot}\n<script src="/assets/shell.js?v={hv(sh("shell.js"))}" defer></script>\n{find}'
+c=re.sub(r'<header>.*?</header>',lambda _:top.replace('<a href="/certifications/">','<a href="/certifications/" aria-current="page">'),c,flags=re.S); c=re.sub(r'\n?<link rel="stylesheet" href="/assets/foot.css[^>]*>','',c).replace('</head>','\n'+fl+'</head>',1)
+c=re.sub(r'\n?<script src="/assets/find\.js[^>]*></script>','',c).replace('</body>',find+'\n</body>'); wr(H+'certifications/index.html',put(c,'foot',foot))
+import glob
+for f in [H+x+'.html' for x in ('terms','privacy','disclaimer','certificate-policy')]+[p for d in ('login','signup','account','admin','verify','demo') for p in glob.glob(H+d+'/**/index.html',recursive=True)]:
+    x=rd(f); wr(f,put(put(put(x,'css',SH),'top',TOP),'foot',END))
+# the footer inside the Foundations app is the same file. It goes there when that repository is next door, or named in FND.
+FND=os.environ.get('FND',H+'../shellschool-foundations')+'/src/shell/'
+if os.path.isdir(FND): wr(FND+'foot.css',sh('foot.css')); wr(FND+'rain.js',sh('rain.js')); wr(FND+'foot.js','// Made by shellschool.github.io/site-src/make.py from shell/foot.html\nexport default '+json.dumps(foot.split('\n<script')[0])+';\n')
+print(len(out),V,labs,CV,FV)

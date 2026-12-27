@@ -34,7 +34,8 @@
     }catch(e){}
   })();
 </script>
-<link rel="stylesheet" href="/assets/pages.css?v=988bc56d">
+<link rel="stylesheet" href="/assets/pages.css?v=4f0ba811">
+<link rel="stylesheet" href="/assets/foot.css?v=97110180">
 <style>
   /* ===== the home page ===== */
   .h-hero{display:grid;grid-template-columns:minmax(0,392px) minmax(0,1fr);gap:44px;align-items:center;padding:44px 0 92px;} .h-hero h1{font-size:clamp(40px,4.7vw,58px);margin:0 0 18px;} .h-hero .lede{margin:0;} .h-hero .cta-row{margin-top:28px;}
@@ -73,13 +74,11 @@
 
 <header>
   <div class="wrap topbar">
-    <div class="brand">
-      <span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span>
-    </div>
+    <a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>
     <nav class="nav-main" aria-label="Main">
-      <a href="/foundations/">Foundations</a>
       <a href="#tracks">Tracks</a>
       <a href="/certifications/">Certifications</a>
+      <a href="/tracks/foundations/#/commands">Commands</a>
       <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
     </nav>
     <div class="nav-side">
@@ -87,14 +86,16 @@
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
+      <a href="/account/" class="nav-me" data-out aria-label="My profile" title="My profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg></a>
       <a href="/login/" class="nav-login" data-out>Log in</a>
       <a href="/signup/" class="nav-cta" data-out>Join free</a>
-      <a href="/account/" class="nav-cta" data-in hidden>My account</a>
+      <a href="/account/" class="nav-cta" data-in hidden>My profile</a>
       <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
-      <a href="/foundations/">Foundations</a>
       <a href="#tracks">Tracks</a>
       <a href="/certifications/">Certifications</a>
+      <a href="/tracks/foundations/#/commands">Commands</a>
       <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+      <a href="/account/" data-out>My profile</a>
         <button type="button" class="menu-theme">Dark or light</button>
       </div></details>
     </div>
@@ -107,7 +108,7 @@
     <div>
       <h1>Learn hacking in your browser.</h1>
       <p class="lede">Real computers, simulated in a browser tab. You read a short lesson, solve a real problem and earn a badge. Start from your very first command.</p>
-      <div class="cta-row"><a class="btn btn-primary" id="heroGo" href="/foundations/">Start learning free</a><a class="btn btn-secondary" href="#tracks">See all tracks</a></div>
+      <div class="cta-row"><a class="btn btn-primary" id="heroGo" href="/tracks/foundations/">Start learning free</a><a class="btn btn-secondary" href="#tracks">See all tracks</a></div>
       <ul class="note" id="heroNote"><li>No install</li><li>No card</li><li>No experience needed</li></ul>
     </div>
     <div class="rig" aria-label="Watch a lab">
@@ -118,15 +119,15 @@
       </div>
         <div class="player" id="player">
           <div class="screen">
-          <div role="tabpanel" id="show-build" aria-labelledby="tab-build" data-t="Build a PC" data-m="How computers work" data-u="/foundations/#/m/01-how-computers-work/01-build-and-boot"><video src="/assets/film/build.mp4?v=2" poster="/assets/film/build.webp?v=2" width="1680" height="1050" muted playsinline preload="metadata" aria-label="Silent clip: a motherboard is fitted with memory, an SSD, a graphics card and a power cable, then switched on"></video></div>
-          <div role="tabpanel" id="show-hunt" aria-labelledby="tab-hunt" data-t="Hunt a hacker" data-m="Linux 101" data-u="/foundations/#/m/02-linux-101/13-the-break-in" hidden><video src="/assets/film/hunt.mp4?v=2" poster="/assets/film/hunt.webp?v=2" width="1680" height="1050" muted playsinline preload="none" aria-label="Silent clip: a terminal search finds the attacker's login, then every page that address opened"></video></div>
-          <div role="tabpanel" id="show-logs" aria-labelledby="tab-logs" data-t="Read Windows logs" data-m="Windows 101" data-u="/foundations/#/m/04-windows-101/09-event-logs" hidden><video src="/assets/film/logs.mp4?v=2" poster="/assets/film/logs.webp?v=2" width="1680" height="1050" muted playsinline preload="none" aria-label="Silent clip: Event Viewer is filtered to event 4625 and shows 23 failed sign-ins"></video></div>
+          <div role="tabpanel" id="show-build" aria-labelledby="tab-build" data-t="Build a PC" data-m="How computers work" data-u="/tracks/foundations/#/m/01-how-computers-work/01-build-and-boot"><video src="/assets/film/build.mp4?v=2" poster="/assets/film/build.webp?v=2" width="1680" height="1050" muted playsinline preload="metadata" aria-label="Silent clip: a motherboard is fitted with memory, an SSD, a graphics card and a power cable, then switched on"></video></div>
+          <div role="tabpanel" id="show-hunt" aria-labelledby="tab-hunt" data-t="Hunt a hacker" data-m="Linux 101" data-u="/tracks/foundations/#/m/02-linux-101/13-the-break-in" hidden><video src="/assets/film/hunt.mp4?v=2" poster="/assets/film/hunt.webp?v=2" width="1680" height="1050" muted playsinline preload="none" aria-label="Silent clip: a terminal search finds the attacker's login, then every page that address opened"></video></div>
+          <div role="tabpanel" id="show-logs" aria-labelledby="tab-logs" data-t="Read Windows logs" data-m="Windows 101" data-u="/tracks/foundations/#/m/04-windows-101/09-event-logs" hidden><video src="/assets/film/logs.mp4?v=2" poster="/assets/film/logs.webp?v=2" width="1680" height="1050" muted playsinline preload="none" aria-label="Silent clip: Event Viewer is filtered to event 4625 and shows 23 failed sign-ins"></video></div>
           <button class="big-play" type="button" aria-label="Play" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></button>
           </div>
           <div class="player-bar">
             <button class="pb-play" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="i-play" d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg><span>Pause</span></button>
             <p><b id="pbT">Build a PC</b><span id="pbM">How computers work</span></p>
-            <a id="pbGo" href="/foundations/#/m/01-how-computers-work/01-build-and-boot">Try this lab</a>
+            <a id="pbGo" href="/tracks/foundations/#/m/01-how-computers-work/01-build-and-boot">Try this lab</a>
             <button class="pb-full" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
           </div>
         </div>
@@ -136,21 +137,21 @@
 
   <section class="num" aria-labelledby="num-h">
     <div class="num-h"><h2 id="num-h">Shell School in numbers</h2><p>The whole plan, and what is open today.</p></div>
-    <ul><li style="--c:#34E27A"><a href="#tracks"><span class="tl"><span class="sk"><b data-n="28">28</b></span><span class="pl"><i>#</i> Tracks</span></span><small>1 open today</small></a></li><li style="--c:#4FC3F7"><a href="/foundations/"><span class="tl"><span class="sk"><b data-n="549">549</b></span><span class="pl"><i>#</i> Modules</span></span><small>24 open today</small></a></li><li style="--c:#FFC53D"><a href="/foundations/"><span class="tl"><span class="sk"><b data-n="8075">8,075</b></span><span class="pl"><i>#</i> Labs</span></span><small>346 open today</small></a></li><li style="--c:#FF9A4D"><a href="/foundations/"><span class="tl"><span class="sk"><b data-n="4344">4,344</b></span><span class="pl"><i>#</i> Tasks</span></span><small>all open today</small></a></li><li style="--c:#FF8FB8"><a href="/foundations/"><span class="tl"><span class="sk"><b data-n="1684">1,684</b></span><span class="pl"><i>#</i> Quiz</span></span><small>questions, all open today</small></a></li><li style="--c:#C792FF"><a href="/certifications/"><span class="tl"><span class="sk"><b data-n="9">9</b></span><span class="pl"><i>#</i> Exams</span></span><small>planned</small></a></li></ul>
-    <p class="num-f">Open today: about 260 hours of practice and 252 commands to look up, all free.</p>
+    <ul><li style="--c:#34E27A"><a href="#tracks"><span class="tl"><span class="sk"><b data-n="28">28</b></span><span class="pl"><i>#</i> Tracks</span></span><small>1 open today</small></a></li><li style="--c:#4FC3F7"><a href="/tracks/foundations/"><span class="tl"><span class="sk"><b data-n="549">549</b></span><span class="pl"><i>#</i> Modules</span></span><small>24 open today</small></a></li><li style="--c:#FFC53D"><a href="/tracks/foundations/"><span class="tl"><span class="sk"><b data-n="8075">8,075</b></span><span class="pl"><i>#</i> Labs</span></span><small>346 open today</small></a></li><li style="--c:#FF9A4D"><a href="/tracks/foundations/"><span class="tl"><span class="sk"><b data-n="4344">4,344</b></span><span class="pl"><i>#</i> Tasks</span></span><small>all open today</small></a></li><li style="--c:#FF8FB8"><a href="/tracks/foundations/"><span class="tl"><span class="sk"><b data-n="1684">1,684</b></span><span class="pl"><i>#</i> Quiz</span></span><small>questions, all open today</small></a></li><li style="--c:#C792FF"><a href="/certifications/"><span class="tl"><span class="sk"><b data-n="9">9</b></span><span class="pl"><i>#</i> Exams</span></span><small>planned</small></a></li></ul>
+    <p class="num-f">Open today: about 260 hours of practice and 253 commands to look up, all free.</p>
   </section>
 
   <section class="f1" id="start">
     <div class="f1-t">
-      <a href="/foundations/" tabindex="-1" aria-hidden="true"><img src="/assets/stickers/foundations.svg" width="320" height="320" alt=""></a>
+      <a href="/tracks/foundations/" tabindex="-1" aria-hidden="true"><img src="/assets/stickers/foundations.svg" width="320" height="320" alt=""></a>
       <div>
         <h2>Everybody starts with Foundations</h2>
         <p>Computers, Linux, Windows, networks, code, web and cryptography. Every other track builds on it, and it is free.</p>
         <div class="f1-n"><div><b>24 of 32</b><span>modules open</span></div><div><b id="fLabs">346</b><span>labs open</span></div><div><b>260</b><span>hours of practice</span></div></div>
       </div>
-      <div class="f1-c"><a class="btn" id="fGo" href="/foundations/">Open Foundations</a><small id="fNote"></small></div>
+      <div class="f1-c"><a class="btn" id="fGo" href="/tracks/foundations/">Open Foundations</a><small id="fNote"></small></div>
     </div>
-    <ul class="f1-b" aria-label="Foundations modules"><li data-n="How computers work, 10 labs"><a href="/foundations/#/m/01-how-computers-work" aria-label="How computers work"><img src="/assets/badges/01.svg" width="160" height="148" alt=""></a></li><li data-n="Linux 101, 13 labs"><a href="/foundations/#/m/02-linux-101" aria-label="Linux 101"><img src="/assets/badges/02.svg" width="160" height="148" alt=""></a></li><li data-n="Linux administration, 13 labs"><a href="/foundations/#/m/03-linux-administration" aria-label="Linux administration"><img src="/assets/badges/03.svg" width="160" height="148" alt=""></a></li><li data-n="Windows 101, 14 labs"><a href="/foundations/#/m/04-windows-101" aria-label="Windows 101"><img src="/assets/badges/04.svg" width="160" height="148" alt=""></a></li><li data-n="Bash and PowerShell scripting, 12 labs"><a href="/foundations/#/m/05-scripting" aria-label="Bash and PowerShell scripting"><img src="/assets/badges/05.svg" width="160" height="148" alt=""></a></li><li data-n="Python for security, 16 labs"><a href="/foundations/#/m/06-python" aria-label="Python for security"><img src="/assets/badges/06.svg" width="160" height="148" alt=""></a></li><li data-n="Virtualisation and cloud, 16 labs"><a href="/foundations/#/m/07-virtualisation" aria-label="Virtualisation and cloud"><img src="/assets/badges/07.svg" width="160" height="148" alt=""></a></li><li data-n="Networking fundamentals, 16 labs"><a href="/foundations/#/m/08-networking" aria-label="Networking fundamentals"><img src="/assets/badges/08.svg" width="160" height="148" alt=""></a></li><li data-n="TCP, UDP and ports, 14 labs"><a href="/foundations/#/m/09-tcp-udp" aria-label="TCP, UDP and ports"><img src="/assets/badges/09.svg" width="160" height="148" alt=""></a></li><li data-n="DNS, DHCP, NAT and routing, 14 labs"><a href="/foundations/#/m/10-dns-routing" aria-label="DNS, DHCP, NAT and routing"><img src="/assets/badges/10.svg" width="160" height="148" alt=""></a></li><li data-n="Common protocols, 16 labs"><a href="/foundations/#/m/11-protocols" aria-label="Common protocols"><img src="/assets/badges/11.svg" width="160" height="148" alt=""></a></li><li data-n="Packet analysis, coming"><span class="off"><img src="/assets/badges/12.svg" width="160" height="148" alt="Packet analysis, coming"></span></li><li data-n="Firewalls, VPNs and proxies, coming"><span class="off"><img src="/assets/badges/13.svg" width="160" height="148" alt="Firewalls, VPNs and proxies, coming"></span></li><li data-n="HTTP in depth, 16 labs"><a href="/foundations/#/m/14-http" aria-label="HTTP in depth"><img src="/assets/badges/14.svg" width="160" height="148" alt=""></a></li><li data-n="Cookies, sessions and tokens, 14 labs"><a href="/foundations/#/m/15-cookies" aria-label="Cookies, sessions and tokens"><img src="/assets/badges/15.svg" width="160" height="148" alt=""></a></li><li data-n="HTML, JavaScript and DevTools, 14 labs"><a href="/foundations/#/m/16-html-js" aria-label="HTML, JavaScript and DevTools"><img src="/assets/badges/16.svg" width="160" height="148" alt=""></a></li><li data-n="Web architecture, 15 labs"><a href="/foundations/#/m/17-web-architecture" aria-label="Web architecture"><img src="/assets/badges/17.svg" width="160" height="148" alt=""></a></li><li data-n="Databases and SQL basics, 16 labs"><a href="/foundations/#/m/18-databases" aria-label="Databases and SQL basics"><img src="/assets/badges/18.svg" width="160" height="148" alt=""></a></li><li data-n="Security concepts, 12 labs"><a href="/foundations/#/m/19-security-concepts" aria-label="Security concepts"><img src="/assets/badges/19.svg" width="160" height="148" alt=""></a></li><li data-n="Cryptography basics, 17 labs"><a href="/foundations/#/m/20-cryptography" aria-label="Cryptography basics"><img src="/assets/badges/20.svg" width="160" height="148" alt=""></a></li><li data-n="Authentication and access, coming"><span class="off"><img src="/assets/badges/21.svg" width="160" height="148" alt="Authentication and access, coming"></span></li><li data-n="OWASP Top 10, coming"><span class="off"><img src="/assets/badges/22.svg" width="160" height="148" alt="OWASP Top 10, coming"></span></li><li data-n="Vulnerability management, 12 labs"><a href="/foundations/#/m/23-vulnerability-management" aria-label="Vulnerability management"><img src="/assets/badges/23.svg" width="160" height="148" alt=""></a></li><li data-n="Frameworks and careers, coming"><span class="off"><img src="/assets/badges/24.svg" width="160" height="148" alt="Frameworks and careers, coming"></span></li><li data-n="Pentest methodology, 13 labs"><a href="/foundations/#/m/25-pentest-methodology" aria-label="Pentest methodology"><img src="/assets/badges/25.svg" width="160" height="148" alt=""></a></li><li data-n="Git and GitHub, 15 labs"><a href="/foundations/#/m/26-git" aria-label="Git and GitHub"><img src="/assets/badges/26.svg" width="160" height="148" alt=""></a></li><li data-n="Text and data wrangling, 16 labs"><a href="/foundations/#/m/27-text" aria-label="Text and data wrangling"><img src="/assets/badges/27.svg" width="160" height="148" alt=""></a></li><li data-n="Active Directory basics, 18 labs"><a href="/foundations/#/m/28-active-directory" aria-label="Active Directory basics"><img src="/assets/badges/28.svg" width="160" height="148" alt=""></a></li><li data-n="SDLC and threat modelling, 14 labs"><a href="/foundations/#/m/29-threat-modelling" aria-label="SDLC and threat modelling"><img src="/assets/badges/29.svg" width="160" height="148" alt=""></a></li><li data-n="Security operations basics, coming"><span class="off"><img src="/assets/badges/30.svg" width="160" height="148" alt="Security operations basics, coming"></span></li><li data-n="Compliance and standards, coming"><span class="off"><img src="/assets/badges/31.svg" width="160" height="148" alt="Compliance and standards, coming"></span></li><li data-n="Toolkit and lab hygiene, coming"><span class="off"><img src="/assets/badges/32.svg" width="160" height="148" alt="Toolkit and lab hygiene, coming"></span></li></ul>
+    <ul class="f1-b" aria-label="Foundations modules"><li data-n="How computers work, 10 labs"><a href="/tracks/foundations/#/m/01-how-computers-work" aria-label="How computers work"><img src="/assets/badges/01.svg" width="160" height="148" alt=""></a></li><li data-n="Linux 101, 13 labs"><a href="/tracks/foundations/#/m/02-linux-101" aria-label="Linux 101"><img src="/assets/badges/02.svg" width="160" height="148" alt=""></a></li><li data-n="Linux administration, 13 labs"><a href="/tracks/foundations/#/m/03-linux-administration" aria-label="Linux administration"><img src="/assets/badges/03.svg" width="160" height="148" alt=""></a></li><li data-n="Windows 101, 14 labs"><a href="/tracks/foundations/#/m/04-windows-101" aria-label="Windows 101"><img src="/assets/badges/04.svg" width="160" height="148" alt=""></a></li><li data-n="Bash and PowerShell scripting, 12 labs"><a href="/tracks/foundations/#/m/05-scripting" aria-label="Bash and PowerShell scripting"><img src="/assets/badges/05.svg" width="160" height="148" alt=""></a></li><li data-n="Python for security, 16 labs"><a href="/tracks/foundations/#/m/06-python" aria-label="Python for security"><img src="/assets/badges/06.svg" width="160" height="148" alt=""></a></li><li data-n="Virtualisation and cloud, 16 labs"><a href="/tracks/foundations/#/m/07-virtualisation" aria-label="Virtualisation and cloud"><img src="/assets/badges/07.svg" width="160" height="148" alt=""></a></li><li data-n="Networking fundamentals, 16 labs"><a href="/tracks/foundations/#/m/08-networking" aria-label="Networking fundamentals"><img src="/assets/badges/08.svg" width="160" height="148" alt=""></a></li><li data-n="TCP, UDP and ports, 14 labs"><a href="/tracks/foundations/#/m/09-tcp-udp" aria-label="TCP, UDP and ports"><img src="/assets/badges/09.svg" width="160" height="148" alt=""></a></li><li data-n="DNS, DHCP, NAT and routing, 14 labs"><a href="/tracks/foundations/#/m/10-dns-routing" aria-label="DNS, DHCP, NAT and routing"><img src="/assets/badges/10.svg" width="160" height="148" alt=""></a></li><li data-n="Common protocols, 16 labs"><a href="/tracks/foundations/#/m/11-protocols" aria-label="Common protocols"><img src="/assets/badges/11.svg" width="160" height="148" alt=""></a></li><li data-n="Packet analysis, coming"><span class="off"><img src="/assets/badges/12.svg" width="160" height="148" alt="Packet analysis, coming"></span></li><li data-n="Firewalls, VPNs and proxies, coming"><span class="off"><img src="/assets/badges/13.svg" width="160" height="148" alt="Firewalls, VPNs and proxies, coming"></span></li><li data-n="HTTP in depth, 16 labs"><a href="/tracks/foundations/#/m/14-http" aria-label="HTTP in depth"><img src="/assets/badges/14.svg" width="160" height="148" alt=""></a></li><li data-n="Cookies, sessions and tokens, 14 labs"><a href="/tracks/foundations/#/m/15-cookies" aria-label="Cookies, sessions and tokens"><img src="/assets/badges/15.svg" width="160" height="148" alt=""></a></li><li data-n="HTML, JavaScript and DevTools, 14 labs"><a href="/tracks/foundations/#/m/16-html-js" aria-label="HTML, JavaScript and DevTools"><img src="/assets/badges/16.svg" width="160" height="148" alt=""></a></li><li data-n="Web architecture, 15 labs"><a href="/tracks/foundations/#/m/17-web-architecture" aria-label="Web architecture"><img src="/assets/badges/17.svg" width="160" height="148" alt=""></a></li><li data-n="Databases and SQL basics, 16 labs"><a href="/tracks/foundations/#/m/18-databases" aria-label="Databases and SQL basics"><img src="/assets/badges/18.svg" width="160" height="148" alt=""></a></li><li data-n="Security concepts, 12 labs"><a href="/tracks/foundations/#/m/19-security-concepts" aria-label="Security concepts"><img src="/assets/badges/19.svg" width="160" height="148" alt=""></a></li><li data-n="Cryptography basics, 17 labs"><a href="/tracks/foundations/#/m/20-cryptography" aria-label="Cryptography basics"><img src="/assets/badges/20.svg" width="160" height="148" alt=""></a></li><li data-n="Authentication and access, coming"><span class="off"><img src="/assets/badges/21.svg" width="160" height="148" alt="Authentication and access, coming"></span></li><li data-n="OWASP Top 10, coming"><span class="off"><img src="/assets/badges/22.svg" width="160" height="148" alt="OWASP Top 10, coming"></span></li><li data-n="Vulnerability management, 12 labs"><a href="/tracks/foundations/#/m/23-vulnerability-management" aria-label="Vulnerability management"><img src="/assets/badges/23.svg" width="160" height="148" alt=""></a></li><li data-n="Frameworks and careers, coming"><span class="off"><img src="/assets/badges/24.svg" width="160" height="148" alt="Frameworks and careers, coming"></span></li><li data-n="Pentest methodology, 13 labs"><a href="/tracks/foundations/#/m/25-pentest-methodology" aria-label="Pentest methodology"><img src="/assets/badges/25.svg" width="160" height="148" alt=""></a></li><li data-n="Git and GitHub, 15 labs"><a href="/tracks/foundations/#/m/26-git" aria-label="Git and GitHub"><img src="/assets/badges/26.svg" width="160" height="148" alt=""></a></li><li data-n="Text and data wrangling, 16 labs"><a href="/tracks/foundations/#/m/27-text" aria-label="Text and data wrangling"><img src="/assets/badges/27.svg" width="160" height="148" alt=""></a></li><li data-n="Active Directory basics, 18 labs"><a href="/tracks/foundations/#/m/28-active-directory" aria-label="Active Directory basics"><img src="/assets/badges/28.svg" width="160" height="148" alt=""></a></li><li data-n="SDLC and threat modelling, 14 labs"><a href="/tracks/foundations/#/m/29-threat-modelling" aria-label="SDLC and threat modelling"><img src="/assets/badges/29.svg" width="160" height="148" alt=""></a></li><li data-n="Security operations basics, coming"><span class="off"><img src="/assets/badges/30.svg" width="160" height="148" alt="Security operations basics, coming"></span></li><li data-n="Compliance and standards, coming"><span class="off"><img src="/assets/badges/31.svg" width="160" height="148" alt="Compliance and standards, coming"></span></li><li data-n="Toolkit and lab hygiene, coming"><span class="off"><img src="/assets/badges/32.svg" width="160" height="148" alt="Toolkit and lab hygiene, coming"></span></li></ul>
     <p class="f1-l" id="fLine">Pick a badge. The grey ones are being built.</p>
   </section>
 
@@ -204,7 +205,7 @@
     <div class="rt-j" role="group" aria-label="Jobs"><button type="button" aria-pressed="true">Penetration tester</button><button type="button" aria-pressed="false">Web and API tester</button><button type="button" aria-pressed="false">SOC analyst</button><button type="button" aria-pressed="false">Cloud security engineer</button><button type="button" aria-pressed="false">Red teamer</button><button type="button" aria-pressed="false">AI security tester</button><button type="button" aria-pressed="false">Mobile app tester</button><button type="button" aria-pressed="false">Malware analyst</button><button type="button" aria-pressed="false">Hardware hacker</button></div>
     <p class="rt-s" id="jobText" role="status"></p>
     <ol class="rt-l" id="route"></ol>
-    <div class="rt-e"><div><b id="jobLabs"></b><small>labs, open and planned</small></div><div><b id="jobHours"></b><small>hours of practice</small></div><div class="rt-x" id="jobExams"></div><a class="btn btn-primary" href="/foundations/">Start this way</a></div>
+    <div class="rt-e"><div><b id="jobLabs"></b><small>labs, open and planned</small></div><div><b id="jobHours"></b><small>hours of practice</small></div><div class="rt-x" id="jobExams"></div><a class="btn btn-primary" href="/tracks/foundations/">Start this way</a></div>
     <script type="application/json" id="routes">{"t":{"foundations":["Foundations",442],"web":["Web Application Security",424],"api":["API Security",275],"network":["Network Security",291],"ad":["Active Directory",309],"privesc":["Privilege Escalation",245],"wireless":["Wireless",178],"thickclient":["Thick Client",197],"thinclient":["Thin Client / VDI",151],"redteam":["Red Teaming",257],"cloud":["Cloud Security",336],"k8s":["Containers & Kubernetes",232],"llm":["AI / LLM Security",281],"android":["Android Security",267],"ios":["iOS Security",228],"iot":["IoT",219],"firmware":["Firmware",207],"re":["Reverse Engineering",279],"binexp":["Binary Exploitation",296],"malware":["Malware Analysis",279],"detection":["Detection Engineering",270],"dfir":["DFIR",280],"threatintel":["Threat Intelligence",194],"osint":["OSINT",242],"darknet":["Darknet & OPSEC",192],"tools":["Security Tools",702],"cves":["Real-World CVEs",232],"field":["Field Simulator",570]},"x":[["root-web",["web","api"]],["root-net",["network","privesc"]],["root-ad",["ad"]],["root-cloud",["cloud","k8s"]],["root-mobile",["android","ios"]],["root-device",["iot","firmware","wireless"]],["root-client",["thickclient","thinclient"]],["root-ai",["llm"]],["root-red",["redteam"]]],"jobs":[{"d":"Companies pay you to break in before criminals do, and to explain how to stop it.","t":["network","web","privesc","ad"]},{"d":"You look for holes in websites, apps and the APIs behind them.","t":["web","api","tools"]},{"d":"You watch the alarms of a company, decide what is real and act first.","t":["detection","dfir","threatintel"]},{"d":"You build and test cloud accounts, containers and clusters.","t":["cloud","k8s","detection"]},{"d":"You play a real attacker against a whole company, quietly, to train its defenders.","t":["network","privesc","ad","redteam"]},{"d":"You test chatbots, agents and the tools they are trusted with.","t":["web","api","llm"]},{"d":"You take Android and iPhone apps apart, on the device and on the wire.","t":["android","ios","api"]},{"d":"You take hostile programs apart and tell others how to find them.","t":["re","malware","dfir"]},{"d":"You open gadgets, read their chips and test their radio.","t":["iot","firmware","wireless"]}]}</script>
   </section>
 
@@ -224,7 +225,7 @@
   </section>
 
   <section class="end">
-    <div><h2>Your first lab takes a few minutes</h2><p>Start without an account. Your progress is saved in your browser.</p><div class="cta-row"><a class="btn btn-primary" href="/foundations/">Start learning free</a><a class="btn btn-secondary" href="/signup/" data-out>Join free</a></div></div>
+    <div><h2>Your first lab takes a few minutes</h2><p>Start without an account. Your progress is saved in your browser.</p><div class="cta-row"><a class="btn btn-primary" href="/tracks/foundations/">Start learning free</a><a class="btn btn-secondary" href="/signup/" data-out>Join free</a></div></div>
     <form action="https://buttondown.com/api/emails/embed-subscribe/shellschool" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/shellschool', 'popupwindow')" class="subscribe-form" id="notify">
       <label for="bd-email" class="subscribe-label">Get an email when a new module or track opens</label>
       <div class="subscribe-row"><input type="email" name="email" id="bd-email" placeholder="you@example.com" required><input type="hidden" value="1" name="embed"><button type="submit" class="btn btn-primary">Subscribe</button></div>
@@ -232,23 +233,23 @@
   </section>
   </main>
 
-  <footer>
-    <div class="brand"><span class="glyph" style="font-size:14px;">&gt;_</span> Shell<span class="school">School</span></div>
-    <div class="links">
-      <a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a>
-      <a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a>
-      <a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a>
-      <a href="mailto:hello@shellschool.net">hello@shellschool.net</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/disclaimer.html">Disclaimer</a>
-      <a href="/certifications/">Certifications</a>
-      <a href="/certificate-policy.html">Certificate policy</a>
-    </div>
-    <div class="copyright">&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</div>
-  </footer>
 </div>
+<footer class="ft">
+  <canvas data-rain aria-hidden="true"></canvas>
+  <div class="ft-w">
+    <div class="ft-b">
+      <a class="ft-l" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a>
+      <p>Learn hacking in your browser.</p>
+      <div class="ft-s" aria-hidden="true"><img src="/assets/stickers/web.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/wireless.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/malware.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/dfir.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/redteam.svg" width="320" height="320" alt="" loading="lazy"></div>
+    </div>
+    <ul aria-labelledby="ft-1"><li id="ft-1">Learn</li><li><a href="/#tracks">All tracks</a></li><li><a href="/tracks/foundations/">Foundations</a></li><li><a href="/tracks/foundations/#/commands">Commands</a></li><li><a href="/certifications/">Certifications</a></li></ul>
+    <ul aria-labelledby="ft-2"><li id="ft-2">You</li><li><a href="/account/">My profile</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Join free</a></li><li><a href="/verify/">Check a certificate</a></li></ul>
+    <ul aria-labelledby="ft-3"><li id="ft-3">Community</li><li><a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a></li></ul>
+    <ul aria-labelledby="ft-4"><li id="ft-4">Rules</li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/certificate-policy.html">Certificate policy</a></li></ul>
+    <p class="ft-c"><span>&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</span><a href="mailto:hello@shellschool.net">hello@shellschool.net</a></p>
+  </div>
+</footer>
+<script src="/assets/rain.js?v=e7c23cd3" defer></script>
 
 <script>
 (function(){
@@ -322,7 +323,7 @@
   var R = JSON.parse(document.getElementById('routes').textContent), jb = [].slice.call(document.querySelectorAll('.rt-j button')), rl = document.getElementById('route');
   function route(i, go){
     var r = R.jobs[i], all = ['foundations'].concat(r.t), labs = 0; all.forEach(function(k){ labs += R.t[k][1]; }); jb.forEach(function(b, n){ b.setAttribute('aria-pressed', String(n === i)); });
-    document.getElementById('jobText').textContent = r.d; rl.className = 'rt-l'; rl.innerHTML = all.map(function(k){ return '<li><a href="' + (k === 'foundations' ? '/foundations/' : '/tracks/' + k + '/') + '"><img src="/assets/stickers/' + k + '.svg" width="320" height="320" alt=""><b>' + esc(R.t[k][0]) + '</b><small>' + (k === 'foundations' ? 'Open now' : R.t[k][1] + ' labs') + '</small></a></li>'; }).join('');
+    document.getElementById('jobText').textContent = r.d; rl.className = 'rt-l'; rl.innerHTML = all.map(function(k){ return '<li><a href="' + (k === 'foundations' ? '/tracks/foundations/' : '/tracks/' + k + '/') + '"><img src="/assets/stickers/' + k + '.svg" width="320" height="320" alt=""><b>' + esc(R.t[k][0]) + '</b><small>' + (k === 'foundations' ? 'Open now' : R.t[k][1] + ' labs') + '</small></a></li>'; }).join('');
     if(go){ void rl.offsetWidth; rl.classList.add('go'); }
     document.getElementById('jobLabs').textContent = labs; document.getElementById('jobHours').textContent = Math.round(labs * .75 / 10) * 10;
     var x = R.x.filter(function(e){ return e[1].every(function(k){ return r.t.indexOf(k) >= 0; }); }); document.getElementById('jobExams').innerHTML = x.map(function(e){ return '<a href="/certifications/#' + e[0] + '"><img src="/assets/certs/' + e[0] + '.svg" width="320" height="320" alt="' + e[0].toUpperCase() + ' exam"></a>'; }).join('') + (x.length ? '<small>' + (x.length > 1 ? 'Exams' : 'Exam') + ' at the end (planned)</small>' : '');
@@ -334,12 +335,12 @@
   function progress(){
     var S = {}; try{ S = JSON.parse(localStorage.getItem(LK)) || {}; }catch(e){} var L = S.labs || {}, labs = 0, sum = 0, full = 0;
     data['shellschool-foundations'].modules.forEach(function(m){ var id = (m.url || '').split('/m/')[1]; (m.p || []).forEach(function(l){ var r = L[id + '/' + l[0]] || {}, part = r.solved ? 1 : Math.min(1, Object.keys(r.done || {}).length / l[1]); labs++; sum += Math.floor((r.read ? 20 : 0) + part * 60 + (r.quiz ? 20 : 0)); if(r.read && part === 1 && r.quiz) full++; }); });
-    if(!sum) return; var url = /^[\w-]+\/[\w-]+$/.test(S.last || '') ? '/foundations/#/m/' + S.last : '/foundations/', note = full ? full + ' of ' + labs + ' labs complete' : 'You have started. Finish your first lab next';
+    if(!sum) return; var url = /^[\w-]+\/[\w-]+$/.test(S.last || '') ? '/tracks/foundations/#/m/' + S.last : '/tracks/foundations/', note = full ? full + ' of ' + labs + ' labs complete' : 'You have started. Finish your first lab next';
     ['heroGo', 'fGo'].forEach(function(i){ var a = document.getElementById(i); a.textContent = 'Continue learning'; a.href = url; }); document.getElementById('heroNote').innerHTML = '<li>' + note + '</li>'; document.getElementById('fNote').textContent = note;
   }
-  fetch('/assets/modules.json?v=29').then(function(r){ return r.json(); }).then(function(j){ data = j; progress(); draw(); }).catch(function(){});
+  fetch('/assets/modules.json?v=30').then(function(r){ return r.json(); }).then(function(j){ data = j; progress(); draw(); }).catch(function(){});
   addEventListener('pageshow', function(e){ if(e.persisted && data) progress(); }); addEventListener('storage', function(e){ if(e.key === LK && data) progress(); });
-  var old = location.hash.slice(1); if(/^t-[a-z0-9]+$/.test(old) && list.querySelector('[data-k="' + old.slice(2) + '"]')) location.replace('/tracks/' + old.slice(2) + '/'); else if(old === 'foundations') location.replace('/foundations/');
+  var old = location.hash.slice(1); if(/^t-[a-z0-9]+$/.test(old) && list.querySelector('[data-k="' + old.slice(2) + '"]')) location.replace('/tracks/' + old.slice(2) + '/'); else if(old === 'foundations') location.replace('/tracks/foundations/');
 
   // ---- The numbers count up once, when they come into view ----
   (function(){
@@ -348,7 +349,7 @@
   })();
 })();
 </script>
-<script src="/assets/find.js?v=ad9cf86e" defer></script>
+<script src="/assets/find.js?v=7a090c0e" defer></script>
 
 </body>
 </html>

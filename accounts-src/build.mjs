@@ -8,6 +8,9 @@ const swap = { name: 'swap', setup(b) { b.onResolve({ filter: /^\.\.?\/(sync|pla
 await build({ stdin: { contents: "import './demo/demo.js'; import './app.js';", resolveDir: S }, outfile: R + 'assets/demo/demo.js', bundle: true, format: 'esm', minify: true, target: 'es2022', plugins: [swap] });
 const dv = createHash('sha1').update(readFileSync(R + 'assets/demo/demo.js')).update(readFileSync(A + 'account.css')).digest('hex').slice(0, 8);
 const v = createHash('sha1').update(readFileSync(A + 'app.js')).update(readFileSync(A + 'account.css')).digest('hex').slice(0, 8);
+// The board beside the login form: a conference badge that shows the name while it is typed, and a few stickers.
+const pic = (k, c) => `<img class="${c}" src="/assets/stickers/${k}.svg" width="320" height="320" alt="">`;
+const BOARD = `<div class="board" aria-hidden="true"><canvas data-rain></canvas>${pic('web', 'k1')}${pic('malware', 'k2')}${pic('wireless', 'k3')}${pic('dfir', 'k4')}${pic('redteam', 'k5')}<div class="pass" id="pass"><i class="strap"></i><div class="card"><span class="hole"></span><b class="ev">Shell<i>School</i></b>${pic('foundations', 'face')}<strong id="passName">Your name</strong><span class="rank"><i>#</i> learner</span></div></div></div>`;
 const page = (id, title, gate, more = '') => `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -20,17 +23,19 @@ const page = (id, title, gate, more = '') => `<!DOCTYPE html>
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<!--css--><!--/css-->
 <link rel="stylesheet" href="/assets/accounts/account.css?v=${v}">
 <script src="/assets/accounts/theme.js"></script>
 </head>
 <body data-page="${id}">
-<header><div class="wrap topbar"><a class="brand" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a><button id="theme" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button></div></header>
+<!--top--><!--/top-->
 <div class="wrap">
 <main${gate ? ' class="gate"' : ''}>
 <div id="app" aria-live="polite"><p class="sub">Loading...</p><noscript><p class="sub">This page needs JavaScript.</p></noscript></div>
-${gate ? `<div class="scr" aria-hidden="true"><div class="t"><i></i><i></i><i></i></div><div id="term"><div class="l"><b>$</b> whoami</div><div class="l"><b>&gt;</b> guest</div><div class="l cur"><b>$</b></div></div></div>` : ''}
+${gate ? BOARD : ''}
 </main>
 </div>
+<!--foot--><!--/foot-->
 <script type="module" src="/assets/accounts/app.js?v=${v}"></script>
 </body>
 </html>
@@ -41,3 +46,4 @@ for (const [id, t] of [['demo', 'Demo'], ['account', 'Demo account'], ['admin', 
 const M = JSON.parse(readFileSync(R + 'assets/badges/modules.json')), og = (t, d, img, u) => `\n<meta property="og:type" content="website"><meta property="og:site_name" content="Shell School"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="https://shellschool.net${u}"><meta property="og:image" content="https://shellschool.net/assets/share/${img}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">`;
 for (const [no, m] of [['', null], ...Object.entries(M)]) { const d = R + 'verify/' + (no && no + '/'); mkdirSync(d, { recursive: true }); writeFileSync(d + 'index.html', page('verify', 'Certificate check', 0, m ? og(`${m.name} certificate, Shell School`, `Every lab finished. ${m.skills}`.replaceAll('&', '&amp;'), no, `/verify/${no}/`) : '')); }
 console.log(Object.entries(r.metafile.outputs).map(([f, o]) => f.split('/').pop() + ' ' + Math.round(o.bytes / 1024) + ' KB').join(', '));
+// Then run python3 site-src/make.py: it puts the top bar and the footer into these pages.

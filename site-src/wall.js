@@ -23,7 +23,7 @@
   var R = JSON.parse(document.getElementById('routes').textContent), jb = [].slice.call(document.querySelectorAll('.rt-j button')), rl = document.getElementById('route');
   function route(i, go){
     var r = R.jobs[i], all = ['foundations'].concat(r.t), labs = 0; all.forEach(function(k){ labs += R.t[k][1]; }); jb.forEach(function(b, n){ b.setAttribute('aria-pressed', String(n === i)); });
-    document.getElementById('jobText').textContent = r.d; rl.className = 'rt-l'; rl.innerHTML = all.map(function(k){ return '<li><a href="' + (k === 'foundations' ? '/foundations/' : '/tracks/' + k + '/') + '"><img src="/assets/stickers/' + k + '.svg" width="320" height="320" alt=""><b>' + esc(R.t[k][0]) + '</b><small>' + (k === 'foundations' ? 'Open now' : R.t[k][1] + ' labs') + '</small></a></li>'; }).join('');
+    document.getElementById('jobText').textContent = r.d; rl.className = 'rt-l'; rl.innerHTML = all.map(function(k){ return '<li><a href="' + (k === 'foundations' ? '/tracks/foundations/' : '/tracks/' + k + '/') + '"><img src="/assets/stickers/' + k + '.svg" width="320" height="320" alt=""><b>' + esc(R.t[k][0]) + '</b><small>' + (k === 'foundations' ? 'Open now' : R.t[k][1] + ' labs') + '</small></a></li>'; }).join('');
     if(go){ void rl.offsetWidth; rl.classList.add('go'); }
     document.getElementById('jobLabs').textContent = labs; document.getElementById('jobHours').textContent = Math.round(labs * .75 / 10) * 10;
     var x = R.x.filter(function(e){ return e[1].every(function(k){ return r.t.indexOf(k) >= 0; }); }); document.getElementById('jobExams').innerHTML = x.map(function(e){ return '<a href="/certifications/#' + e[0] + '"><img src="/assets/certs/' + e[0] + '.svg" width="320" height="320" alt="' + e[0].toUpperCase() + ' exam"></a>'; }).join('') + (x.length ? '<small>' + (x.length > 1 ? 'Exams' : 'Exam') + ' at the end (planned)</small>' : '');
@@ -35,12 +35,12 @@
   function progress(){
     var S = {}; try{ S = JSON.parse(localStorage.getItem(LK)) || {}; }catch(e){} var L = S.labs || {}, labs = 0, sum = 0, full = 0;
     data['shellschool-foundations'].modules.forEach(function(m){ var id = (m.url || '').split('/m/')[1]; (m.p || []).forEach(function(l){ var r = L[id + '/' + l[0]] || {}, part = r.solved ? 1 : Math.min(1, Object.keys(r.done || {}).length / l[1]); labs++; sum += Math.floor((r.read ? 20 : 0) + part * 60 + (r.quiz ? 20 : 0)); if(r.read && part === 1 && r.quiz) full++; }); });
-    if(!sum) return; var url = /^[\w-]+\/[\w-]+$/.test(S.last || '') ? '/foundations/#/m/' + S.last : '/foundations/', note = full ? full + ' of ' + labs + ' labs complete' : 'You have started. Finish your first lab next';
+    if(!sum) return; var url = /^[\w-]+\/[\w-]+$/.test(S.last || '') ? '/tracks/foundations/#/m/' + S.last : '/tracks/foundations/', note = full ? full + ' of ' + labs + ' labs complete' : 'You have started. Finish your first lab next';
     ['heroGo', 'fGo'].forEach(function(i){ var a = document.getElementById(i); a.textContent = 'Continue learning'; a.href = url; }); document.getElementById('heroNote').innerHTML = '<li>' + note + '</li>'; document.getElementById('fNote').textContent = note;
   }
   fetch('/assets/modules.json?v=16').then(function(r){ return r.json(); }).then(function(j){ data = j; progress(); draw(); }).catch(function(){});
   addEventListener('pageshow', function(e){ if(e.persisted && data) progress(); }); addEventListener('storage', function(e){ if(e.key === LK && data) progress(); });
-  var old = location.hash.slice(1); if(/^t-[a-z0-9]+$/.test(old) && list.querySelector('[data-k="' + old.slice(2) + '"]')) location.replace('/tracks/' + old.slice(2) + '/'); else if(old === 'foundations') location.replace('/foundations/');
+  var old = location.hash.slice(1); if(/^t-[a-z0-9]+$/.test(old) && list.querySelector('[data-k="' + old.slice(2) + '"]')) location.replace('/tracks/' + old.slice(2) + '/'); else if(old === 'foundations') location.replace('/tracks/foundations/');
 
   // ---- The numbers count up once, when they come into view ----
   (function(){

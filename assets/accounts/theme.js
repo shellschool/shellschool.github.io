@@ -1,2 +1,1 @@
-(function(){var r=document.documentElement,t;try{t=localStorage.getItem('ss-theme')}catch(e){}r.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
-addEventListener('DOMContentLoaded',function(){document.getElementById('theme').addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('ss-theme',n)}catch(e){}})})})();
+(function(){var t;try{t=localStorage.getItem('ss-theme')}catch(e){}document.documentElement.setAttribute('data-theme',t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))})();
