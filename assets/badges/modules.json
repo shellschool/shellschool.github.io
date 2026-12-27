@@ -180,7 +180,9 @@
 "short": "Identity",
 "color": "#FF9A4D",
 "skills": "Passwords, multi-factor login, OAuth and access control.",
-"labs": 12
+"labs": 16,
+"tasks": 209,
+"id": "21-identity"
 },
 "22": {
 "name": "OWASP Top 10",
