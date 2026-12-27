@@ -114,6 +114,8 @@
     padding:9px 18px;border-radius:var(--radius-pill);
     font-weight:600;font-size:14px;
   }
+  nav a{white-space:nowrap;} nav a.nav-login{color:var(--ink);font-weight:600;}
+  @media (max-width:1100px){ nav{gap:22px;} nav a[href*="github.com"],nav a[href*="discord.gg"]{display:none;} }
   .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(52,226,122,.25);}
 
   .theme-toggle{
@@ -321,7 +323,7 @@
     .how-grid{grid-template-columns:1fr 1fr;}
     .optional-grid{grid-template-columns:1fr 1fr;}
     .module-grid{grid-template-columns:minmax(0,1fr);}
-    nav a:not(.nav-cta){display:none;}
+    nav a:not(.nav-cta):not(.nav-login){display:none;}
     .catalog-controls{flex-direction:column;align-items:stretch;}
     .search-box{max-width:none;}
   }
@@ -365,6 +367,7 @@
       <a href="#how-it-works">How it works</a>
       <a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a>
       <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a>
+      <a href="/login/" class="nav-login">Log in</a>
       <a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener" class="nav-cta">Watch builds</a>
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>

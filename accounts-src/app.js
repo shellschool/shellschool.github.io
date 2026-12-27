@@ -1,4 +1,6 @@
-import { sb, ready, sync, local, forget } from './sync.js';
+import { sb, ready, sync, local, forget } from './sync.js'; import { OPEN } from './config.js';
+let test = false; try { if (new URLSearchParams(location.search).has('test')) sessionStorage.setItem('ss-test', '1'); test = sessionStorage.getItem('ss-test') === '1'; } catch { /* storage is off */ }
+const open = ready && (OPEN || test);
 const page = document.body.dataset.page, root = document.getElementById('app');
 // Text always goes in as text, never as HTML, so a hostile display name stays harmless.
 function h(tag, at = {}, ...kids) { const [t, ...c] = tag.split('.'), e = document.createElement(t); if (c.length) e.className = c.join(' '); for (const [k, v] of Object.entries(at ?? {})) { if (v == null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k in e && k !== 'list') e[k] = v; else e.setAttribute(k, v === true ? '' : v); } e.append(...kids.flat().filter((x) => x != null && x !== false)); return e; }
@@ -13,12 +15,12 @@ function agreeBox() { const c = h('input', { type: 'checkbox', required: true, i
 function entry(isNew) {
   const n = note(), name = h('input', { id: 'name', autocomplete: 'name', maxLength: 60, required: true, placeholder: 'Your name' }), mail = h('input', { id: 'email', type: 'email', autocomplete: 'email', required: true, placeholder: 'you@example.com' }), [box, agree] = agreeBox(), send = h('button.btn.pri', { type: 'submit' }, 'Email me a code');
   const agreed = () => { if (!isNew) return true; if (!box.checked) { box.reportValidity(); return false; } try { sessionStorage.setItem('ss-agreed', name.value.trim() || '-'); } catch { /* asked again on the next page */ } return true; };
-  const social = (id, t) => { const b = h('button.btn', { type: 'button', disabled: !ready, onclick: () => { if (!agreed()) return; line('$', `login --with ${id}`); work(b, async () => { const { error } = await sb.auth.signInWithOAuth({ provider: id, options: { redirectTo: location.origin + '/account/' } }); if (error) say(n, plain(error)); }); } }, `Continue with ${t}`); return b; };
+  const social = (id, t) => { const b = h('button.btn', { type: 'button', disabled: !open, onclick: () => { if (!agreed()) return; line('$', `login --with ${id}`); work(b, async () => { const { error } = await sb.auth.signInWithOAuth({ provider: id, options: { redirectTo: location.origin + '/account/' } }); if (error) say(n, plain(error)); }); } }, `Continue with ${t}`); return b; };
   const f = h('form', { onsubmit: (e) => { e.preventDefault(); if (!agreed()) return; work(send, async () => { say(n, ''); line('$', `${isNew ? 'adduser' : 'login'} ${mail.value}`);
     const { error } = await sb.auth.signInWithOtp({ email: mail.value.trim(), options: { shouldCreateUser: isNew } });
     if (error && !/signups? not allowed/i.test(error.message)) return say(n, plain(error)); code(mail.value.trim(), isNew); }); } },
     isNew && h('div.field', {}, h('label', { htmlFor: 'name' }, 'Name'), name), h('div.field', {}, h('label', { htmlFor: 'email' }, 'Email'), mail), isNew && agree, send);
-  if (!ready) { send.disabled = true; say(n, 'Accounts are not open yet. You can use every lab without one.', true); }
+  if (!open) { for (const x of f.querySelectorAll('input,button')) x.disabled = true; say(n, 'Accounts are opening soon. Until then, you can use every lab without one.', true); }
   show(h('h1', {}, isNew ? 'Create your account' : 'Log in'), h('p.sub', {}, isNew ? 'Keep your progress on every device. Foundations stays free.' : 'No password needed. We email you a code.'), n, f, h('div.or', {}, h('span', {}, 'or')), h('div.social', {}, social('google', 'Google'), social('github', 'GitHub')),
     h('p.alt', {}, isNew ? 'Already have an account? ' : 'New here? ', h('a', { href: isNew ? '/login/' : '/signup/' }, isNew ? 'Log in' : 'Create an account')));
 }
