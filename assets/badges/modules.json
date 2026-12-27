@@ -204,7 +204,9 @@
 "short": "Methodology",
 "color": "#2ED3B7",
 "skills": "Scope, ethics, law and reporting for authorised testing.",
-"labs": 12
+"labs": 13,
+"tasks": 170,
+"id": "25-pentest-methodology"
 },
 "26": {
 "name": "Git and GitHub",
