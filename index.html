@@ -423,7 +423,7 @@
 <div class="wrap">
 
   <section class="hero">
-    <span class="eyebrow"><span class="dot"></span>Foundations is open: 62 labs</span>
+    <span class="eyebrow"><span class="dot"></span>Foundations is open: 78 labs</span>
     <h1>Learn hacking in your browser.</h1>
     <p class="lede">Real skills on simulated Linux and Windows computers. Start free, from your very first command.</p>
     <div class="cta-row">
@@ -682,7 +682,7 @@
     return esc(text.slice(0,idx)) + '<mark>' + esc(text.slice(idx,idx+q.length)) + '</mark>' + esc(text.slice(idx+q.length));
   }
 
-  fetch('/assets/modules.json?v=10').then(function(r){ return r.json(); }).then(function(json){
+  fetch('/assets/modules.json?v=11').then(function(r){ return r.json(); }).then(function(json){
     data = json;
     render(); drawPath(); welcome();
   }).catch(function(){

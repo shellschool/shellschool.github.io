@@ -63,7 +63,9 @@
 "short": "Networking",
 "color": "#34E27A",
 "skills": "The network layers, IP addresses, subnets and ARP.",
-"labs": 14
+"labs": 16,
+"tasks": 212,
+"id": "08-networking"
 },
 "09": {
 "name": "TCP, UDP and ports",
