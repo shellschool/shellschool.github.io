@@ -1,0 +1,16 @@
+# Accounts: how to switch on
+
+Nothing here is live until `config.js` has values and the branch is merged.
+
+1. Supabase: create a project. Pick the Mumbai region.
+2. SQL editor: run `supabase/schema.sql` once.
+3. Authentication, URL configuration: site URL `https://shellschool.net`, redirect URL `https://shellschool.net/account/`.
+4. Authentication, Email templates: in both "Magic link" and "Confirm signup" replace the link with the code:
+   `Your Shell School code is {{ .Token }}. It works once and expires soon. If you did not ask for it, ignore this email.`
+5. Authentication, SMTP: connect the email provider, sender `login@shellschool.net`, and add its DNS records.
+6. Authentication, Providers: turn on Google and GitHub with their client ID and secret (both use the callback address Supabase shows).
+7. Authentication, Multi-factor: turn on app authenticator (TOTP). User management does not open without it.
+8. Put the project URL and the publishable key in `config.js`. Never the secret or service_role key. This repo is public.
+9. `npm i esbuild @supabase/supabase-js` in this folder, then `node build.mjs`.
+10. Log in once, then in the SQL editor: `insert into public.admins select id from auth.users where email = 'YOUR EMAIL';`
+11. Set the date in `privacy.html`, add "Log in" to the menus, merge, and deploy Foundations with its `accounts-sync` branch.

@@ -1,0 +1,11 @@
+import { merge, same } from '/home/claude/w/accounts/accounts-src/merge.js'; import assert from 'node:assert/strict';
+const L = (o) => ({ v: 1, labs: o });
+assert.deepEqual(merge(undefined, L({ a: { done: { 1: 1 } } }), L({ b: { read: 5 } })), L({ a: { done: { 1: 1 } }, b: { read: 5 } }), 'two devices, both kept');
+assert.deepEqual(merge(undefined, L({ a: { done: { 1: 1 }, quiz: [2, 5] } }), L({ a: { done: { 2: 1 }, quiz: [4, 5], solved: 9 } })), L({ a: { done: { 1: 1, 2: 1 }, quiz: [4, 5], solved: 9 } }), 'same lab, best kept');
+const base = L({ a: { done: { 1: 1 }, solved: 9 }, b: { read: 1 } });
+assert.deepEqual(merge(base, L({ a: { done: {} }, b: { read: 1 } }), base), L({ a: { done: {} }, b: { read: 1 } }), 'reset lab stays reset');
+assert.deepEqual(merge(base, L({}), base), L({}), 'wipe stays wiped');
+assert.deepEqual(merge(base, base, L({ a: { done: {} }, b: { read: 1 } })), L({ a: { done: {} }, b: { read: 1 } }), 'reset on the other device arrives');
+assert.deepEqual(merge(base, L({}), L({ ...base.labs, c: { read: 2 } })), L({ c: { read: 2 } }), 'wipe here, new work there is kept');
+const e = merge(undefined, JSON.parse('{"__proto__":{"x":1},"a":1}'), { b: 2 }); assert.equal(e.x, undefined); assert.equal({}.x, undefined);
+assert.ok(same({ a: 1, b: [1, { c: 2 }] }, { b: [1, { c: 2 }], a: 1 })); assert.ok(!same({ a: undefined }, { b: undefined })); console.log('9 merge checks, 0 failed');
