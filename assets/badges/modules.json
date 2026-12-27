@@ -122,7 +122,9 @@
 "short": "Sessions",
 "color": "#FF9A4D",
 "skills": "Cookies, sessions, tokens and the rules browsers use to keep sites apart.",
-"labs": 14
+"labs": 14,
+"tasks": 179,
+"id": "15-cookies"
 },
 "16": {
 "name": "HTML, JavaScript and DevTools",

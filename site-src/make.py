@@ -1,6 +1,6 @@
 """Builds the home page and one page for every main module.   python3 site-src/make.py
 base.html: the parts every page shares (head, colours, top bar, lab clips, footer). pages.css, wall.js, find.js: the rest."""
-import re,json,os,html,hashlib
+import re,json,os,sys,html,hashlib
 D=os.path.dirname(os.path.abspath(__file__))+'/'; H=os.path.dirname(D[:-1])+'/'
 rd=lambda f:open(f,encoding='utf-8').read(); e=lambda s:html.escape(s,quote=True)
 def wr(f,s): os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w',encoding='utf-8').write(s)
@@ -23,57 +23,92 @@ KEYS=[k for _,_,x in JOBS for k in x.split()]; assert len(KEYS)==27 and len(J)==
 EX=[('root-web','web api'),('root-net','network privesc'),('root-ad','ad'),('root-cloud','cloud k8s'),('root-mobile','android ios'),('root-device','iot firmware wireless'),('root-client','thickclient thinclient'),('root-ai','llm'),('root-red','redteam')]
 hours=lambda n:'About '+str(5*int(n*.75/5+.5) if n*.75<40 else 10*int(n*.75/10+.5))+' hours'
 href=lambda k:'/foundations/' if k=='foundations' else f'/tracks/{k}/'
-def sticker(k,j): return f'<li data-k="{k}" data-j="{j}"'+(' class="live"' if k=='foundations' else '')+f'><a href="{href(k)}"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt=""><b>{e(T(k)["name"])}</b><small>'+(f'<span id="fLabs">{labs}</span> labs open' if k=='foundations' else f'{len(T(k)["modules"])} modules')+'</small></a></li>\n'
-GRID=sticker('foundations','start')+''.join(sticker(k,j) for j,_,x in JOBS for k in x.split())
+COL={'tools':'#34E27A','cves':'#FF5A52','field':'#C792FF','web':'#34E27A','network':'#4FC3F7','ad':'#FFC53D','cloud':'#8FA8FF','api':'#FF8FB8','llm':'#C792FF','privesc':'#FF9A4D','redteam':'#FF5A52','android':'#FF8FB8','ios':'#8FA8FF','thickclient':'#2ED3B7','thinclient':'#C9E64A','k8s':'#4FC3F7','wireless':'#FFC53D','iot':'#FF9A4D','firmware':'#34E27A','re':'#C792FF','binexp':'#FF5A52','malware':'#C9E64A','dfir':'#4FC3F7','detection':'#34E27A','osint':'#FFC53D','threatintel':'#FF9A4D','darknet':'#C792FF'}
+CAT={'break':('#34E27A','The work of a penetration tester, from one web page to a whole company.'),'cloud':('#8FA8FF','What companies build today, and how it breaks.'),'devices':('#FF9A4D','Take apart what people carry and plug in.'),'software':('#C792FF','Read programs without their source code.'),'catch':('#4FC3F7','Find attackers, follow them and stop them.'),'zones':('#FFC53D','Three zones for real tools, famous holes and work with your hands.')}
+sys.path.insert(0,D+'badges'); from subbadges import MAP
+short=lambda k:[x.rsplit(':',1)[0].replace('_',' ') for x in MAP[k].split()]
+nl=lambda k:sum(m['labs'] for m in T(k)['modules'])
+def card(k,j):
+    t=T(k); s3=short(k); x=next((a for a,b in EX if k in b.split()),None)
+    return f'<li data-k="{k}" data-j="{j}" style="--c:{COL[k]}"'+('' if j=='break' else ' hidden')+f'><a href="{href(k)}"><span class="pic"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="" loading="lazy"></span><span class="tb"><b>{e(t["name"])}</b><p>{e(t["description"])}.</p><ul class="top3">'+''.join(f'<li>{e(y)}</li>' for y in s3[:2])+f'<li>{len(s3)-2} more</li></ul><span class="tm"><i><strong>{len(t["modules"])}</strong> modules</i><i><strong>{nl(k)}</strong> labs</i><i class="h">{hours(nl(k)).replace("About ","")}</i>'+(f'<img src="/assets/certs/{x}.svg" width="320" height="320" alt="{x.upper()} exam" title="{x.upper()} exam" loading="lazy">' if x else '')+'</span></span></a></li>\n'
+CARDS=''.join(card(k,j) for j,_,x in JOBS for k in x.split())
+FAN={'break':'network web redteam','cloud':'k8s cloud llm','devices':'android iot firmware','software':'re malware binexp','catch':'dfir detection darknet','zones':'cves tools field'}
+CATS=''.join(f'<button class="cat" type="button" data-j="{j}" data-d="{e(CAT[j][1])}" style="--c:{CAT[j][0]}" aria-pressed="{"true" if j=="break" else "false"}"><span class="fan">'+''.join(f'<img src="/assets/stickers/{k}.svg" width="320" height="320" alt="">' for k in FAN[j].split())+f'</span><b>{n}</b><small>{len(x.split())} tracks</small></button>\n' for j,n,x in JOBS)
+FB=''.join(f'<li data-n="{e(m["n"])}, {m["labs"]} labs"><a href="{m["url"]}" aria-label="{e(m["n"])}"><img src="/assets/badges/{i:02d}.svg" width="160" height="148" alt=""></a></li>' if m.get('url') else f'<li data-n="{e(m["n"])}, coming"><span class="off"><img src="/assets/badges/{i:02d}.svg" width="160" height="148" alt="{e(m["n"])}, coming"></span></li>' for i,m in enumerate(F,1))
+ROUTES=[('Penetration tester','Companies pay you to break in before criminals do, and to explain how to stop it.','network web privesc ad'),('Web and API tester','You look for holes in websites, apps and the APIs behind them.','web api tools'),('SOC analyst','You watch the alarms of a company, decide what is real and act first.','detection dfir threatintel'),('Cloud security engineer','You build and test cloud accounts, containers and clusters.','cloud k8s detection'),('Red teamer','You play a real attacker against a whole company, quietly, to train its defenders.','network privesc ad redteam'),('AI security tester','You test chatbots, agents and the tools they are trusted with.','web api llm'),('Mobile app tester','You take Android and iPhone apps apart, on the device and on the wire.','android ios api'),('Malware analyst','You take hostile programs apart and tell others how to find them.','re malware dfir'),('Hardware hacker','You open gadgets, read their chips and test their radio.','iot firmware wireless')]
+RJ=json.dumps({'t':{k:[T(k)['name'],nl(k)] for k in ['foundations']+KEYS},'x':[[a,b.split()] for a,b in EX],'jobs':[{'d':d,'t':t.split()} for _,d,t in ROUTES]},separators=(',',':')).replace('</','<\\/')
+RB=''.join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{n}</button>' for i,(n,_,_) in enumerate(ROUTES))
 news='''<form action="https://buttondown.com/api/emails/embed-subscribe/shellschool" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/shellschool', 'popupwindow')" class="subscribe-form" id="notify">
       <label for="bd-email" class="subscribe-label">Get an email when a new module or track opens</label>
       <div class="subscribe-row"><input type="email" name="email" id="bd-email" placeholder="you@example.com" required><input type="hidden" value="1" name="embed"><button type="submit" class="btn btn-primary">Subscribe</button></div>
     </form>'''
-ex=''.join(f'<a href="/certifications/#root-{k}"><img src="/assets/certs/root-{k}.svg" width="320" height="320" alt="ROOT-{k.upper()}" loading="lazy"></a>' for k in ('web','net','ad','cloud','red'))
+ex=''.join(f'<li><a href="/certifications/#root-{k}"><img src="/assets/certs/root-{k}.svg" width="320" height="320" alt="ROOT-{k.upper()}" loading="lazy"></a></li>' for k in ('web','net','ad','cloud','mobile','device','client','ai','red'))
 glass='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.3-4.3"/></svg>'
+stick=lambda k,c,t:f'<a class="{c}" href="{href(k)}"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="{t}"></a>'
 home=f'''
 <div class="wrap">
 
   <main>
-  <section class="hero">
-    <div class="hero-t">
+  <section class="h-hero">
+    <div>
       <h1>Learn hacking in your browser.</h1>
+      <p class="lede">Real computers, simulated in a browser tab. You read a short lesson, solve a real problem and earn a badge. Start from your very first command.</p>
+      <div class="cta-row"><a class="btn btn-primary" id="heroGo" href="/foundations/">Start learning free</a><a class="btn btn-secondary" href="#tracks">See all tracks</a></div>
+      <ul class="note" id="heroNote"><li>No install</li><li>No card</li><li>No experience needed</li></ul>
+    </div>
+    <div class="rig" aria-label="Watch a lab">
+{tabs}{player}{stick('web','s1','Web Application Security')}{stick('malware','s2','Malware Analysis')}{stick('wireless','s3','Wireless')}{stick('redteam','s4','Red Teaming')}
+    </div>
+  </section>
+
+  <section class="f1" id="start">
+    <div class="f1-t">
+      <a href="/foundations/" tabindex="-1" aria-hidden="true"><img src="/assets/stickers/foundations.svg" width="320" height="320" alt=""></a>
       <div>
-        <p class="lede">You get simulated Linux and Windows computers and real problems to solve. <b>Foundations is open: {labs} labs.</b> Start from your very first command.</p>
-        <div class="cta-row"><a class="btn btn-primary" id="heroGo" href="/foundations/">Start learning free</a></div>
-        <ul class="note" id="heroNote"><li>No install</li><li>No card</li><li>No experience needed</li></ul>
+        <h2>Everybody starts with Foundations</h2>
+        <p>Computers, Linux, Windows, networks, code, web and cryptography. Every other track builds on it, and it is free.</p>
+        <div class="f1-n"><div><b>{sum(1 for m in F if m.get("url"))} of {len(F)}</b><span>modules open</span></div><div><b id="fLabs">{labs}</b><span>labs open</span></div><div><b>{hours(labs).replace("About ","").replace(" hours","")}</b><span>hours of practice</span></div></div>
       </div>
+      <div class="f1-c"><a class="btn" id="fGo" href="/foundations/">Open Foundations</a><small id="fNote"></small></div>
     </div>
-    <div class="wall" id="tracks">
-      <div class="bar">
-        <div class="find">{glass}<input type="search" id="moduleSearch" placeholder="Try XSS or Wi-Fi" aria-label="Search tracks and modules" autocomplete="off"></div>
-        <span id="found" role="status" class="found"></span>
-        <div class="jobs" role="group" aria-label="Show">
-          <button type="button" data-j="all" aria-pressed="true">All</button>{''.join(f'<button type="button" data-j="{j}" aria-pressed="false">{n}</button>' for j,n,_ in JOBS)}
-        </div>
-      </div>
-      <ul class="grid" id="grid">
-{GRID}      </ul>
-      <p class="none" id="none" hidden>Nothing matches. <button type="button">Clear the search</button></p>
-    </div>
+    <ul class="f1-b" aria-label="Foundations modules">{FB}</ul>
+    <p class="f1-l" id="fLine">Pick a badge. The grey ones are being built.</p>
   </section>
 
-  <section class="every" id="how-it-works">
-    <h2>What every lab gives you</h2>
-    <ul>
-      <li><b>A computer that answers back</b>Open windows, type commands, break things. Reset brings it all back.</li>
-      <li><b>A short lesson first</b>Plain words, one idea at a time. Then you use it.</li>
-      <li><b>Help when you are stuck</b>Every task has its own hints, and the full answer at the end.</li>
-      <li><b>Any screen</b>Every lab works on a computer, a tablet and a phone.</li>
-    </ul>
+  <section class="ex2" id="tracks">
+    <div class="ex2-h"><div><h2>Then choose what you want to do</h2><p>{len(KEYS)} tracks in six groups. They open one after another when Foundations is complete.</p></div>
+      <div class="find">{glass}<input type="search" id="moduleSearch" placeholder="Try XSS or Wi-Fi" aria-label="Search tracks and modules" autocomplete="off"></div></div>
+    <div class="cats" role="group" aria-label="Groups">
+{CATS}    </div>
+    <p class="cat-d" id="found" role="status">{e(CAT['break'][1])}</p>
+    <ul class="tcs" id="grid">
+{CARDS}    </ul>
+    <p class="none" id="none" hidden>Nothing matches. <button type="button">Clear the search</button></p>
   </section>
 
-  <section class="watch" aria-label="Watch a lab">
-{tabs}{player}  </section>
+  <section class="rt" id="jobs">
+    <h2>Which job do you want?</h2>
+    <p>Pick one and see the way there.</p>
+    <div class="rt-j" role="group" aria-label="Jobs">{RB}</div>
+    <p class="rt-s" id="jobText" role="status"></p>
+    <ol class="rt-l" id="route"></ol>
+    <div class="rt-e"><div><b id="jobLabs"></b><small>labs, open and planned</small></div><div><b id="jobHours"></b><small>hours of practice</small></div><div class="rt-x" id="jobExams"></div><a class="btn btn-primary" href="/foundations/">Start this way</a></div>
+    <script type="application/json" id="routes">{RJ}</script>
+  </section>
 
-  <section class="prove">
-    <div><h2>Then prove it</h2><p>Nine hands-on pentest exams are planned, each with its own badge.</p><a class="btn btn-secondary" href="/certifications/">See the nine exams</a></div>
-    <div class="lid">{ex}</div>
+  <section class="lab4" id="how-it-works">
+    <h2>What happens in a lab</h2>
+    <ol>
+      <li><span class="shot"><img src="/assets/home/lesson.webp" width="744" height="680" alt="A lesson: the situation on a server that was broken into" loading="lazy"></span><b>1. Read a short lesson</b><p>Plain words, one idea at a time.</p></li>
+      <li><span class="shot m"><img src="/assets/home/mission.webp" width="744" height="860" alt="A task with its first hint open" loading="lazy"></span><b>2. Solve the mission</b><p>On a computer that answers back. Stuck? Every task has hints, then the full answer.</p></li>
+      <li><span class="shot"><img src="/assets/home/quiz.webp" width="744" height="628" alt="A quiz question with the right answer chosen" loading="lazy"></span><b>3. Take the quiz</b><p>A few questions, and the reason behind every answer.</p></li>
+      <li><span class="shot c"><img src="/assets/home/cert.webp" width="744" height="389" alt="The certificate picture of the module Linux 101" loading="lazy"></span><b>4. Earn the badge</b><p>Finish all labs of a module and its badge is yours.</p></li>
+    </ol>
+  </section>
+
+  <section class="nine">
+    <div class="nine-h"><div><h2>Then prove it</h2><p>Nine hands-on pentest exams are planned, each with its own badge.</p></div><a class="btn btn-secondary" href="/certifications/">See the nine exams</a></div>
+    <ul>{ex}</ul>
   </section>
 
   <section class="end">
@@ -85,7 +120,7 @@ home=f'''
 {foot}
 </div>
 '''
-out=head+link+header[header.index('<body>'):]+home+'\n'+s+wall+'})();\n</script>\n'+find+'\n\n</body>\n</html>\n'
+out=head+link.replace('\n</head>','\n<style>\n'+rd(D+'home.css')+'</style>\n</head>')+header[header.index('<body>'):]+home+'\n'+s+wall+'})();\n</script>\n'+find+'\n\n</body>\n</html>\n'
 out=re.sub(r'(/assets/film/\w+\.(?:mp4|webp))"',r'\1?v=2"',out); wr(H+'index.html',out)
 hdr=header[header.index('<body>'):].replace('href="#tracks"','href="/#tracks"').replace('<div class="brand">\n      <span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span>\n    </div>','<a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>')
 assert '<a class="brand" href="/">' in hdr
@@ -95,7 +130,7 @@ def page(k):
     for a in ('name="description"','property="og:description"','name="twitter:description"'): h=re.sub(rf'(<meta {a} content=")[^"]*',lambda m:m[1]+desc,h)
     for a in ('property="og:title"','name="twitter:title"'): h=re.sub(rf'(<meta {a} content=")[^"]*',lambda m:m[1]+N+' | Shell School',h)
     h=re.sub(r'(<link rel="canonical" href=")[^"]*',r'\1'+u,h); h=re.sub(r'(<meta property="og:url" content=")[^"]*',r'\1'+u,h)
-    def li(i,m): return f'<li id="m{i+1}"'+(f' title="{e(m["d"])}"' if m.get('d') and m['d']!=m['n'] else '')+f'><img src="/assets/badges/{k}/{i+1:02d}.svg" width="160" height="148" alt="" loading="lazy"><b>{e(m["n"])}</b><small>{m["labs"]} labs</small></li>\n'
+    def li(i,m): return f'<li id="m{i+1}"'+('' if m.get('url') else ' class="off"')+(f' title="{e(m["d"])}"' if m.get('d') and m['d']!=m['n'] else '')+f'><img src="/assets/badges/{k}/{i+1:02d}.svg" width="160" height="148" alt="" loading="lazy"><b>{e(m["n"])}</b><small>{str(m["labs"])+" labs" if m.get("url") else "Coming"}</small></li>\n'
     x=next((a for a,b in EX if k in b.split()),None); xs=''
     if x:
         b=re.search(rf'id="{x}">.*?<h3>(.*?)</h3>.*?<p class="sum">(.*?)</p>',c,re.S); other=[T(z)['name'] for z in next(b2 for a,b2 in EX if a==x).split() if z!=k]
@@ -117,7 +152,7 @@ def page(k):
     </div>
   </section>
   <section class="sub">
-    <div class="sub-h"><h2>What you will learn</h2><p>{len(M)} modules, in this order</p></div>
+    <div class="sub-h"><h2>What you will learn</h2><p>{len(M)} modules, in this order. Grey ones are still to come.</p></div>
     <ol class="bwall">
 {"".join(li(i,m) for i,m in enumerate(M))}    </ol>
   </section>

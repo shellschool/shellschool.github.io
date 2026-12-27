@@ -39,8 +39,32 @@ from icons import w as _w,o as _o,r as _r,R as _R,f as _f,c_ as _c,tx as _t,sm a
 I.update(ble=_r(4,22,30,56,6)+_R(66,34,30,32,6)+_w('M42 38C48 46 48 54 42 62M52 30C62 42 62 58 52 70','C',7),
  graph=_t('{',14,64,56)+_t('}',86,64,56)+_w('M34 66L50 30L66 66Z','C',6)+_o(50,30,7)+_o(34,66,7)+_o(66,66,7),
  electron=icons.win+_s(icons.globe,30,40,.42), lambda_=_t('f()',50,58,44)+_w('M20 78H80','C',8),
- indexx=icons.glass()+_w('M30 54V44M42 54V30M54 54V38','C',8), bolt=icons.win+_w('M54 40L38 62H52L46 82L66 56H52Z','C',5),
- eye_=icons.eye,db_api=icons.dbs+icons.tx('{}',78,70,38,'C'))
+ indexx=icons.glass()+_w('M30 54V44M42 54V30M54 54V38','C',8), bolt=icons.win+_w('M54 40L38 62H52L46 82L66 56H52Z','C',5))
+# the tools: what each one does, drawn by us (their real logos belong to their makers)
+_mon=_r(6,10,88,58,7)+_w('M50 68V88M30 90H70')
+I.update(sonar=_c(26,74,10,'C',8)+_w('M26 46A28 28 0 0 1 54 74M26 20A54 54 0 0 1 80 74')+_R(62,8,30,22,4,'C')+_w('M70 19H84','#0A0E0C',5),
+ wave=_w('M4 40C12 12 22 12 30 40C38 68 48 68 56 40C64 12 74 12 82 40')+_R(6,76,20,14,3,'C')+_R(32,76,20,14,3)+_R(58,76,36,14,3,'C'),
+ proxy=_r(4,22,30,24,4)+_r(66,54,30,24,4)+_w('M34 34H76V54M66 66H24V46','C',7)+_o(50,34,7)+_o(50,66,7),
+ fuzz=_t('/???',50,40,34)+_w('M10 60H52M10 76H70M10 92H36','C',8)+_o(84,76,7),
+ atom=_f('M50 4L92 26V52C92 74 74 88 50 96C26 88 8 74 8 52V26Z')+_w('M30 38H70M30 54H70M30 70H52','#0A0E0C',7)+_o(68,70,7,'C'),
+ dbmap=icons.dbs+_t("'",74,56,60,'C')+_w('M62 78H92','C',8),
+ globelook=_s(icons.globe,0,0,.8)+_s(icons.glass('C'),46,46,.52),
+ missile=_c(50,50,40)+_w('M50 2V24M50 76V98M2 50H24M76 50H98','C',9)+_o(50,50,9),
+ keys=_r(4,30,92,50,7)+''.join(_o(18+16*i,46,4.5,'C' if i==2 else icons.W) for i in range(5))+_w('M30 64H70')+_t('***',50,26,30,'C'),
+ wordlist=icons.doc+_t('123',51,52,24,'C')+_t('abc',51,78,24),
+ pack=_r(8,12,36,28,5)+_r(56,60,36,28,5,'C')+_w('M44 26H74V48M64 40L74 50L84 40M56 74H26V52M16 60L26 50L36 60','C',7),
+ mega=_c(50,50,12,'C',8)+_w('M50 38V8M50 62V92M38 50H8M62 50H92M42 42L22 22M58 42L78 22M42 58L22 78M58 58L78 78',icons.W,6),
+ beetle=_r(12,6,76,88,8)+_w('M28 28L34 34L44 22M28 52L34 58L44 46','C',7)+_w('M56 28H74M56 52H74')+_w('M28 74L40 82M40 74L28 82M56 78H74','C',7),
+ leaf=_w('M50 6L86 18V48C86 72 70 86 50 95C30 86 14 72 14 48V18Z',icons.W,9)+_s(icons.glass('C'),28,26,.48),
+ wolfeye=_mon+_s(icons.eye.replace(f'"{icons.W}"','"C"'),26,16,.48).replace('"#0A0E0C"','"C"'),
+ pig=_w('M4 30H30M70 30H96M4 50H30M70 50H96M4 70H30M70 70H96',icons.W,8)+_w('M50 8L74 20V48C74 66 64 76 50 84C36 76 26 66 26 48V20Z','C',9),
+ zeek=_r(6,8,88,84,7)+_w('M20 28H60M20 44H80M20 60H48','C',7)+_w('M20 76H36L42 66L52 84L58 76H80',icons.W,6),
+ raptor=_r(4,8,40,30,4)+_r(56,8,40,30,4)+_r(4,54,40,30,4)+_s(icons.glass('C'),48,46,.54),
+ whisk=_R(4,20,26,22,4,'C')+_R(37,20,26,22,4)+_R(70,20,26,22,4,'C')+_w('M17 42V60H83V42M50 42V80M38 70L50 82L62 70',icons.W,7),
+ disasm=_t('01',26,40,34)+_w('M50 28H88M76 16L88 28L76 40','C',8)+_t('if()',50,88,34,'C'),
+ hexv=_r(6,8,88,84,7)+_t('4D 5A',50,44,24)+_t('EB FE',50,76,24,'C'),
+ boxlook=_s(icons.box,2,0,.78)+_w('M58 70L70 82L94 54','C',10))
+I.update(eye_=icons.eye,db_api=icons.dbs+icons.tx('{}',78,70,38,'C'))
 PAL=[T,G,B,V,Lm,Y,O_,K,M,R_]
 dark={'#34E27A':'#159A4C','#2ED3B7':'#14897A','#4FC3F7':'#1C7FB0','#8FA8FF':'#4A62C4','#FF8FB8':'#C24A79','#FF9A4D':'#C05F16','#FFC53D':'#B4810A','#FF6B63':'#B8322B','#C792FF':'#8147C2','#C9E64A':'#7D9612'}
 def badge(n,c,gl,labs):
