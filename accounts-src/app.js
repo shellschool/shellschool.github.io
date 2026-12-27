@@ -20,7 +20,7 @@ function entry(isNew) {
     const { error } = await sb.auth.signInWithOtp({ email: mail.value.trim(), options: { shouldCreateUser: isNew } });
     if (error && !/signups? not allowed/i.test(error.message)) return say(n, plain(error)); code(mail.value.trim(), isNew); }); } },
     isNew && h('div.field', {}, h('label', { htmlFor: 'name' }, 'Name'), name), h('div.field', {}, h('label', { htmlFor: 'email' }, 'Email'), mail), isNew && agree, send);
-  if (!open) { for (const x of f.querySelectorAll('input,button')) x.disabled = true; say(n, 'Accounts are opening soon. Until then, you can use every lab without one.', true); }
+  if (!open) { for (const x of f.querySelectorAll('input,button')) x.disabled = true; say(n, 'Accounts are opening soon. Every open lab already works without one, and your progress stays in this browser.', true); n.append(h('a.btn.pri.sm.go', { href: '/foundations/' }, 'Start learning now')); }
   show(h('h1', {}, isNew ? 'Create your account' : 'Log in'), h('p.sub', {}, isNew ? 'Keep your progress on every device. Foundations stays free.' : 'No password needed. We email you a code.'), n, f, h('div.or', {}, h('span', {}, 'or')), h('div.social', {}, social('google', 'Google'), social('github', 'GitHub')),
     h('p.alt', {}, isNew ? 'Already have an account? ' : 'New here? ', h('a', { href: isNew ? '/login/' : '/signup/' }, isNew ? 'Log in' : 'Create an account')));
 }

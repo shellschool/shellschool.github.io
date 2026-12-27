@@ -105,7 +105,7 @@
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;}
   .brand .glyph{color:var(--brand-blue);}
   .brand .school{color:var(--brand-green);}
-  nav{display:flex;gap:28px;align-items:center;}
+  nav{display:flex;align-items:center;}
   nav a{color:var(--ink-muted);font-size:14px;font-weight:500;transition:color .15s;}
   nav a:hover{color:var(--ink);}
   .nav-cta{
@@ -114,8 +114,6 @@
     padding:9px 18px;border-radius:var(--radius-pill);
     font-weight:600;font-size:14px;
   }
-  nav a{white-space:nowrap;} nav a.nav-login{color:var(--ink);font-weight:600;}
-  @media (max-width:1100px){ nav{gap:22px;} nav a[href*="github.com"],nav a[href*="discord.gg"]{display:none;} }
   .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(52,226,122,.25);}
 
   .theme-toggle{
@@ -222,6 +220,19 @@
   @media (max-width:860px){ nav a:not(.nav-cta):not(.nav-login){display:none;} .every,.end{grid-template-columns:minmax(0,1fr);} .facts{grid-template-columns:minmax(0,1fr);} .facts div+div{border-left:0;border-top:1px solid var(--border);} }
   @media (max-width:560px){ .cert{grid-template-columns:minmax(0,1fr);gap:14px;padding:36px 0;} .badge{width:168px;margin-left:-8px;} .cert-top{flex-direction:column-reverse;align-items:flex-start;gap:10px;} .cert h3{font-size:23px;} .syl,.every ul{grid-template-columns:minmax(0,1fr);} .hero{padding:36px 0 48px;} .lid{padding:16px 10px;border-radius:20px;gap:4px;} .subscribe-row{flex-direction:column;} }
   @media (max-width:480px){ .wrap{padding:0 16px;} header{flex-wrap:wrap;row-gap:14px;padding:20px 0;} .brand{font-size:17px;} nav{width:100%;justify-content:space-between;gap:12px;} .nav-cta{padding:8px 16px;font-size:13px;} .lede{font-size:16px;} .mods{columns:1;} .modbox h4{flex-direction:column;gap:0;} }
+
+  header{padding:22px 0;gap:20px;}
+  .nav-main{gap:28px;margin-left:36px;margin-right:auto;}
+  .nav-main a[aria-current]{color:var(--ink);}
+  .nav-side{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .nav-side a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:var(--radius-pill);font-weight:600;font-size:14px;white-space:nowrap;}
+  .nav-login{border:1px solid var(--border);color:var(--ink);} .nav-login:hover{border-color:var(--brand-blue);}
+  .nav-side [hidden]{display:none;}
+  .nav-menu{display:none;position:relative;} .nav-menu summary{list-style:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;cursor:pointer;} .nav-menu summary::-webkit-details-marker{display:none;} .nav-menu svg{width:18px;}
+  .nav-menu div{position:absolute;right:0;top:48px;z-index:20;min-width:210px;padding:8px;background:var(--surface-raised);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.35);} .nav-menu div a{display:flex;padding:0 14px;min-height:44px;border-radius:9px;} .menu-theme{display:block;width:100%;text-align:left;font:600 14px var(--body);color:var(--ink);background:none;border:0;border-top:1px solid var(--border);padding:0 14px;min-height:44px;cursor:pointer;} .nav-menu div a:hover{background:var(--surface);}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--brand-blue);outline-offset:3px;}
+  @media (max-width:900px){ .nav-main{display:none;} .nav-menu{display:block;} .nav-side{margin-left:auto;} }
+  @media (max-width:480px){ header{flex-wrap:nowrap;padding:16px 0;gap:8px;} .brand{font-size:16px;gap:6px;} .nav-side{gap:7px;} .nav-side>a{padding:0 12px;min-height:38px;font-size:13px;} .nav-side .theme-toggle{display:none;} }
 </style>
 </head>
 <body>
@@ -232,20 +243,28 @@
     <a class="brand" href="/">
       <span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span>
     </a>
-    <nav>
+    <nav class="nav-main" aria-label="Main">
       <a href="/foundations/">Foundations</a>
       <a href="/#tracks">Tracks</a>
-      <a href="/certifications/" aria-current="page" style="color:var(--ink)">Certifications</a>
-      <a href="/#how-it-works">How it works</a>
-      <a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a>
-      <a href="/login/" class="nav-login">Log in</a>
-      <a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener" class="nav-cta">Watch builds</a>
+      <a href="/certifications/" aria-current="page">Certifications</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <div class="nav-side">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-    </nav>
+      <a href="/login/" class="nav-login" data-out>Log in</a>
+      <a href="/signup/" class="nav-cta" data-out>Join free</a>
+      <a href="/account/" class="nav-cta" data-in hidden>My account</a>
+      <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
+      <a href="/foundations/">Foundations</a>
+      <a href="/#tracks">Tracks</a>
+      <a href="/certifications/" aria-current="page">Certifications</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+        <button type="button" class="menu-theme">Dark or light</button>
+      </div></details>
+    </div>
   </header>
 
   <main>
@@ -471,6 +490,12 @@
 </div>
 
 <script>
+(function(){
+  // ---- Signed in? Show the account button instead of Log in and Join ----
+  try{ if(localStorage.getItem('ss-auth')){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
+  document.querySelector('.menu-theme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
+  document.addEventListener('click', function(e){ var m = document.querySelector('.nav-menu[open]'); if(m && (!m.contains(e.target) || e.target.closest('.nav-menu a'))) m.open = false; });
+})();
 document.getElementById('themeToggle').addEventListener('click', function(){
   var r = document.documentElement, n = (r.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
   r.setAttribute('data-theme', n); try{ localStorage.setItem('ss-theme', n); }catch(e){}

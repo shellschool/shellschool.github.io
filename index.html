@@ -10,12 +10,12 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shell School — Learn hacking in your browser.</title>
-<meta name="description" content="Shell School is a free, browser-only, hands-on cybersecurity learning platform. No VM, no install — just realistic lab simulations across web, network, cloud, AD, and more.">
+<title>Shell School: Learn hacking in your browser.</title>
+<meta name="description" content="Learn hacking on simulated Linux and Windows computers in your browser. Foundations is free. Nothing to install.">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
-<meta property="og:title" content="Shell School — Learn hacking in your browser.">
+<meta property="og:title" content="Shell School: Learn hacking in your browser.">
 <meta property="og:description" content="Free, browser-only, hands-on cybersecurity labs across web, network, cloud, AD, and more. No VM, no install.">
 <meta property="og:image" content="https://shellschool.net/assets/icon-512.png">
 <meta property="og:url" content="https://shellschool.net">
@@ -105,7 +105,7 @@
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;}
   .brand .glyph{color:var(--brand-blue);}
   .brand .school{color:var(--brand-green);}
-  nav{display:flex;gap:28px;align-items:center;}
+  nav{display:flex;align-items:center;}
   nav a{color:var(--ink-muted);font-size:14px;font-weight:500;transition:color .15s;}
   nav a:hover{color:var(--ink);}
   .nav-cta{
@@ -114,8 +114,6 @@
     padding:9px 18px;border-radius:var(--radius-pill);
     font-weight:600;font-size:14px;
   }
-  nav a{white-space:nowrap;} nav a.nav-login{color:var(--ink);font-weight:600;}
-  @media (max-width:1100px){ nav{gap:22px;} nav a[href*="github.com"],nav a[href*="discord.gg"]{display:none;} }
   .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(52,226,122,.25);}
 
   .theme-toggle{
@@ -323,7 +321,6 @@
     .how-grid{grid-template-columns:1fr 1fr;}
     .optional-grid{grid-template-columns:1fr 1fr;}
     .module-grid{grid-template-columns:minmax(0,1fr);}
-    nav a:not(.nav-cta):not(.nav-login){display:none;}
     .catalog-controls{flex-direction:column;align-items:stretch;}
     .search-box{max-width:none;}
   }
@@ -337,10 +334,6 @@
   }
   @media (max-width:480px){
     .wrap{padding:0 16px;}
-    header{flex-wrap:wrap;row-gap:14px;padding:20px 0;}
-    .brand{font-size:17px;}
-    nav{width:100%;justify-content:space-between;gap:12px;}
-    .nav-cta{padding:8px 16px;font-size:13px;}
     .hero{padding:56px 0 48px;}
     .lede{font-size:16px;}
     .catalog-titles h4{font-size:15px;}
@@ -350,6 +343,42 @@
     .has-prog .module-labs{display:none;}
     .module-labs{font-size:11.5px;}
   }
+
+  header{padding:22px 0;gap:20px;}
+  .nav-main{gap:28px;margin-left:36px;margin-right:auto;}
+  .nav-main a[aria-current]{color:var(--ink);}
+  .nav-side{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .nav-side a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:var(--radius-pill);font-weight:600;font-size:14px;white-space:nowrap;}
+  .nav-login{border:1px solid var(--border);color:var(--ink);} .nav-login:hover{border-color:var(--brand-blue);}
+  .nav-side [hidden]{display:none;}
+  .nav-menu{display:none;position:relative;} .nav-menu summary{list-style:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;cursor:pointer;} .nav-menu summary::-webkit-details-marker{display:none;} .nav-menu svg{width:18px;}
+  .nav-menu div{position:absolute;right:0;top:48px;z-index:20;min-width:210px;padding:8px;background:var(--surface-raised);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.35);} .nav-menu div a{display:flex;padding:0 14px;min-height:44px;border-radius:9px;} .menu-theme{display:block;width:100%;text-align:left;font:600 14px var(--body);color:var(--ink);background:none;border:0;border-top:1px solid var(--border);padding:0 14px;min-height:44px;cursor:pointer;} .nav-menu div a:hover{background:var(--surface);}
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--brand-blue);outline-offset:3px;}
+  @media (max-width:900px){ .nav-main{display:none;} .nav-menu{display:block;} .nav-side{margin-left:auto;} }
+  @media (max-width:480px){ header{flex-wrap:nowrap;padding:16px 0;gap:8px;} .brand{font-size:16px;gap:6px;} .nav-side{gap:7px;} .nav-side>a{padding:0 12px;min-height:38px;font-size:13px;} .nav-side .theme-toggle{display:none;} }
+
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:56px;align-items:center;text-align:left;padding:64px 0 56px;}
+  .hero .eyebrow{margin-bottom:22px;} .hero h1{font-size:clamp(38px,5.2vw,62px);line-height:1.05;letter-spacing:-.02em;}
+  .hero .lede{margin:0 0 28px;max-width:44ch;} .hero .cta-row{justify-content:flex-start;gap:12px;}
+  .ticks{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:22px 0 0;padding:0;font-size:14.5px;color:var(--ink-muted);}
+  .ticks li::before{content:"";display:inline-block;width:5px;height:10px;border:solid var(--brand-green);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 11px 2px 3px;}
+  .try{background:#0D1210;color:#DCE5E1;border:1px solid #2A3530;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.28);min-width:0;}
+  .try-bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid #1E2723;font-size:13.5px;color:#A9B7B2;} .try-bar i{width:11px;height:11px;border-radius:50%;background:#33403A;flex:none;} .try-bar span{margin-left:8px;}
+  .try-out{height:226px;overflow-y:auto;padding:16px 18px 4px;font:14.5px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;} .try-out .dim{color:#8FA09A;} .try-out .p{color:#34E27A;} .try-out .ok{color:#34E27A;font-weight:700;} .try-out a{color:#4FC3F7;text-decoration:underline;text-underline-offset:3px;}
+  .try-in{display:flex;gap:10px;align-items:center;padding:6px 18px 14px;font:14.5px/1.75 var(--mono);} .try-in label{color:#34E27A;flex:none;} .try-in input{flex:1;min-width:0;background:none;border:0;outline:none!important;color:#F3F6F5;font:16px/1.6 var(--mono);caret-color:#34E27A;padding:6px 0;} .try:focus-within{border-color:#4FC3F7;}
+  .try-keys{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid #1E2723;} .try-keys button{font:600 13.5px var(--mono);color:#DCE5E1;background:#1A221E;border:1px solid #2F3B36;border-radius:8px;min-height:38px;padding:0 14px;cursor:pointer;} .try-keys button:hover{border-color:#34E27A;}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);} .facts div{padding:22px 20px;} .facts div+div{border-left:1px solid var(--border);} .facts dt{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.25;} .facts dt b{color:var(--brand-green);font-weight:700;} .facts dd{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--ink-muted);}
+  .pick{padding:64px 0 24px;} .pick h2,.certs-band h2{font-family:var(--display);font-size:clamp(26px,3.5vw,36px);line-height:1.2;margin:0 0 20px;letter-spacing:-.01em;}
+  .goals{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;} .goals button{font:600 15px var(--body);color:var(--ink-muted);background:none;border:1px solid var(--border);border-radius:var(--radius-pill);min-height:44px;padding:0 20px;cursor:pointer;} .goals button:hover{color:var(--ink);} .goals [aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--surface);}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0;}
+  .step{display:flex;flex-direction:column;height:100%;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;cursor:pointer;} .step:hover{border-color:var(--brand-green);}
+  .step img{width:76px;height:76px;margin:0 0 14px -4px;} .step b{font-family:var(--display);font-size:17px;line-height:1.3;} .step small{font-size:13.5px;line-height:1.45;color:var(--ink-muted);margin:5px 0 16px;} .step em{font-style:normal;font-weight:600;font-size:14px;margin-top:auto;color:var(--ink-muted);} .step.live em{color:var(--brand-green);}
+  .first{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:36px;background:var(--surface-raised);border:1px solid var(--border);border-radius:var(--radius-md);padding:28px;} .first img{width:104px;height:104px;margin-left:-6px;} .first h3{font-family:var(--display);font-size:24px;margin:8px 0 8px;} .first p{color:var(--ink-muted);font-size:15px;margin:0 0 20px;}
+  .open{list-style:none;margin:0;padding:0;} .open li+li{border-top:1px solid var(--border);} .open a{display:flex;align-items:center;gap:14px;min-height:54px;padding:0 6px;font-weight:600;} .open a:hover{color:var(--brand-green);} .open span{margin-left:auto;font-weight:400;font-size:14px;color:var(--ink-muted);white-space:nowrap;} .open li.more{display:flex;align-items:center;min-height:50px;padding:0 6px;font-size:14px;color:var(--ink-muted);}
+  .certs-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;border-top:1px solid var(--border);padding:56px 0 24px;} .certs-band p{color:var(--ink-muted);margin:-8px 0 22px;max-width:44ch;} .badges{display:flex;} .badges img{width:24%;height:auto;margin-right:-5%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));} .badges img:nth-child(odd){transform:rotate(-5deg);} .badges img:nth-child(even){transform:rotate(4deg) translateY(8px);}
+  @media (max-width:980px){ .hero{grid-template-columns:minmax(0,1fr);gap:36px;} .steps{grid-template-columns:repeat(2,minmax(0,1fr));} .certs-band{grid-template-columns:minmax(0,1fr);gap:26px;} }
+  @media (max-width:760px){ .facts{grid-template-columns:1fr 1fr;} .facts div{padding:16px 14px;} .facts div:nth-child(3){border-left:0;} .facts div:nth-child(n+3){border-top:1px solid var(--border);} .facts dt{font-size:19px;} .first{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px;} }
+  @media (max-width:480px){ .hero{padding:32px 0 36px;} .try-out{height:190px;} .try-in label{font-size:12px;} .pick{padding:44px 0 12px;} .goals{display:grid;grid-template-columns:1fr 1fr;} .goals button{padding:0 8px;font-size:14px;} .step{padding:14px;} .step img{width:60px;height:60px;margin-bottom:10px;} .step b{font-size:15.5px;} }
 </style>
 </head>
 <body>
@@ -360,48 +389,83 @@
     <div class="brand">
       <span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span>
     </div>
-    <nav>
+    <nav class="nav-main" aria-label="Main">
       <a href="/foundations/">Foundations</a>
       <a href="#tracks">Tracks</a>
       <a href="/certifications/">Certifications</a>
-      <a href="#how-it-works">How it works</a>
-      <a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a>
-      <a href="/login/" class="nav-login">Log in</a>
-      <a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener" class="nav-cta">Watch builds</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <div class="nav-side">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       </button>
-    </nav>
+      <a href="/login/" class="nav-login" data-out>Log in</a>
+      <a href="/signup/" class="nav-cta" data-out>Join free</a>
+      <a href="/account/" class="nav-cta" data-in hidden>My account</a>
+      <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
+      <a href="/foundations/">Foundations</a>
+      <a href="#tracks">Tracks</a>
+      <a href="/certifications/">Certifications</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+        <button type="button" class="menu-theme">Dark or light</button>
+      </div></details>
+    </div>
   </header>
 
-  <section class="hero reveal">
-    <span class="eyebrow"><span class="dot"></span>Foundations is open: 62 labs</span>
-    <h1>Learn hacking<br><span class="accent">in your browser.</span></h1>
-    <p class="lede">Shell School is a free, hands-on cybersecurity platform. No VM, no install — every lab is a realistic, interactive simulation of the tools professionals actually use.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="/foundations/">Start Foundations</a>
-      <a class="btn btn-secondary" href="#tracks">See all 25 tracks</a>
+  <section class="hero">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="dot"></span>Foundations is open: 62 labs</span>
+      <h1>Learn hacking<br>in your browser.</h1>
+      <p class="lede">Practise on simulated Linux and Windows computers. Start with Foundations, free, from the very first command.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" id="heroGo" href="/foundations/">Start learning free</a>
+        <a class="btn btn-secondary" href="/signup/" data-out>Join free</a>
+      </div>
+      <ul class="ticks" id="heroNote"><li>No install</li><li>No card</li><li>No experience needed</li></ul>
     </div>
+    <div class="try" id="try">
+      <div class="try-bar"><i></i><i></i><i></i><span>Try it now: find the hidden file and read it</span></div>
+      <div class="try-out" id="tryOut" role="log" aria-live="polite"><div class="dim">This is a small practice terminal. Type a command, or tap one below.</div></div>
+      <form class="try-in" id="tryForm"><label for="tryIn">guest@shellschool:~$</label><input id="tryIn" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></form>
+      <div class="try-keys" id="tryKeys"><button type="button">ls</button><button type="button">ls -a</button><button type="button">cat .secret</button></div>
+    </div>
+  </section>
+
+  <dl class="facts">
+    <div><dt><b id="fLabs">62</b> labs</dt><dd>open right now</dd></div>
+    <div><dt><b>0</b> installs</dt><dd>everything runs in your browser</dd></div>
+    <div><dt><b>25</b> tracks</dt><dd>planned, from basics to red teaming</dd></div>
+    <div><dt><b>Free</b> to start</dt><dd>every Foundations lab, no card</dd></div>
+  </dl>
+
+  <section class="pick" aria-labelledby="pickH">
+    <h2 id="pickH">Where do you want to go?</h2>
+    <div class="goals" role="tablist" aria-label="Your goal">
+      <button role="tab" type="button" aria-selected="true" data-g="new">I'm new to this</button>
+      <button role="tab" type="button" aria-selected="false" tabindex="-1" data-g="attack">Break into systems</button>
+      <button role="tab" type="button" aria-selected="false" tabindex="-1" data-g="defend">Defend systems</button>
+      <button role="tab" type="button" aria-selected="false" tabindex="-1" data-g="modern">Cloud and AI</button>
+    </div>
+    <div id="path" role="tabpanel"></div>
   </section>
 
   <section id="how-it-works">
     <div class="section-head reveal">
       <span class="kicker">How it works</span>
       <h2>Every lab runs where you already are</h2>
-      <p>No lab rentals, no VPN, no snapshots to reset. Open a module and you're straight into the console.</p>
+      <p>No virtual machines and no VPN. Open a module and you are at the keyboard.</p>
     </div>
     <div class="how-grid">
       <div class="how-card reveal">
         <span class="num">01</span>
         <h3>Pick a track</h3>
-        <p>Each security domain is its own open-source repo — foundations, web, network, cloud, AD, and more.</p>
+        <p>Begin with Foundations, then choose a direction: web, networks, cloud, defence and more.</p>
       </div>
       <div class="how-card reveal">
         <span class="num">02</span>
         <h3>Run the simulation</h3>
-        <p>Every module ships an interactive browser recreation — a terminal, a proxy suite, a target desktop — built for that topic.</p>
+        <p>Read a short lesson, then do the mission on a simulated computer. Stuck? The hint lamp teaches you step by step.</p>
       </div>
       <div class="how-card reveal">
         <span class="num">03</span>
@@ -434,14 +498,18 @@
     <p class="catalog-empty" id="catalogEmpty">No modules match your search.</p>
   </section>
 
+  <section class="certs-band">
+    <div><h2>Then prove it</h2><p>Nine hands-on pentest exams are planned, each with its own badge. Coming soon.</p><a class="btn btn-secondary" href="/certifications/">See the nine exams</a></div>
+    <div class="badges" aria-hidden="true"><img src="/assets/certs/root-web.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/certs/root-net.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/certs/root-ad.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/certs/root-cloud.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/certs/root-red.svg" width="320" height="320" alt="" loading="lazy"></div>
+  </section>
+
   <section>
     <div class="cta-band reveal">
-      <h2>Tracks publish as they're built</h2>
-      <p>Foundations modules open one at a time. Star the org on GitHub to hear when the next one is ready, hang out with other learners on Discord, or follow the build on YouTube.</p>
+      <h2>Your first lab takes a few minutes</h2>
+      <p>Start now without an account. New Foundations modules open one at a time.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/shellschool" target="_blank" rel="noopener">Star on GitHub</a>
-        <a class="btn btn-secondary" href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Join the Discord</a>
-        <a class="btn btn-secondary" href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">Subscribe on YouTube</a>
+        <a class="btn btn-primary" href="/foundations/">Start learning free</a>
+        <a class="btn btn-secondary" href="/signup/" data-out>Join free</a>
       </div>
       <form
         action="https://buttondown.com/api/emails/embed-subscribe/shellschool"
@@ -474,7 +542,7 @@
       <a href="/certifications/">Certifications</a>
       <a href="/certificate-policy.html">Certificate policy</a>
     </div>
-    <div class="copyright">&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only — all targets are fictional.</div>
+    <div class="copyright">&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</div>
   </footer>
 </div>
 
@@ -489,6 +557,68 @@
     root.setAttribute('data-theme', next);
     try{ localStorage.setItem('ss-theme', next); }catch(e){}
   });
+
+
+  // ---- Signed in? Show the account button instead of Log in and Join ----
+  try{ if(localStorage.getItem('ss-auth')){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
+  document.querySelector('.menu-theme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
+  document.addEventListener('click', function(e){ var m = document.querySelector('.nav-menu[open]'); if(m && (!m.contains(e.target) || e.target.closest('.nav-menu a'))) m.open = false; });
+
+  // ---- The small terminal in the hero ----
+  (function(){
+    var out = document.getElementById('tryOut'), form = document.getElementById('tryForm'), box = document.getElementById('tryIn'), past = [], at = 0, won = false;
+    var F = { 'readme.txt': 'Somebody hid a file in this folder.\nPlain ls will not show it.', 'notes.txt': 'On Linux, a name that starts with a dot is hidden.', '.secret': 'Well done. You just used your first recon trick.' };
+    var H = { ls: 'readme.txt  notes.txt', a: '.  ..  .secret  notes.txt  readme.txt' };
+    function put(t, c){ var d = document.createElement('div'); if(c) d.className = c; d.textContent = t; out.append(d); return d; }
+    function run(line){
+      line = line.trim(); var d = put('', ''); var b = document.createElement('span'); b.className = 'p'; b.textContent = '$ '; d.append(b, line); if(!line) return;
+      past.push(line); at = past.length; var w = line.split(/\s+/), c = w[0], r = w.slice(1);
+      if(c === 'ls'){ var f = r.filter(function(x){ return x[0] === '-'; }).join(''); put(/[aA]/.test(f) ? H.a : H.ls); }
+      else if(c === 'cat'){ if(!r.length) put('cat: which file? Try: cat readme.txt', 'dim'); r.forEach(function(n){ n = n.replace(/^\.\//, ''); put(Object.prototype.hasOwnProperty.call(F, n) ? F[n] : 'cat: ' + n + ': No such file or directory'); if(n === '.secret' && !won){ won = true; var o = put('Solved. ', 'ok'), l = document.createElement('a'); l.href = '/foundations/#/m/02-linux-101/01-meet-the-shell'; l.textContent = 'Open the full Linux lab'; o.append(l); } }); }
+      else if(c === 'pwd') put('/home/guest'); else if(c === 'whoami') put('guest'); else if(c === 'echo') put(r.join(' ')); else if(c === 'clear'){ out.textContent = ''; }
+      else if(c === 'help') put('ls, cat, pwd, whoami, echo, clear. The full labs have hundreds more.');
+      else if(c === 'sudo') put('guest is not in the sudoers file. Nice try, though.');
+      else put(c + ': command not found. Type help to see what works here.');
+      out.scrollTop = out.scrollHeight;
+    }
+    form.addEventListener('submit', function(e){ e.preventDefault(); run(box.value); box.value = ''; });
+    box.addEventListener('keydown', function(e){ if(e.key === 'ArrowUp' && at > 0){ e.preventDefault(); box.value = past[--at]; } if(e.key === 'ArrowDown' && at < past.length){ e.preventDefault(); box.value = past[++at] || ''; } });
+    document.getElementById('tryKeys').addEventListener('click', function(e){ if(e.target.tagName === 'BUTTON') run(e.target.textContent); });
+    out.addEventListener('click', function(){ if(!String(getSelection())) box.focus({ preventScroll: true }); });
+  })();
+
+  // ---- Pick a goal ----
+  var GOALS = {
+    attack: [['foundations','Computers, Linux, networks'],['web','Find holes in websites'],['network','Scan and break in'],['ad','Take over a company network']],
+    defend: [['foundations','Computers, Linux, networks'],['detection','Write rules that catch attackers'],['dfir','Investigate a break-in'],['threatintel','Know who is behind it']],
+    modern: [['foundations','Computers, Linux, networks'],['cloud','AWS, Azure and GCP'],['k8s','Escape and secure containers'],['llm','Attack and defend AI apps']]
+  };
+  var goal = 'new', path = document.getElementById('path'), tabs = [].slice.call(document.querySelectorAll('.goals [role=tab]'));
+  function openMods(){ return data['shellschool-foundations'].modules.filter(function(m){ return m.url; }); }
+  function drawPath(){
+    if(!data) return; var F = data['shellschool-foundations'];
+    if(goal === 'new'){
+      var live = openMods();
+      path.innerHTML = '<div class="first"><div><img src="/assets/tracks/foundations.svg" width="104" height="104" alt=""><h3>Start with Foundations</h3><p>No background needed. Each module builds on the one before it.</p><a class="btn btn-primary" href="' + esc(live[0].url) + '">Start the first module</a></div><ul class="open">' +
+        live.map(function(m){ var p = progress(m), pc = p.n ? Math.floor(p.sum / p.n) : 0; return '<li><a href="' + esc(m.url) + '">' + esc(m.n) + '<span>' + (pc ? pc + '% done' : m.labs + ' labs') + '</span></a></li>'; }).join('') +
+        '<li class="more">' + (F.modules.length - live.length) + ' more modules are coming</li></ul></div>';
+    } else {
+      path.innerHTML = '<ol class="steps">' + GOALS[goal].map(function(g, i){ var t = data['shellschool-' + g[0]], on = g[0] === 'foundations'; return '<li><button type="button" class="step' + (on ? ' live' : '') + '" data-t="' + g[0] + '"><img src="/assets/tracks/' + g[0] + '.svg" width="76" height="76" alt=""><b>' + (i + 1) + '. ' + esc(t.name) + '</b><small>' + esc(g[1]) + '. ' + t.modules.length + ' modules</small><em>' + (on ? 'Open now, start here' : 'Coming soon, see modules') + '</em></button></li>'; }).join('') + '</ol>';
+    }
+  }
+  function choose(b){ goal = b.dataset.g; tabs.forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); x.tabIndex = x === b ? 0 : -1; }); drawPath(); }
+  tabs.forEach(function(b, i){ b.addEventListener('click', function(){ choose(b); }); b.addEventListener('keydown', function(e){ var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if(n){ var t = tabs[(i + n + tabs.length) % tabs.length]; t.focus(); choose(t); } }); });
+  path.addEventListener('click', function(e){ var b = e.target.closest('.step'); if(!b) return; if(b.dataset.t === 'foundations'){ location.href = '/foundations/'; return; }
+    var it = catalogRoot.querySelector('.catalog-item[data-key="' + b.dataset.t + '"]'); if(!it) return; it.classList.add('open'); it.querySelector('.catalog-head').setAttribute('aria-expanded', 'true'); it.scrollIntoView({ block: 'start' }); it.querySelector('.catalog-head').focus({ preventScroll: true }); });
+
+  // ---- Numbers, and a way back for people who have already started ----
+  function welcome(){
+    var live = openMods(), labs = 0, sum = 0, full = 0; live.forEach(function(m){ var p = progress(m); labs += m.labs; sum += p.sum; full += p.full; });
+    document.getElementById('fLabs').textContent = labs; if(!sum) return;
+    var last = ''; try{ last = (JSON.parse(localStorage.getItem('ss-foundations-v1')) || {}).last || ''; }catch(e){}
+    var go = document.getElementById('heroGo'); go.textContent = 'Continue learning'; go.href = /^[\w-]+\/[\w-]+$/.test(last) ? '/foundations/#/m/' + last : '/foundations/';
+    document.getElementById('heroNote').innerHTML = '<li>' + full + ' of ' + labs + ' labs complete</li>';
+  }
 
   // ---- Scroll reveal ----
   var revealEls = document.querySelectorAll('.reveal');
@@ -527,14 +657,14 @@
 
   fetch('/assets/modules.json?v=9').then(function(r){ return r.json(); }).then(function(json){
     data = json;
-    render();
+    render(); drawPath(); welcome();
   }).catch(function(){
-    catalogRoot.innerHTML = '<p style="color:var(--ink-muted);text-align:center;">Could not load the module catalog — browse it directly on <a href="https://github.com/shellschool" target="_blank" rel="noopener" style="color:var(--brand-blue);">GitHub</a>.</p>';
+    catalogRoot.innerHTML = '<p style="color:var(--ink-muted);text-align:center;">Could not load the module catalog: browse it directly on <a href="https://github.com/shellschool" target="_blank" rel="noopener" style="color:var(--brand-blue);">GitHub</a>.</p>';
   });
 
   // back from a lab: draw the circles again, and keep the open track open
   function refresh(){
-    if(!data) return; var open = [].map.call(catalogRoot.querySelectorAll('.catalog-item.open'), function(x){ return x.dataset.track; }); render();
+    if(!data) return; drawPath(); welcome(); var open = [].map.call(catalogRoot.querySelectorAll('.catalog-item.open'), function(x){ return x.dataset.track; }); render();
     [].forEach.call(catalogRoot.querySelectorAll('.catalog-item'), function(x){ if(open.indexOf(x.dataset.track) >= 0){ x.classList.add('open'); x.querySelector('.catalog-head').setAttribute('aria-expanded', 'true'); } });
   }
   addEventListener('pageshow', function(e){ if(e.persisted) refresh(); });
@@ -602,7 +732,7 @@
       '</' + tag + '>';
     }).join('');
 
-    return '<div class="catalog-item" data-tier="' + track.tier + '" data-track="' + esc(track.name.toLowerCase()) + '">' +
+    return '<div class="catalog-item" data-key="' + esc(key.replace('shellschool-', '')) + '" data-tier="' + track.tier + '" data-track="' + esc(track.name.toLowerCase()) + '">' +
       '<button class="catalog-head" aria-expanded="false">' +
         '<span class="catalog-index">' + num + '</span>' +
         '<img class="catalog-logo" src="/assets/tracks/' + esc(key.replace('shellschool-', '')) + '.svg" width="52" height="52" alt="">' +
