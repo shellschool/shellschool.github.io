@@ -235,7 +235,9 @@
 "short": "AD basics",
 "color": "#FFC53D",
 "skills": "Domains, users, groups and policies in a Windows network.",
-"labs": 14
+"labs": 18,
+"tasks": 228,
+"id": "28-active-directory"
 },
 "29": {
 "name": "SDLC and threat modelling",
