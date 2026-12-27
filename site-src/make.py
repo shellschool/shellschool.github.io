@@ -81,16 +81,16 @@ home=f'''
       <div>
         <h2>Everybody starts with Foundations</h2>
         <p>Computers, Linux, Windows, networks, code, web and cryptography. Every other track builds on it, and it is free.</p>
-        <div class="f1-n"><div><b>{sum(1 for m in F if m.get("url"))} of {len(F)}</b><span>modules open</span></div><div><b id="fLabs">{labs}</b><span>labs open</span></div><div><b>{hours(labs).replace("About ","").replace(" hours","")}</b><span>hours of practice</span></div></div>
+        <div class="f1-n"><div><b>{len(F) if OPM==len(F) else f'{OPM} of {len(F)}'}</b><span>modules open</span></div><div><b id="fLabs">{labs}</b><span>labs open</span></div><div><b>{hours(labs).replace("About ","").replace(" hours","")}</b><span>hours of practice</span></div></div>
       </div>
       <div class="f1-c"><a class="btn" id="fGo" href="/tracks/foundations/">Open Foundations</a><small id="fNote"></small></div>
     </div>
     <ul class="f1-b" aria-label="Foundations modules">{FB}</ul>
-    <p class="f1-l" id="fLine">Pick a badge. The grey ones are being built.</p>
+    <p class="f1-l" id="fLine">{"Pick a badge." if OPM==len(F) else "Pick a badge. The grey ones are being built."}</p>
   </section>
 
   <section class="ex2" id="tracks">
-    <div class="ex2-h"><div><h2>Then choose what you want to do</h2><p>{len(KEYS)} tracks in six groups. They open one after another when Foundations is complete.</p></div>
+    <div class="ex2-h"><div><h2>Then choose what you want to do</h2><p>{len(KEYS)} tracks in six groups. {'They open one after another.' if OPM==len(F) else 'They open one after another when Foundations is complete.'}</p></div>
       <div class="find">{glass}<input type="search" id="moduleSearch" placeholder="Try XSS or Wi-Fi" aria-label="Search tracks and modules" autocomplete="off"></div></div>
     <div class="cats" role="group" aria-label="Groups">
 {CATS}    </div>
