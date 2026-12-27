@@ -1,16 +1,16 @@
-import{j as oe,k as K,l as F}from"./chunk.FBH5GQNM.js";import{a as se,b as H,c as m,e as C}from"./chunk.CMTR2JIU.js";import{b as U}from"./chunk.6UTTXHVY.js";import{c as W,m as S,n as y}from"./chunk.BSJCNOG3.js";import{a as L,g as I,h as z,i as O,j as A,m as ne}from"./chunk.SKSJMR27.js";var g=(e,t)=>String(e).padStart(t),b=(e,t)=>String(e).padEnd(t),re={HUP:1,INT:2,QUIT:3,KILL:9,USR1:10,SEGV:11,USR2:12,TERM:15,CONT:18,STOP:19,TSTP:20},ie=e=>{let t=[...e.sh.procs.list];return t.push({pid:2114,ppid:2113,user:e.sh.frames[0]?.user.name??e.who.name,cpu:0,mem:.1,vsz:11236,rss:5376,tty:"pts/0",stat:"Ss",start:"09:14",time:"0:00",cmd:"-bash",name:"bash"},{pid:e.sh.procs.next+3,ppid:2114,user:e.who.name,cpu:0,mem:0,vsz:12676,rss:3584,tty:"pts/0",stat:"R+",start:U("%H:%M",e.sh.now()),time:"0:00",cmd:[e.name,...e.args].join(" "),name:e.name}),t.sort((s,n)=>s.pid-n.pid)},Y=(e,t)=>e.start==="now"?U("%H:%M",t.sh.now()):e.start,X={pid:["PID",e=>e.pid,1],ppid:["PPID",e=>e.ppid,1],user:["USER",e=>e.user],comm:["COMMAND",e=>e.name],cmd:["CMD",e=>e.cmd],args:["COMMAND",e=>e.cmd],cpu:["%CPU",e=>e.cpu.toFixed(1),1],mem:["%MEM",e=>e.mem.toFixed(1),1],rss:["RSS",e=>e.rss,1],vsz:["VSZ",e=>e.vsz,1],ni:["NI",e=>e.ni??0,1],stat:["STAT",e=>e.stat],state:["S",e=>e.stat[0]],tty:["TT",e=>e.tty],time:["TIME",e=>e.time],start:["START",(e,t)=>Y(e,t)]};for(let[e,t]of Object.entries({"%cpu":"cpu",pcpu:"cpu","%mem":"mem",pmem:"mem",command:"args",ucmd:"comm",nice:"ni",s:"state",lstart:"start",etime:"time",uid:"user"}))X[e]=X[t];m.ps=e=>{let t=[],s=null,n=[];for(let p=0;p<e.args.length;p++){let k=e.args[p],P=/^-?([a-zA-Z]*)o(.*)$/.exec(k);P&&!k.startsWith("--")&&(k[0]==="-"||/^(ax|a|e)?o$/.test(k))?(t.push(...(P[2]||e.args[++p]||"").split(",")),/[eAx]/.test(P[1])&&n.push("-e")):k==="-C"?s=e.args[++p]:n.push(k)}if(t.length||s){let p=ie(e),k=n.some(c=>/^-?[a-z]*[eAx][a-z]*$/.test(c)&&!c.startsWith("--")),P=n.findIndex(c=>/^-?p$/.test(c)),D=/--sort[= ](-?)%?(\w+)/.exec(n.join(" "));if(s?p=p.filter(c=>s.split(",").includes(c.name)):P>=0?p=p.filter(c=>(n[P+1]??"").split(",").includes(String(c.pid))):n.includes("-u")?p=p.filter(c=>c.user===n[n.indexOf("-u")+1]):k||(p=p.filter(c=>c.tty==="pts/0")),D){let c={pcpu:"cpu",pmem:"mem"}[D[2]]??D[2];p=[...p].sort((x,E)=>(D[1]?-1:1)*(typeof x[c]=="number"?x[c]-E[c]:String(x[c]).localeCompare(String(E[c]))))}if(!t.length)return e.out(`    PID TTY          TIME CMD
+import{j as oe,k as K,l as F}from"./chunk.FBH5GQNM.js";import{a as se,b as H,c as m,e as C}from"./chunk.CMTR2JIU.js";import{b as E}from"./chunk.6UTTXHVY.js";import{c as W,m as T,n as y}from"./chunk.BSJCNOG3.js";import{a as L,g as I,h as O,i as z,j as A,m as ne}from"./chunk.SKSJMR27.js";var g=(e,t)=>String(e).padStart(t),b=(e,t)=>String(e).padEnd(t),re={HUP:1,INT:2,QUIT:3,KILL:9,USR1:10,SEGV:11,USR2:12,TERM:15,CONT:18,STOP:19,TSTP:20},ie=e=>{let t=[...e.sh.procs.list];return t.push({pid:2114,ppid:2113,user:e.sh.frames[0]?.user.name??e.who.name,cpu:0,mem:.1,vsz:11236,rss:5376,tty:"pts/0",stat:"Ss",start:"09:14",time:"0:00",cmd:"-bash",name:"bash"},{pid:e.sh.procs.next+3,ppid:2114,user:e.who.name,cpu:0,mem:0,vsz:12676,rss:3584,tty:"pts/0",stat:"R+",start:E("%H:%M",e.sh.now()),time:"0:00",cmd:[e.name,...e.args].join(" "),name:e.name}),t.sort((s,n)=>s.pid-n.pid)},Y=(e,t)=>e.start==="now"?E("%H:%M",t.sh.now()):e.start,X={pid:["PID",e=>e.pid,1],ppid:["PPID",e=>e.ppid,1],user:["USER",e=>e.user],comm:["COMMAND",e=>e.name],cmd:["CMD",e=>e.cmd],args:["COMMAND",e=>e.cmd],cpu:["%CPU",e=>e.cpu.toFixed(1),1],mem:["%MEM",e=>e.mem.toFixed(1),1],rss:["RSS",e=>e.rss,1],vsz:["VSZ",e=>e.vsz,1],ni:["NI",e=>e.ni??0,1],stat:["STAT",e=>e.stat],state:["S",e=>e.stat[0]],tty:["TT",e=>e.tty],time:["TIME",e=>e.time],start:["START",(e,t)=>Y(e,t)]};for(let[e,t]of Object.entries({"%cpu":"cpu",pcpu:"cpu","%mem":"mem",pmem:"mem",command:"args",ucmd:"comm",nice:"ni",s:"state",lstart:"start",etime:"time",uid:"user"}))X[e]=X[t];m.ps=e=>{let t=[],s=null,n=[];for(let p=0;p<e.args.length;p++){let x=e.args[p],P=/^-?([a-zA-Z]*)o(.*)$/.exec(x);P&&!x.startsWith("--")&&(x[0]==="-"||/^(ax|a|e)?o$/.test(x))?(t.push(...(P[2]||e.args[++p]||"").split(",")),/[eAx]/.test(P[1])&&n.push("-e")):x==="-C"?s=e.args[++p]:n.push(x)}if(t.length||s){let p=ie(e),x=n.some(c=>/^-?[a-z]*[eAx][a-z]*$/.test(c)&&!c.startsWith("--")),P=n.findIndex(c=>/^-?p$/.test(c)),D=/--sort[= ](-?)%?(\w+)/.exec(n.join(" "));if(s?p=p.filter(c=>s.split(",").includes(c.name)):P>=0?p=p.filter(c=>(n[P+1]??"").split(",").includes(String(c.pid))):n.includes("-u")?p=p.filter(c=>c.user===n[n.indexOf("-u")+1]):x||(p=p.filter(c=>c.tty==="pts/0")),D){let c={pcpu:"cpu",pmem:"mem"}[D[2]]??D[2];p=[...p].sort((S,U)=>(D[1]?-1:1)*(typeof S[c]=="number"?S[c]-U[c]:String(S[c]).localeCompare(String(U[c]))))}if(!t.length)return e.out(`    PID TTY          TIME CMD
 `+p.map(c=>`${g(c.pid,7)} ${b(c.tty,8)} 00:0${c.time} ${c.name}
-`).join("")),p.length?0:1;let N=t.map(c=>{let[x,E]=c.split("="),j=X[x.toLowerCase()];if(!j)throw new S(`error: unknown user-defined format specifier "${x}"
+`).join("")),p.length?0:1;let N=t.map(c=>{let[S,U]=c.split("="),j=X[S.toLowerCase()];if(!j)throw new T(`error: unknown user-defined format specifier "${S}"
 
 Usage:
- ps [options]`);return[E??(c.includes("=")?"":j[0]),j[1],j[2]]}),q=[N.map(c=>c[0]),...p.map(c=>N.map(x=>String(x[1](c,e))))],te=N.map((c,x)=>Math.max(...q.map(E=>E[x].length)));return N.every(c=>c[0]==="")&&q.shift(),e.out(q.map(c=>c.map((x,E)=>N[E][2]?g(x,te[E]):E===c.length-1?x:b(x,te[E])).join(" ")+`
+ ps [options]`);return[U??(c.includes("=")?"":j[0]),j[1],j[2]]}),q=[N.map(c=>c[0]),...p.map(c=>N.map(S=>String(S[1](c,e))))],te=N.map((c,S)=>Math.max(...q.map(U=>U[S].length)));return N.every(c=>c[0]==="")&&q.shift(),e.out(q.map(c=>c.map((S,U)=>N[U][2]?g(S,te[U]):U===c.length-1?S:b(S,te[U])).join(" ")+`
 `).join("")),p.length?0:1}let o=e.args.join(" ").replace(/-/g,""),a=ie(e),i=/\bef|\be\b.*\bf\b|\beF/.test(o),l=/aux|ax|au\b/.test(o),u=/--sort[= ](-?)%?(\w+)/.exec(e.args.join(" ")),r=a,f=/(?:^|\s)p\s*(\d+(?:,\d+)*)/.exec(o),d=/-u\s*(\w+)|-U\s*(\w+)/.exec(e.args.join(" "));if(d&&!l){let p=d[1]??d[2];if(!e.sh.users[p])return e.err(`error: user name does not exist
-`),1;r=a.filter(k=>k.user===p)}if(f&&(r=a.filter(p=>f[1].split(",").includes(String(p.pid)))),u){let p={cpu:"cpu",pcpu:"cpu",mem:"mem",pmem:"mem",rss:"rss",pid:"pid"}[u[2]]??"pid";r=[...r].sort((k,P)=>(u[1]?-1:1)*(k[p]-P[p]))}let h=p=>e.tty&&!/ww/.test(o)?p.slice(0,Math.max(20,(e.term?.cols??80)-p.w)):p,w=e.tty?e.term?.cols??80:999,$=p=>(p.length>w?p.slice(0,w):p)+`
-`,v=p=>{let[k,P]=p.split(":");return`00:${k.padStart(2,"0")}:${P}`};/f/.test(o)&&/forest/.test(e.args.join(" "))&&(e.args.forest=1),l?e.out(`USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+`),1;r=a.filter(x=>x.user===p)}if(f&&(r=a.filter(p=>f[1].split(",").includes(String(p.pid)))),u){let p={cpu:"cpu",pcpu:"cpu",mem:"mem",pmem:"mem",rss:"rss",pid:"pid"}[u[2]]??"pid";r=[...r].sort((x,P)=>(u[1]?-1:1)*(x[p]-P[p]))}let h=p=>e.tty&&!/ww/.test(o)?p.slice(0,Math.max(20,(e.term?.cols??80)-p.w)):p,w=e.tty?e.term?.cols??80:999,$=p=>(p.length>w?p.slice(0,w):p)+`
+`,k=p=>{let[x,P]=p.split(":");return`00:${x.padStart(2,"0")}:${P}`};/f/.test(o)&&/forest/.test(e.args.join(" "))&&(e.args.forest=1),l?e.out(`USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
 `+r.map(p=>$(`${b(p.user.slice(0,8),8)} ${g(p.pid,7)} ${g(p.cpu.toFixed(1),4)} ${g(p.mem.toFixed(1),4)} ${g(p.vsz,6)} ${g(p.rss,5)} ${b(p.tty,8)} ${b(p.stat,4)} ${b(Y(p,e),7)} ${g(p.time,4)} ${p.cmd}`)).join("")):i||/\bf\b|ef/.test(o)?e.out(`UID          PID    PPID  C STIME TTY          TIME CMD
-`+(i?r:r.filter(p=>p.tty==="pts/0"||f)).map(p=>$(`${b(p.user.slice(0,8),8)} ${g(p.pid,7)} ${g(p.ppid,7)} ${g(Math.round(p.cpu),2)} ${b(Y(p,e),5)} ${b(p.tty,8)} ${v(p.time)} ${p.cmd}`)).join("")):e.out(`    PID TTY          TIME CMD
-`+(/\be\b|\bA\b/.test(o)||d||f?r:r.filter(p=>p.tty==="pts/0")).map(p=>$(`${g(p.pid,7)} ${b(p.tty,8)} ${v(p.time)} ${p.name}`)).join(""))};m.pstree=e=>{let[t]=y(e,"pua"),s=e.sh.procs.list,n=(a,i,l,u)=>{e.out((u?"":i+(l?"└─":"├─"))+a.name+(t.p?`(${a.pid})`:"")+`
-`);let r=s.filter(f=>f.ppid===a.pid&&f!==a);r.forEach((f,d)=>n(f,u?"":i+(l?"  ":"│ "),d===r.length-1))},o=s.find(a=>a.pid===1);o&&n(o,"",!0,!0)};m.top=async e=>{let[t]=y(e,"bn:d:u:");if(e.tty&&!t.b&&e.term){await e.term.top(e);return}e.out(me(e,200))};function me(e,t,s="cpu"){let n=[...e.sh.procs.list].sort((h,w)=>w[s]-h[s]||h.pid-w.pid),o=Math.min(99,n.reduce((h,w)=>h+w.cpu,0)/4),a=3907.5,i=1100+n.reduce((h,w)=>h+w.rss/1024,0)*.4,l=e.vfs?.sys?.perf?se.get(e):null,u=l?.m,r=h=>(h/1024).toFixed(1),f=l?.wa??.1,d=Math.min(o,100-f);return`top - ${U("%T",e.sh.now())} up 41 days,  6:12,  2 users,  load average: ${l?l.l.map(h=>h.toFixed(2)).join(", "):`${(o/25).toFixed(2)}, 0.42, 0.31`}
+`+(i?r:r.filter(p=>p.tty==="pts/0"||f)).map(p=>$(`${b(p.user.slice(0,8),8)} ${g(p.pid,7)} ${g(p.ppid,7)} ${g(Math.round(p.cpu),2)} ${b(Y(p,e),5)} ${b(p.tty,8)} ${k(p.time)} ${p.cmd}`)).join("")):e.out(`    PID TTY          TIME CMD
+`+(/\be\b|\bA\b/.test(o)||d||f?r:r.filter(p=>p.tty==="pts/0")).map(p=>$(`${g(p.pid,7)} ${b(p.tty,8)} ${k(p.time)} ${p.name}`)).join(""))};m.pstree=e=>{let[t]=y(e,"pua"),s=e.sh.procs.list,n=(a,i,l,u)=>{e.out((u?"":i+(l?"└─":"├─"))+a.name+(t.p?`(${a.pid})`:"")+`
+`);let r=s.filter(f=>f.ppid===a.pid&&f!==a);r.forEach((f,d)=>n(f,u?"":i+(l?"  ":"│ "),d===r.length-1))},o=s.find(a=>a.pid===1);o&&n(o,"",!0,!0)};m.top=async e=>{let[t]=y(e,"bn:d:u:");if(e.tty&&!t.b&&e.term){await e.term.top(e);return}e.out(me(e,200))};function me(e,t,s="cpu"){let n=[...e.sh.procs.list].sort((h,w)=>w[s]-h[s]||h.pid-w.pid),o=Math.min(99,n.reduce((h,w)=>h+w.cpu,0)/4),a=3907.5,i=1100+n.reduce((h,w)=>h+w.rss/1024,0)*.4,l=e.vfs?.sys?.perf?se.get(e):null,u=l?.m,r=h=>(h/1024).toFixed(1),f=l?.wa??.1,d=Math.min(o,100-f);return`top - ${E("%T",e.sh.now())} up 41 days,  6:12,  2 users,  load average: ${l?l.l.map(h=>h.toFixed(2)).join(", "):`${(o/25).toFixed(2)}, 0.42, 0.31`}
 Tasks: ${g(n.length,3)} total,   ${n.filter(h=>h.cpu>5).length||1} running, ${g(n.length-1,3)} sleeping,   ${n.filter(h=>h.stat[0]==="T").length} stopped,   ${n.filter(h=>h.stat[0]==="Z").length} zombie
 %Cpu(s): ${g((d*.8).toFixed(1),4)} us, ${g((d*.2).toFixed(1),4)} sy,  0.0 ni, ${g(Math.max(0,100-d-f).toFixed(1),4)} id, ${g(f.toFixed(1),4)} wa,  0.0 hi,  0.0 si,  0.0 st
 MiB Mem :   ${a} total,   ${u?r(u.free):(a-i-900).toFixed(1)} free,   ${u?r(u.used):i.toFixed(1)} used,    ${u?r(u.cache):"900.0"} buff/cache
@@ -27,7 +27,7 @@ MiB Swap:   2048.0 total,   ${u?r(2097148-u.sw):"2048.0"} free,      ${u?r(u.sw)
 `),n=1;continue}if(!l.proc){l.killed=!0,l.interrupt();continue}a=l.proc.pid,s===18&&l.cont()}if(!/^\d+$/.test(String(a))){e.err(`bash: kill: ${o}: arguments must be process or job IDs
 `),n=1;continue}if(+a==2114){e.err(`bash: kill: (2114) - that is the shell you are typing in
 `),n=1;continue}let i=e.sh.procs.kill(+a,s,e.who);i!=="ok"?(e.err(`bash: kill: (${a}) - ${i==="ESRCH"?"No such process":"Operation not permitted"}
-`),n=1):e.sh.note("killed",+a,s)}return n};var le=(e,t,s)=>{try{new RegExp(t??"")}catch{throw new S(`${e.name}: regex error in '${t}'`,2)}return e.sh.procs.list.filter(n=>(s.x?n.name===t:new RegExp(t).test(s.f?n.cmd:n.name))&&(!s.u||n.user===s.u))};m.pgrep=e=>{let[t,s]=y(e,"flaxu:c",{full:"f"});if(!s.length&&!t.u)throw new S("pgrep: no matching criteria specified\nTry `pgrep --help' for more information.",2);let n=le(e,s[0]??".",t);return t.c?e.out(n.length+`
+`),n=1):e.sh.note("killed",+a,s)}return n};var le=(e,t,s)=>{try{new RegExp(t??"")}catch{throw new T(`${e.name}: regex error in '${t}'`,2)}return e.sh.procs.list.filter(n=>(s.x?n.name===t:new RegExp(t).test(s.f?n.cmd:n.name))&&(!s.u||n.user===s.u))};m.pgrep=e=>{let[t,s]=y(e,"flaxu:c",{full:"f"});if(!s.length&&!t.u)throw new T("pgrep: no matching criteria specified\nTry `pgrep --help' for more information.",2);let n=le(e,s[0]??".",t);return t.c?e.out(n.length+`
 `):e.out(n.map(o=>o.pid+(t.a?" "+o.cmd:t.l?" "+o.name:"")+`
 `).join("")),+!n.length};m.pkill=e=>{let t=15,s=e.args.filter(l=>/^-(\d+|SIG\w+|HUP|KILL|TERM|INT|STOP|CONT)$/.test(l)?(t=_(e,l.slice(1)),!1):!0),[n,o]=y({...e,args:s},"fxu:",{full:"f"}),a=le(e,o[0]??"^$",n),i=a.length?0:1;for(let l of a)e.sh.procs.kill(l.pid,t,e.who)==="EPERM"?(e.err(`pkill: killing pid ${l.pid} failed: Operation not permitted
 `),i=1):e.sh.note("killed",l.pid,t);return i};m.killall=e=>{let t=15,s=e.args.filter(a=>/^-/.test(a)?(t=_(e,a.slice(1)),!1):!0),n=e.sh.procs.list.filter(a=>a.name===s[0]);if(!n.length)return e.err(`${s[0]}: no process found
@@ -46,21 +46,21 @@ MiB Swap:   2048.0 total,   ${u?r(2097148-u.sw):"2048.0"} free,      ${u?r(u.sw)
 `),e.sh.invoke(s,e.io)};m.renice=e=>{let t=e.args.filter(o=>o!=="-n"&&o!=="-p"),s=+t[0],n=e.sh.procs.get(t[1]);if(!n)return e.err(`renice: failed to get priority for ${t[1]} (process ID): No such process
 `),1;if(e.who.name!=="root"&&(n.user!==e.who.name||s<n.ni))return e.err(`renice: failed to set priority for ${n.pid} (process ID): ${n.user!==e.who.name?"Operation not permitted":"Permission denied"}
 `),1;e.out(`${n.pid} (process ID) old priority ${n.ni}, new priority ${s}
-`),n.ni=s};m.nohup=async e=>{if(!e.args.length)throw new S(`nohup: missing operand
+`),n.ni=s};m.nohup=async e=>{if(!e.args.length)throw new T(`nohup: missing operand
 Try 'nohup --help' for more information.`,125);e.err(`nohup: ignoring input and appending output to 'nohup.out'
 `);let t=e.abs("nohup.out");return e.sh.invoke(e.args,{...e.io,tty:!1,out:s=>e.vfs.write(t,s,e.who,{append:!0})})};m.time=async e=>{let t=performance.now(),s=e.args.length?await e.sh.invoke(e.args,e.io):0,n=(performance.now()-t)/1e3;return e.err(`
 real	0m${n.toFixed(3)}s
 user	0m${(n*.4).toFixed(3)}s
 sys	0m${(n*.1).toFixed(3)}s
-`),s};m.timeout=async e=>{let[,t]=y(e,"s:k:",{},{stopAtFirst:!0}),s=parseFloat(t[0])*1e3,n=e.sh.newJob(t.slice(1).join(" "));n.start(async()=>{try{return await e.sh.invoke(t.slice(1),{...e.io,job:n})}catch(i){if(i instanceof W)return 124;throw i}});let o=setTimeout(()=>n.interrupt(),s),a=await n.done;return clearTimeout(o),a.code};m.watch=async e=>{let[t,s]=y(e,"n:d",{},{stopAtFirst:!0}),n=+(t.n??2);for(;;){let o="";await e.sh.invoke(s,{...e.io,tty:!1,out:a=>o+=a,err:a=>o+=a}),e.term.clear(),e.out(`Every ${n.toFixed(1)}s: ${s.join(" ")}${g(e.sh.host+": "+U("%T",e.sh.now()),30)}
+`),s};m.timeout=async e=>{let[,t]=y(e,"s:k:",{},{stopAtFirst:!0}),s=parseFloat(t[0])*1e3,n=e.sh.newJob(t.slice(1).join(" "));n.start(async()=>{try{return await e.sh.invoke(t.slice(1),{...e.io,job:n})}catch(i){if(i instanceof W)return 124;throw i}});let o=setTimeout(()=>n.interrupt(),s),a=await n.done;return clearTimeout(o),a.code};m.watch=async e=>{let[t,s]=y(e,"n:d",{},{stopAtFirst:!0}),n=+(t.n??2);for(;;){let o="";await e.sh.invoke(s,{...e.io,tty:!1,out:a=>o+=a,err:a=>o+=a}),e.term.clear(),e.out(`Every ${n.toFixed(1)}s: ${s.join(" ")}${g(e.sh.host+": "+E("%T",e.sh.now()),30)}
 
 ${o}`),await e.wait(n*1e3)}};m.free=e=>{let[t]=y(e,"hmgbs:"),s=t.h?n=>C(n*1024).replace(/([KMG])$/,"$1i"):t.m?n=>Math.round(n/1024):t.g?n=>Math.round(n/1048576):n=>n;e.out(`               total        used        free      shared  buff/cache   available
 Mem:    ${[4001280,1183420,1914260,21044,1139316,2817860].map(n=>g(s(n),12)).join("")}
 Swap:   ${[2097148,0,2097148].map(n=>g(s(n),12)).join("")}
 `)};m.du=e=>{let[t,s]=y(e,"shakcd:mb",{summarize:"s","human-readable":"h",all:"a","max-depth:":"d",total:"c"}),n=l=>t.b?l:t.h?C(l):t.m?Math.ceil(l/1048576):Math.ceil(l/1024),o=new Set,a=0,i=0;for(let l of s.length?s:["."]){let u=e.abs(l);if(!e.vfs.exists(u)){e.err(`du: cannot access '${l}': No such file or directory
-`),i=1;continue}let r=t.s?0:t.d!=null?+t.d:1/0,f=(d,h,w)=>{let $=e.vfs.get(d,{follow:!1}),v=$.t==="f"&&$.links>1&&(o.has($)||!o.add($))?0:$.t==="f"?t.b?e.vfs.size($):Math.ceil(e.vfs.size($)/4096)*4096:$.t==="l"?0:4096;if($.t==="d")if(e.vfs.can($,"r",e.who)&&e.vfs.can($,"x",e.who))for(let[p]of e.vfs.list(d,e.who))v+=f(z(p,d),h.replace(/\/$/,"")+"/"+p,w+1);else e.err(`du: cannot read directory '${h}': Permission denied
-`),i=1;return w<=r&&($.t==="d"||t.a||w===0)&&e.out(`${n(v)}	${h}
-`),v};a+=f(u,l,0)}return t.c&&e.out(`${n(a)}	total
+`),i=1;continue}let r=t.s?0:t.d!=null?+t.d:1/0,f=(d,h,w)=>{let $=e.vfs.get(d,{follow:!1}),k=$.t==="f"&&$.links>1&&(o.has($)||!o.add($))?0:$.t==="f"?t.b?e.vfs.size($):Math.ceil(e.vfs.size($)/4096)*4096:$.t==="l"?0:4096;if($.t==="d")if(e.vfs.can($,"r",e.who)&&e.vfs.can($,"x",e.who))for(let[p]of e.vfs.list(d,e.who))k+=f(O(p,d),h.replace(/\/$/,"")+"/"+p,w+1);else e.err(`du: cannot read directory '${h}': Permission denied
+`),i=1;return w<=r&&($.t==="d"||t.a||w===0)&&e.out(`${n(k)}	${h}
+`),k};a+=f(u,l,0)}return t.c&&e.out(`${n(a)}	total
 `),i};m.lscpu=e=>e.out(`Architecture:             x86_64
   CPU op-mode(s):         32-bit, 64-bit
   Address sizes:          46 bits physical, 48 bits virtual
@@ -75,8 +75,8 @@ Caches (sum of all):
   L1i:                    64 KiB (2 instances)
   L2:                     2 MiB (2 instances)
   L3:                     32 MiB (1 instance)
-`);m.who=e=>e.out(`${b(e.sh.frames[0]?.user.name??e.who.name,8)} pts/0        ${U("%F",e.sh.now())} 09:14 (10.20.4.31)
-ops      pts/1        ${U("%F",e.sh.now()-864e5)} 17:52 (10.20.4.8)
+`);m.who=e=>e.out(`${b(e.sh.frames[0]?.user.name??e.who.name,8)} pts/0        ${E("%F",e.sh.now())} 09:14 (10.20.4.31)
+ops      pts/1        ${E("%F",e.sh.now()-864e5)} 17:52 (10.20.4.8)
 `);m.w=e=>{m.uptime(e),e.out(`USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU WHAT
 ${b(e.who.name,8)} pts/0    10.20.4.31       09:14    0.00s  0.04s  0.00s w
 ops      pts/1    10.20.4.8        Tue17   15:22m 0.21s  0.18s -bash
@@ -86,7 +86,7 @@ ops      pts/1    10.20.4.8        Tue17   15:22m 0.21s  0.18s -bash
 wtmp begins Thu Oct  1 00:00:12 2026
 `);async function ge(e,t,s){if(t.name==="root"||e.sh.sudoUntil>Date.now())return!0;for(let n=0;n<3;n++){if(await e.term.ask(s,{secret:!0})===e.sh.users[t.name]?.password)return e.sh.sudoUntil=Date.now()+9e5,!0;n<2&&e.err(`Sorry, try again.
 `)}return e.err(`sudo: 3 incorrect password attempts
-`),!1}m.sudo=async e=>{let[t,s]=y(e,"iu:lsknvEHbU:",{login:"i","user:":"u"},{stopAtFirst:!0});if(t.k)return e.sh.sudoUntil=0,0;if(!s.length&&!t.i&&!t.s&&!t.l&&!t.v)throw new S(`usage: sudo -h | -K | -k | -V
+`),!1}m.sudo=async e=>{let[t,s]=y(e,"iu:lsknvEHbU:",{login:"i","user:":"u"},{stopAtFirst:!0});if(t.k)return e.sh.sudoUntil=0,0;if(!s.length&&!t.i&&!t.s&&!t.l&&!t.v)throw new T(`usage: sudo -h | -K | -k | -V
 usage: sudo [-u user] command [arg ...]
 usage: sudo -i | -s`);if(!e.sh.find("sudo"))return 127;let n=t.u??"root",o=e.vfs.exists("/etc/sudoers");if(o&&e.who.name!=="root")for(let w of oe(e.vfs).errors)e.err(w+`
 `);let a=s[0]&&(s[0].includes("/")?e.abs(s[0]):e.sh.find(s[0])?.path??"/usr/bin/"+s[0]),i=e.who.name==="root"?{np:!0}:o?t.i||t.s?K(e.vfs,e.who,n,"/bin/bash",[]):s[0]&&!t.l?K(e.vfs,e.who,n,a,s.slice(1)):F(e.vfs,e.who).length?{}:null:e.who.groups.includes("sudo")?{}:null,l=e.who.name==="root"||!o?!!i:F(e.vfs,e.who).length>0,u=w=>e.vfs.sys?.log("sudo",`${e.who.name.padStart(8)} : ${w}TTY=pts/0 ; PWD=${e.sh.cwd} ; USER=${n} ; COMMAND=${t.i||t.s?"/bin/bash":[a,...s.slice(1)].join(" ")}`,{fac:"authpriv",unit:"session-412.scope",pri:w?1:5});if(!i?.np&&!await ge(e,e.who,`[sudo] password for ${e.who.name}: `))return 1;if(l&&!i)return u("command not allowed ; "),e.err(`Sorry, user ${e.who.name} is not allowed to execute '${[a??"/bin/bash",...s.slice(1)].join(" ")}' as ${n} on ${e.sh.host}.
@@ -110,14 +110,14 @@ sudo: the -D option may be used to run a command in a specific directory.
 `),1}let n=e.sh.users[s];if(n.expire!==void 0&&n.expire!==""&&n.expire!==null&&n.expire*864e5<e.sh.now())return e.err(`Your account has expired; please contact your system administrator.
 su: User account has expired
 `),1;if(/nologin|false/.test(n.shell??""))return e.out(`This account is currently not available.
-`),1;de(e,s,e.args.includes("-")||e.args.includes("-l"))};var R=e=>{let t="";for(let s=0;s<e.length;s+=8192)t+=String.fromCharCode(...e.subarray(s,s+8192));return t},fe=e=>Uint8Array.from(e,t=>t.charCodeAt(0)&255),ce=e=>!e.some(t=>t===0||t>127&&t<160),G=e=>ce(e)?{data:new TextDecoder().decode(e),bin:!1}:{data:R(e),bin:!0};async function pe(e,t){let s=new Blob([e]).stream().pipeThrough(t);return new Uint8Array(await new Response(s).arrayBuffer())}var V=e=>pe(e,new CompressionStream("gzip")),B=async e=>{try{return await pe(e,new DecompressionStream("gzip"))}catch{return null}};function $e(e){let t=[],s=new TextEncoder;for(let i of e){let l=new Uint8Array(512),u=(d,h,w)=>l.set(s.encode(d).slice(0,w),h),r=(d,h,w)=>u(d.toString(8).padStart(w-1,"0"),h,w),f=i.node.t==="f"?I(i.node):new Uint8Array;u(i.name,0,100),r(i.node.mode&4095,100,8),r(1e3,108,8),r(1e3,116,8),r(f.length,124,12),r(Math.floor(i.node.m/1e3),136,12),u("        ",148,8),u(i.node.t==="d"?"5":i.node.t==="l"?"2":"0",156,1),i.node.t==="l"&&u(i.node.target,157,100),u("ustar\x0000",257,8),u(i.node.u,265,32),u(i.node.g,297,32),u(l.reduce((d,h)=>d+h,0).toString(8).padStart(6,"0")+"\0 ",148,8),t.push(l,f,new Uint8Array((512-f.length%512)%512))}t.push(new Uint8Array(1024));let n=t.reduce((i,l)=>i+l.length,0),o=new Uint8Array(n),a=0;for(let i of t)o.set(i,a),a+=i.length;return o}function we(e){let t=new TextDecoder,s=[],n=0,o=(a,i)=>t.decode(e.slice(n+a,n+a+i)).replace(/\0.*$/s,"");if(o(257,5)!=="ustar")return null;for(;n+512<=e.length&&e[n];){let a=parseInt(o(124,12),8)||0;s.push({name:o(0,100),mode:parseInt(o(100,8),8),m:parseInt(o(136,12),8)*1e3,type:o(156,1),target:o(157,100),u:o(265,32),g:o(297,32),data:e.slice(n+512,n+512+a),size:a}),n+=512+Math.ceil(a/512)*512}return s}var ee=(e,t)=>{let s=e.abs(t);return e.vfs.read(s,e.who),e.vfs.get(s,{who:e.who})};m.tar=async e=>{let t=[...e.args];t[0]&&!t[0].startsWith("-")&&(t[0]="-"+t[0]);let[s,n]=y({...e,args:t},"cxtrzjJvf:C:pk",{create:"c",extract:"x",list:"t",gzip:"z",verbose:"v","file:":"f","directory:":"C","exclude:":"X"},{code:2});if(!s.c&&!s.x&&!s.t)throw new S(`tar: You must specify one of the '-Acdtrux', '--delete' or '--test-label' options
-Try 'tar --help' or 'tar --usage' for more information.`,2);if(!s.f)throw new S(s.c?`tar: Refusing to write archive contents to terminal (missing -f option?)
+`),1;de(e,s,e.args.includes("-")||e.args.includes("-l"))};var R=e=>{let t="";for(let s=0;s<e.length;s+=8192)t+=String.fromCharCode(...e.subarray(s,s+8192));return t},fe=e=>Uint8Array.from(e,t=>t.charCodeAt(0)&255),ce=e=>!e.some(t=>t===0||t>127&&t<160),G=e=>ce(e)?{data:new TextDecoder().decode(e),bin:!1}:{data:R(e),bin:!0};async function pe(e,t){let s=new Blob([e]).stream().pipeThrough(t);return new Uint8Array(await new Response(s).arrayBuffer())}var V=e=>pe(e,new CompressionStream("gzip")),B=async e=>{try{return await pe(e,new DecompressionStream("gzip"))}catch{return null}};function $e(e){let t=[],s=new TextEncoder;for(let i of e){let l=new Uint8Array(512),u=(d,h,w)=>l.set(s.encode(d).slice(0,w),h),r=(d,h,w)=>u(d.toString(8).padStart(w-1,"0"),h,w),f=i.node.t==="f"?I(i.node):new Uint8Array;u(i.name,0,100),r(i.node.mode&4095,100,8),r(1e3,108,8),r(1e3,116,8),r(f.length,124,12),r(Math.floor(i.node.m/1e3),136,12),u("        ",148,8),u(i.node.t==="d"?"5":i.node.t==="l"?"2":"0",156,1),i.node.t==="l"&&u(i.node.target,157,100),u("ustar\x0000",257,8),u(i.node.u,265,32),u(i.node.g,297,32),u(l.reduce((d,h)=>d+h,0).toString(8).padStart(6,"0")+"\0 ",148,8),t.push(l,f,new Uint8Array((512-f.length%512)%512))}t.push(new Uint8Array(1024));let n=t.reduce((i,l)=>i+l.length,0),o=new Uint8Array(n),a=0;for(let i of t)o.set(i,a),a+=i.length;return o}function we(e){let t=new TextDecoder,s=[],n=0,o=(a,i)=>t.decode(e.slice(n+a,n+a+i)).replace(/\0.*$/s,"");if(o(257,5)!=="ustar")return null;for(;n+512<=e.length&&e[n];){let a=parseInt(o(124,12),8)||0;s.push({name:o(0,100),mode:parseInt(o(100,8),8),m:parseInt(o(136,12),8)*1e3,type:o(156,1),target:o(157,100),u:o(265,32),g:o(297,32),data:e.slice(n+512,n+512+a),size:a}),n+=512+Math.ceil(a/512)*512}return s}var ee=(e,t)=>{let s=e.abs(t);return e.vfs.read(s,e.who),e.vfs.get(s,{who:e.who})};m.tar=async e=>{let t=[...e.args];t[0]&&!t[0].startsWith("-")&&(t[0]="-"+t[0]);let[s,n]=y({...e,args:t},"cxtrzjJvf:C:pk",{create:"c",extract:"x",list:"t",gzip:"z",verbose:"v","file:":"f","directory:":"C","exclude:":"X"},{code:2});if(!s.c&&!s.x&&!s.t)throw new T(`tar: You must specify one of the '-Acdtrux', '--delete' or '--test-label' options
+Try 'tar --help' or 'tar --usage' for more information.`,2);if(!s.f)throw new T(s.c?`tar: Refusing to write archive contents to terminal (missing -f option?)
 tar: Error is not recoverable: exiting now`:`tar: Refusing to read archive contents from terminal (missing -f option?)
-tar: Error is not recoverable: exiting now`,2);let o=s.C?e.abs(s.C):e.sh.cwd,a=0;if(s.c){if(!n.length)throw new S(`tar: Cowardly refusing to create an empty archive
-Try 'tar --help' or 'tar --usage' for more information.`,2);let r=[],f=!1;for(let h of n){let w=z(h,o);if(!e.vfs.tryGet(w,{who:e.who})){e.err(`tar: ${h}: Cannot stat: No such file or directory
-`),a=2;continue}h[0]==="/"&&!f&&(e.err("tar: Removing leading `/' from member names\n"),f=!0);for(let $ of e.vfs.descend(w,e.who)){let v=(h.replace(/\/+$/,"")+$.path.slice(w.length)).replace(/^\/+/,"");if($.path===e.abs(s.f)){e.err(`tar: ${v}: file is the archive; not dumped
-`);continue}if(!(s.X&&A($.path).match(new RegExp("^"+s.X.replace(/\./g,"\\.").replace(/\*/g,".*")+"$")))){if($.node.t==="d"&&(v+="/"),$.node.t==="f"&&!e.vfs.can($.node,"r",e.who)){e.err(`tar: ${v}: Cannot open: Permission denied
-`),a=2;continue}r.push({name:v,node:$.node}),s.v&&e.out(v+`
+tar: Error is not recoverable: exiting now`,2);let o=s.C?e.abs(s.C):e.sh.cwd,a=0;if(s.c){if(!n.length)throw new T(`tar: Cowardly refusing to create an empty archive
+Try 'tar --help' or 'tar --usage' for more information.`,2);let r=[],f=!1;for(let h of n){let w=O(h,o);if(!e.vfs.tryGet(w,{who:e.who})){e.err(`tar: ${h}: Cannot stat: No such file or directory
+`),a=2;continue}h[0]==="/"&&!f&&(e.err("tar: Removing leading `/' from member names\n"),f=!0);for(let $ of e.vfs.descend(w,e.who)){let k=(h.replace(/\/+$/,"")+$.path.slice(w.length)).replace(/^\/+/,"");if($.path===e.abs(s.f)){e.err(`tar: ${k}: file is the archive; not dumped
+`);continue}if(!(s.X&&A($.path).match(new RegExp("^"+s.X.replace(/\./g,"\\.").replace(/\*/g,".*")+"$")))){if($.node.t==="d"&&(k+="/"),$.node.t==="f"&&!e.vfs.can($.node,"r",e.who)){e.err(`tar: ${k}: Cannot open: Permission denied
+`),a=2;continue}r.push({name:k,node:$.node}),s.v&&e.out(k+`
 `)}}}a&&e.err(`tar: Exiting with failure status due to previous errors
 `);let d=$e(r);return(s.z||/\.t?gz$/.test(s.f)&&s.z)&&(d=await V(d)),e.vfs.write(e.abs(s.f),R(d),e.who,{bin:!0}),e.sh.note("wrote",e.abs(s.f)),a||e.sh.note("tar-made"),a}let i;try{i=I(ee(e,s.f))}catch(r){if(!(r instanceof L))throw r;return e.err(`tar: ${s.f}: Cannot open: ${r.message}
 tar: Error is not recoverable: exiting now
@@ -128,10 +128,10 @@ tar: Error is not recoverable: exiting now
 `),2;let l=i&&we(i);if(!l)return e.err(`tar: This does not look like a tar archive
 tar: Exiting with failure status due to previous errors
 `),2;let u=n.length?l.filter(r=>n.some(f=>r.name===f||r.name.startsWith(f.replace(/\/?$/,"/")))):l;for(let r of n)l.some(f=>f.name.replace(/\/$/,"")===r.replace(/\/$/,""))||(e.err(`tar: ${r}: Not found in archive
-`),a=2);for(let r of u){if(s.t){e.out(s.v?`${ne({t:r.type==="5"?"d":r.type==="2"?"l":"f",mode:r.mode})} ${r.u}/${r.g} ${g(r.size,9)} ${U("%F %H:%M",r.m)} ${r.name}
+`),a=2);for(let r of u){if(s.t){e.out(s.v?`${ne({t:r.type==="5"?"d":r.type==="2"?"l":"f",mode:r.mode})} ${r.u}/${r.g} ${g(r.size,9)} ${E("%F %H:%M",r.m)} ${r.name}
 `:r.name+`
 `);continue}s.v&&e.out(r.name+`
-`);let f=z(r.name,o);try{if(r.type==="5")e.vfs.mkdir(f,e.who,{parents:!0,mode:r.mode});else if(e.vfs.exists(O(f))||e.vfs.mkdir(O(f),e.who,{parents:!0}),r.type==="2")e.vfs.link(r.target,f,e.who);else{let d=G(r.data);e.vfs.write(f,d.data,e.who,{bin:d.bin,mode:r.mode,m:r.m})}}catch(d){if(!(d instanceof L))throw d;e.err(`tar: ${r.name}: Cannot open: ${d.message}
+`);let f=O(r.name,o);try{if(r.type==="5")e.vfs.mkdir(f,e.who,{parents:!0,mode:r.mode});else if(e.vfs.exists(z(f))||e.vfs.mkdir(z(f),e.who,{parents:!0}),r.type==="2")e.vfs.link(r.target,f,e.who);else{let d=G(r.data);e.vfs.write(f,d.data,e.who,{bin:d.bin,mode:r.mode,m:r.m})}}catch(d){if(!(d instanceof L))throw d;e.err(`tar: ${r.name}: Cannot open: ${d.message}
 `),a=2}}return a&&s.x&&e.err(`tar: Exiting with failure status due to previous errors
 `),a};m.gzip=async e=>{let[t,s]=y(e,"dkcvflrnNqt123456789",{"no-name":"n",name:"N",quiet:"q",test:"t",force:"f",list:"l",best:"9",fast:"1",keep:"k",decompress:"d",stdout:"c",verbose:"v"}),n=t.d||t.t||e.name==="gunzip"||e.name==="zcat";if(t.l){e.out(`         compressed        uncompressed  ratio uncompressed_name
 `);for(let i of s){let l=e.vfs.tryGet(e.abs(i),{who:e.who});if(!l){e.err(`gzip: ${i}: No such file or directory
@@ -154,7 +154,7 @@ gzip: ${i}: not in gzip format
 `);continue}for(let f of e.vfs.descend(r,e.who)){if(f.depth&&!t.r)break;let d=u.replace(/\/$/,"")+f.path.slice(r.length);f.node.t==="d"?o.push([d+"/",new Uint8Array]):f.node.t==="f"&&(e.vfs.read(f.path,e.who),o.push([d,I(f.node)]))}}if(!o.length)return e.out(`
 zip error: Nothing to do! (${n})
 `),12;let a="",i="",l=(u,r)=>{let f="";for(let d=0;d<r;d++)f+=String.fromCharCode(u>>>8*d&255);return f};for(let[u,r]of o){let f=l(20,2)+l(0,2)+l(0,2)+l(18944,2)+l(23410,2)+l(ye(r),4)+l(r.length,4)+l(r.length,4)+l(u.length,2)+l(0,2),d=a.length;a+="PK"+f+u+R(r),i+="PK"+l(20,2)+f+l(0,2)+l(0,2)+l(0,2)+l(0,4)+l(d,4)+u,t.q||e.out(`  adding: ${u} (stored 0%)
-`)}e.vfs.write(e.abs(n),a+i+"PK"+l(0,4)+l(o.length,2)+l(o.length,2)+l(i.length,4)+l(a.length,4)+l(0,2),e.who,{bin:!0}),e.sh.note("wrote",e.abs(n))};m.unzip=e=>{let[t,s]=y(e,"lqod:"),n=s[0];if(!n)throw new S("Usage: unzip [-l] [-d exdir] file[.zip]");if(!e.vfs.exists(e.abs(n))&&e.vfs.exists(e.abs(n+".zip"))&&(n+=".zip"),!e.vfs.exists(e.abs(n)))return e.err(`unzip:  cannot find or open ${n}, ${n}.zip or ${n}.ZIP.
+`)}e.vfs.write(e.abs(n),a+i+"PK"+l(0,4)+l(o.length,2)+l(o.length,2)+l(i.length,4)+l(a.length,4)+l(0,2),e.who,{bin:!0}),e.sh.note("wrote",e.abs(n))};m.unzip=e=>{let[t,s]=y(e,"lqod:"),n=s[0];if(!n)throw new T("Usage: unzip [-l] [-d exdir] file[.zip]");if(!e.vfs.exists(e.abs(n))&&e.vfs.exists(e.abs(n+".zip"))&&(n+=".zip"),!e.vfs.exists(e.abs(n)))return e.err(`unzip:  cannot find or open ${n}, ${n}.zip or ${n}.ZIP.
 `),9;let o=R(I(ee(e,n))),a=0,i=[],l=(r,f)=>{let d=0;for(let h=0;h<f;h++)d+=o.charCodeAt(a+r+h)*256**h;return d};for(;o.startsWith("PK",a);){let r=l(26,2),f=l(18,4),d=l(28,2);i.push([o.slice(a+30,a+30+r),o.slice(a+30+r+d,a+30+r+d+f)]),a+=30+r+d+f}if(!i.length)return e.err(`Archive:  ${n}
   End-of-central-directory signature not found.
 `),9;if(e.out(`Archive:  ${n}
@@ -163,9 +163,9 @@ zip error: Nothing to do! (${n})
 `+i.map(([r,f])=>`${g(f.length,9)}  2026-11-18 09:16   ${r}
 `).join("")+`---------                     -------
 ${g(i.reduce((r,f)=>r+f[1].length,0),9)}                     ${i.length} file${i.length>1?"s":""}
-`),0;let u=t.d?e.abs(t.d):e.sh.cwd;for(let[r,f]of i){let d=z(r,u);if(r.endsWith("/"))e.vfs.mkdir(d,e.who,{parents:!0}),t.q||e.out(`   creating: ${r}
-`);else{e.vfs.exists(O(d))||e.vfs.mkdir(O(d),e.who,{parents:!0});let h=G(fe(f));e.vfs.write(d,h.data,e.who,{bin:h.bin}),t.q||e.out(` extracting: ${r}
-`)}}};var T={tree:["2.1.1-2",48,"displays an indented directory tree, in color"],shellcheck:["0.9.0-1",2410,"lint tool for shell scripts"],htop:["3.3.0-4",171,"interactive processes viewer"],jq:["1.7.1-3",65,"lightweight and flexible command-line JSON processor"],cowsay:["3.03+dfsg2-8",19,"configurable talking cow"],sl:["5.02-1",13,"correct you if you type `sl' by mistake"],ncdu:["1.19-0.1",48,"ncurses disk usage viewer"],tmux:["3.4-1",483,"terminal multiplexer"],nmap:["7.94",1694,"The Network Mapper"],fortune:["1.99.1-7.3",37,"provides fortune cookies on demand"],cmatrix:["2.0-6",17,'simulates the display from "The Matrix"'],zip:["3.0-13",176,"Archiver for .zip files"],unzip:["6.0-28",175,"De-archiver for .zip files"],curl:["8.5.0-2",227,"command line tool for transferring data with URL syntax"],vim:["9.1.0016-1",1881,"Vi IMproved - enhanced vi editor"],nano:["7.2-2",280,"small, friendly text editor inspired by Pico"]};m.apt=async e=>{let[t,s]=y(e,"yqs",{yes:"y",installed:"I",upgradable:"U"}),[n,...o]=s,a=e.who.name==="root",i=u=>!e.sh.missing.has(u)&&e.sh.cmds[u]&&e.vfs.exists("/usr/bin/"+u)||e.sh.installed?.has(u);if(!n)return e.out(`apt 2.7.14 (amd64)
+`),0;let u=t.d?e.abs(t.d):e.sh.cwd;for(let[r,f]of i){let d=O(r,u);if(r.endsWith("/"))e.vfs.mkdir(d,e.who,{parents:!0}),t.q||e.out(`   creating: ${r}
+`);else{e.vfs.exists(z(d))||e.vfs.mkdir(z(d),e.who,{parents:!0});let h=G(fe(f));e.vfs.write(d,h.data,e.who,{bin:h.bin}),t.q||e.out(` extracting: ${r}
+`)}}};var v={tree:["2.1.1-2",48,"displays an indented directory tree, in color"],shellcheck:["0.9.0-1",2410,"lint tool for shell scripts"],htop:["3.3.0-4",171,"interactive processes viewer"],jq:["1.7.1-3",65,"lightweight and flexible command-line JSON processor"],cowsay:["3.03+dfsg2-8",19,"configurable talking cow"],sl:["5.02-1",13,"correct you if you type `sl' by mistake"],ncdu:["1.19-0.1",48,"ncurses disk usage viewer"],tmux:["3.4-1",483,"terminal multiplexer"],nmap:["7.94",1694,"The Network Mapper"],fortune:["1.99.1-7.3",37,"provides fortune cookies on demand"],cmatrix:["2.0-6",17,'simulates the display from "The Matrix"'],zip:["3.0-13",176,"Archiver for .zip files"],unzip:["6.0-28",175,"De-archiver for .zip files"],curl:["8.5.0-2",227,"command line tool for transferring data with URL syntax"],vim:["9.1.0016-1",1881,"Vi IMproved - enhanced vi editor"],nano:["7.2-2",280,"small, friendly text editor inspired by Pico"]};m.apt=async e=>{let[t,s]=y(e,"yqs",{yes:"y",installed:"I",upgradable:"U"}),[n,...o]=s,a=e.who.name==="root",i=u=>!e.sh.missing.has(u)&&e.sh.cmds[u]&&e.vfs.exists("/usr/bin/"+u)||e.sh.installed?.has(u);if(!n)return e.out(`apt 2.7.14 (amd64)
 Usage: apt [options] command
 
 Most used commands:
@@ -190,30 +190,30 @@ Reading state information... Done
 `),e.sh.aptFresh=!0,e.sh.note("apt","update"),0}if(n==="install"||n==="remove"||n==="purge"){e.out(`Reading package lists... Done
 Building dependency tree... Done
 Reading state information... Done
-`);for(let d of o)if(!T[d])return e.err(`E: Unable to locate package ${d}
+`);for(let d of o)if(!v[d])return e.err(`E: Unable to locate package ${d}
 `),100;if(!o.length)return 0;let u=n!=="install",r=o.filter(d=>u?i(d):!i(d));for(let d of o)r.includes(d)||e.out(u?`Package '${d}' is not installed, so not removed
-`:`${d} is already the newest version (${T[d][0]}).
+`:`${d} is already the newest version (${v[d][0]}).
 `);if(!r.length)return e.out(`0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.
-`),0;let f=r.reduce((d,h)=>d+T[h][1],0);if(e.out(`The following ${u?"packages will be REMOVED":"NEW packages will be installed"}:
+`),0;let f=r.reduce((d,h)=>d+v[h][1],0);if(e.out(`The following ${u?"packages will be REMOVED":"NEW packages will be installed"}:
   ${r.join(" ")}
 0 upgraded, ${u?0:r.length} newly installed, ${u?r.length:0} to remove and 3 not upgraded.
 ${u?"":`Need to get ${f} kB of archives.
 `}After this operation, ${f*3} kB ${u?"disk space will be freed":"of additional disk space will be used"}.
 `),!t.y&&!/^(y|yes|)$/i.test((await e.term.ask("Do you want to continue? [Y/n] ")).trim()))return e.out(`Abort.
-`),1;for(let d of r){if(u){e.out(`Removing ${d} (${T[d][0]}) ...
-`),e.sh.missing.add(d),e.sh.installed?.delete(d),e.vfs.exists("/usr/bin/"+d)&&e.vfs.remove("/usr/bin/"+d,null);continue}e.out(`Get:1 http://archive.ubuntu.test/ubuntu noble/universe amd64 ${d} amd64 ${T[d][0]} [${T[d][1]} kB]
+`),1;for(let d of r){if(u){e.out(`Removing ${d} (${v[d][0]}) ...
+`),e.sh.missing.add(d),e.sh.installed?.delete(d),e.vfs.exists("/usr/bin/"+d)&&e.vfs.remove("/usr/bin/"+d,null);continue}e.out(`Get:1 http://archive.ubuntu.test/ubuntu noble/universe amd64 ${d} amd64 ${v[d][0]} [${v[d][1]} kB]
 `),await l(380),e.out(`Selecting previously unselected package ${d}.
 (Reading database ... 118432 files and directories currently installed.)
-Preparing to unpack .../${d}_${T[d][0]}_amd64.deb ...
-Unpacking ${d} (${T[d][0]}) ...
-`),await l(320),e.out(`Setting up ${d} (${T[d][0]}) ...
+Preparing to unpack .../${d}_${v[d][0]}_amd64.deb ...
+Unpacking ${d} (${v[d][0]}) ...
+`),await l(320),e.out(`Setting up ${d} (${v[d][0]}) ...
 Processing triggers for man-db (2.12.0-4build2) ...
-`),(e.sh.installed??=new Set).add(d),e.sh.missing.delete(d),e.vfs.put("/usr/bin/"+d,{data:he,bin:!0,mode:493}),e.sh.note("apt","install",d)}return 0}if(n==="search"){let u=Object.entries(T).filter(([r,f])=>(r+f[2]).toLowerCase().includes((o[0]??"").toLowerCase()));return e.out(`Sorting... Done
+`),(e.sh.installed??=new Set).add(d),e.sh.missing.delete(d),e.vfs.put("/usr/bin/"+d,{data:he,bin:!0,mode:493}),e.sh.note("apt","install",d)}return 0}if(n==="search"){let u=Object.entries(v).filter(([r,f])=>(r+f[2]).toLowerCase().includes((o[0]??"").toLowerCase()));return e.out(`Sorting... Done
 Full Text Search... Done
 `+u.map(([r,f])=>`${e.tty?H.grn+r+H.r:r}/noble ${f[0]} amd64${i(r)?" [installed]":""}
   ${f[2]}
 
-`).join("")),e.sh.note("apt","search"),0}if(n==="show"){let u=T[o[0]];return u?(e.out(`Package: ${o[0]}
+`).join("")),e.sh.note("apt","search"),0}if(n==="show"){let u=v[o[0]];return u?(e.out(`Package: ${o[0]}
 Version: ${u[0]}
 Priority: optional
 Section: universe/utils
@@ -227,7 +227,7 @@ E: No packages found
 `+(t.U&&e.vfs.sys?.upg?.length===0?"":t.U?`curl/noble-updates 8.5.0-2.6 amd64 [upgradable from: 8.5.0-2.4]
 openssl/noble-updates 3.0.13-1.5 amd64 [upgradable from: 3.0.13-1.4]
 tzdata/noble-updates 2026c-0 all [upgradable from: 2026a-0]
-`:Object.entries(T).filter(([u])=>!t.I||i(u)).map(([u,r])=>`${u}/noble ${r[0]} amd64${i(u)?" [installed]":""}
+`:Object.entries(v).filter(([u])=>!t.I||i(u)).map(([u,r])=>`${u}/noble ${r[0]} amd64${i(u)?" [installed]":""}
 `).join(""))),0;if(n==="upgrade"&&e.vfs.sys?.admin){let u=e.vfs.sys,r=u.upg??["curl","openssl","tzdata"];if(e.out(`Reading package lists... Done
 Building dependency tree... Done
 Calculating upgrade... Done
@@ -237,18 +237,19 @@ ${r.length?`The following packages will be upgraded:
 `),!r.length)return 0;if(!t.y&&!/^(y|yes|)$/i.test((await e.term.ask("Do you want to continue? [Y/n] ")).trim()))return e.out(`Abort.
 `),1;for(let f of r){e.out(`Unpacking ${f} ...
 Setting up ${f} ...
-`),await l(260);let d=e.vfs.tryGet("/var/log/dpkg.log");d&&(d.data+=`${U("%F %T",e.sh.now())} upgrade ${f}:amd64
+`),await l(260);let d=e.vfs.tryGet("/var/log/dpkg.log");d&&(d.data+=`${E("%F %T",e.sh.now())} upgrade ${f}:amd64
 `)}return u.upg=[],e.sh.note("apt","upgrade"),0}return n==="upgrade"?(e.out(`Reading package lists... Done
 Calculating upgrade... Done
 The following packages will be upgraded:
   curl openssl tzdata
 3 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
 `),0):(e.err(`E: Invalid operation ${n}
-`),100)};m["apt-get"]=m.apt;m.dpkg=e=>{if(e.args[0]==="-l")e.out(`Desired=Unknown/Install/Remove/Purge/Hold
+`),100)};m["apt-get"]=m.apt;m.dpkg=e=>{let t=e.args.slice(1).filter(n=>n[0]!=="-"),s=n=>!t.length||t.some(o=>new RegExp("^"+o.replace(/[.+]/g,"\\$&").replace(/\*/g,".*")+"$").test(n));if(e.args[0]==="-l"&&!Object.keys(v).some(n=>s(n)&&e.vfs.exists("/usr/bin/"+n)))return e.err(`dpkg-query: no packages found matching ${t[0]}
+`),1;if(e.args[0]==="-l")e.out(`Desired=Unknown/Install/Remove/Purge/Hold
 ||/ Name       Version          Architecture Description
 +++-==========-================-============-=================================
-`+Object.entries(T).filter(([t])=>e.vfs.exists("/usr/bin/"+t)).map(([t,s])=>`ii  ${b(t,10)} ${b(s[0],16)} amd64        ${s[2]}
-`).join(""));else if(e.args[0]==="-S"){let t=A(e.args[1]??"");e.out(`${T[t]?t:"coreutils"}: /usr/bin/${t}
+`+Object.entries(v).filter(([n])=>s(n)&&e.vfs.exists("/usr/bin/"+n)).map(([n,o])=>`ii  ${b(n,10)} ${b(o[0],16)} amd64        ${o[2]}
+`).join(""));else if(e.args[0]==="-S"){let n=A(e.args[1]??"");e.out(`${v[n]?n:"coreutils"}: /usr/bin/${n}
 `)}else return e.err(`dpkg: error: need an action option
 `),2};var he="ELF"+"\0".repeat(9)+"\0>\0\0\0\0"+"\0".repeat(40)+"/lib64/ld-linux-x86-64.so.2\0libc.so.6\0GNU\0",M=(e,t)=>/^\d+\.\d+\.\d+\.\d+$/.test(t)?t:e.sh.net.dns?.[t]??(t==="localhost"||t===e.sh.host?"127.0.0.1":null);m.ip=e=>{let[t,s]=y(e,"brcs46",{brief:"b"}),n=e.sh.net.ip??"10.20.4.17",o=s[0]??"";if(/^a/.test(o))e.out(e.args.some(a=>/^-br/.test(a))?`lo               UNKNOWN        127.0.0.1/8 ::1/128 
 eth0             UP             ${n}/24 fe80::5054:ff:fe3a:91c4/64 
@@ -267,7 +268,7 @@ ${n.replace(/\d+$/,"0")}/24 dev eth0 proto kernel scope link src ${n}
 `);else if(/^n/.test(o))e.out(`${n.replace(/\d+$/,"1")} dev eth0 lladdr 52:54:00:12:35:02 REACHABLE
 `);else return e.err(`Usage: ip [ OPTIONS ] OBJECT { COMMAND | help }
 where  OBJECT := { address | link | route | neigh }
-`),255};m.ping=async e=>{let[t,s]=y(e,"c:i:W:q4");if(!s[0])throw new S("ping: usage error: Destination address required",1);let n=M(e,s[0]);if(!n)return e.err(`ping: ${s[0]}: Name or service not known
+`),255};m.ping=async e=>{let[t,s]=y(e,"c:i:W:q4");if(!s[0])throw new T("ping: usage error: Destination address required",1);let n=M(e,s[0]);if(!n)return e.err(`ping: ${s[0]}: Name or service not known
 `),2;let o=e.sh.net.up?.includes(n)||n.startsWith("127.")||Object.values(e.sh.net.dns??{}).includes(n);e.out(`PING ${s[0]} (${n}) 56(84) bytes of data.
 `);let a=[],i=0,l=t.c?+t.c:1/0;try{for(;i<l;){if(i++,o){let u=n.startsWith("127")?.03:.3+Math.random()*.5;a.push(u),e.out(`64 bytes from ${s[0]===n?"":s[0]+" ("}${n}${s[0]===n?"":")"}: icmp_seq=${i} ttl=64 time=${u.toFixed(3)} ms
 `)}i<l&&await e.wait(+(t.i??1)*1e3)}}catch(u){if(!(u instanceof W))throw u}return e.out(`
@@ -308,14 +309,14 @@ ${s}.		300	IN	A	${n}
 `).join(""))}};m.traceroute=async e=>{let t=e.args.at(-1)??"",s=M(e,t);if(!s)return e.err(`${t}: Name or service not known
 `),2;e.out(`traceroute to ${t} (${s}), 30 hops max, 60 byte packets
 `);let n=e.sh.net.ip??"10.20.4.17",o=n.replace(/\d+$/,"1"),a=s.replace(/\d+$/,"1")===o?[[t,s]]:[["_gateway",o],[t,s]];for(let i=0;i<a.length;i++)await e.wait(200),e.out(` ${i+1}  ${a[i][0]} (${a[i][1]})  ${(.3+i*.4).toFixed(3)} ms  ${(.31+i*.4).toFixed(3)} ms  ${(.29+i*.4).toFixed(3)} ms
-`)};var J=(e,t)=>{/^\w+:\/\//.test(t)||(t="http://"+t);let s=/^(\w+):\/\/([^/:?]+)(?::(\d+))?([^#]*)/.exec(t);if(!s)return{e:3};let[,n,o,,a]=s,i=M(e,o);if(!i)return{e:6,h:o};let l=+(s[3]??(n==="https"?443:80)),u=i==="127.0.0.1"&&e.sh.net.fwd?.[l],r=u?u.R.net??{}:e.sh.net,f=u?u.host:o,d=u?u.port:l,h=u||i==="127.0.0.1"||i===e.sh.net.ip;if(h&&!(r.listen??[]).some(p=>p.port===d&&p.proto!=="udp"))return{e:7,h:o,port:l};let w=`${n}://${f}${d===80||d===443?"":":"+d}${a||"/"}`,$=r.http?.[w]??(h?r.http?.[w.replace(f,"localhost")]:void 0),v=Object.keys(r.http??{}).some(p=>p.startsWith(w.slice(0,w.indexOf("/",8)+1))||h&&p.startsWith(w.replace(f,"localhost").slice(0,w.replace(f,"localhost").indexOf("/",8)+1)));return!$&&!v?{e:7,h:o,port:s[3]??(n==="https"?443:80)}:{h:o,path:a||"/",proto:n,status:$?.status??($?200:404),headers:{Server:"nginx/1.24.0 (Ubuntu)",Date:U("%a, %d %b %Y %H:%M:%S GMT",e.sh.now()),"Content-Type":$?.type??"text/html","Content-Length":($?$.body:ae).length,Connection:"keep-alive",...$?.headers},body:$?$.body:ae,bin:$?.bin}},ae=`<html>
+`)};var J=(e,t)=>{/^\w+:\/\//.test(t)||(t="http://"+t);let s=/^(\w+):\/\/([^/:?]+)(?::(\d+))?([^#]*)/.exec(t);if(!s)return{e:3};let[,n,o,,a]=s,i=M(e,o);if(!i)return{e:6,h:o};let l=+(s[3]??(n==="https"?443:80)),u=i==="127.0.0.1"&&e.sh.net.fwd?.[l],r=u?u.R.net??{}:e.sh.net,f=u?u.host:o,d=u?u.port:l,h=u||i==="127.0.0.1"||i===e.sh.net.ip;if(h&&!(r.listen??[]).some(p=>p.port===d&&p.proto!=="udp"))return{e:7,h:o,port:l};let w=`${n}://${f}${d===80||d===443?"":":"+d}${a||"/"}`,$=r.http?.[w]??(h?r.http?.[w.replace(f,"localhost")]:void 0),k=Object.keys(r.http??{}).some(p=>p.startsWith(w.slice(0,w.indexOf("/",8)+1))||h&&p.startsWith(w.replace(f,"localhost").slice(0,w.replace(f,"localhost").indexOf("/",8)+1)));return!$&&!k?{e:7,h:o,port:s[3]??(n==="https"?443:80)}:{h:o,path:a||"/",proto:n,status:$?.status??($?200:404),headers:{Server:"nginx/1.24.0 (Ubuntu)",Date:E("%a, %d %b %Y %H:%M:%S GMT",e.sh.now()),"Content-Type":$?.type??"text/html","Content-Length":($?$.body:ae).length,Connection:"keep-alive",...$?.headers},body:$?$.body:ae,bin:$?.bin}},ae=`<html>
 <head><title>404 Not Found</title></head>
 <body>
 <center><h1>404 Not Found</h1></center>
 <hr><center>nginx/1.24.0 (Ubuntu)</center>
 </body>
 </html>
-`,Q={200:"OK",301:"Moved Permanently",302:"Found",403:"Forbidden",404:"Not Found",418:"I'm a teapot",500:"Internal Server Error"};m.curl=async e=>{let[t,s]=y(e,"o:OIsSLivX:d:H:fkA:u:w:",{head:"I",silent:"s",location:"L",include:"i",verbose:"v","output:":"o","request:":"X","data:":"d","header:":"H",fail:"f","user-agent:":"A"},{code:2});if(!s.length)throw new S("curl: try 'curl --help' or 'curl --manual' for more information",2);let n=s[0],o=J(e,n);for(let u=0;t.L&&o.headers?.Location&&u<5;u++)o=J(e,o.headers.Location);if(o.e)return(!t.s||t.S)&&e.err(o.e===6?`curl: (6) Could not resolve host: ${o.h}
+`,Q={200:"OK",301:"Moved Permanently",302:"Found",403:"Forbidden",404:"Not Found",418:"I'm a teapot",500:"Internal Server Error"};m.curl=async e=>{let[t,s]=y(e,"o:OIsSLivX:d:H:fkA:u:w:",{head:"I",silent:"s",location:"L",include:"i",verbose:"v","output:":"o","request:":"X","data:":"d","header:":"H",fail:"f","user-agent:":"A"},{code:2});if(!s.length)throw new T("curl: try 'curl --help' or 'curl --manual' for more information",2);let n=s[0],o=J(e,n);for(let u=0;t.L&&o.headers?.Location&&u<5;u++)o=J(e,o.headers.Location);if(o.e)return(!t.s||t.S)&&e.err(o.e===6?`curl: (6) Could not resolve host: ${o.h}
 `:o.e===7?`curl: (7) Failed to connect to ${o.h} port ${o.port} after 3 ms: Couldn't connect to server
 `:`curl: (3) URL rejected: Malformed input to a URL function
 `),o.e;e.sh.note("http",n,o.status);let a=`HTTP/1.1 ${o.status} ${Q[o.status]??""}
@@ -338,23 +339,23 @@ ${s}.		300	IN	A	${n}
 100 ${g(o.body.length,5)}  100 ${g(o.body.length,5)}    0     0  48210      0 --:--:-- --:--:-- --:--:-- 48321
 `);else{if(o.bin&&e.tty)return e.err(`Warning: Binary output can mess up your terminal. Use "--output -" to tell curl to output it to your terminal anyway, or consider "--output <FILE>" to save to a file.
 `),23;e.out(l)}t.w&&e.out(t.w.replace(/%\{http_code\}/g,o.status).replace(/\\n/g,`
-`))};m.wget=async e=>{let[t,s]=y(e,"O:qcP:",{quiet:"q","output-document:":"O"});if(!s.length)throw new S(`wget: missing URL
+`))};m.wget=async e=>{let[t,s]=y(e,"O:qcP:",{quiet:"q","output-document:":"O"});if(!s.length)throw new T(`wget: missing URL
 Usage: wget [OPTION]... [URL]...
 
-Try \`wget --help' for more options.`);let n=/^\w+:/.test(s[0])?s[0]:"http://"+s[0],o=J(e,n),a=l=>{t.q||e.err(l)};if(a(`--${U("%F %T",e.sh.now())}--  ${n}
+Try \`wget --help' for more options.`);let n=/^\w+:/.test(s[0])?s[0]:"http://"+s[0],o=J(e,n),a=l=>{t.q||e.err(l)};if(a(`--${E("%F %T",e.sh.now())}--  ${n}
 `),o.e)return a(o.e===6?`Resolving ${o.h} (${o.h})... failed: Name or service not known.
 wget: unable to resolve host address '${o.h}'
 `:`Connecting to ${o.h}... failed: Connection refused.
 `),4;if(e.sh.note("http",n,o.status),a(`Resolving ${o.h} (${o.h})... ${M(e,o.h)}
 Connecting to ${o.h} (${o.h})|${M(e,o.h)}|:80... connected.
 HTTP request sent, awaiting response... ${o.status} ${Q[o.status]}
-`),o.status>=400)return a(`${U("%F %T",e.sh.now())} ERROR ${o.status}: ${Q[o.status]}.
+`),o.status>=400)return a(`${E("%F %T",e.sh.now())} ERROR ${o.status}: ${Q[o.status]}.
 `),8;let i=t.O??(A(o.path.split("?")[0])||"index.html");if(i==="/"&&(i="index.html"),!t.O){let l=i;for(let u=1;e.vfs.exists(e.abs(i));u++)i=`${l}.${u}`}t.P&&(i=t.P+"/"+i),a(`Length: ${o.body.length} (${C(o.body.length)}) [${o.headers["Content-Type"]}]
 Saving to: '${i}'
 
 `),e.tty&&!t.q&&await e.wait(250),e.vfs.write(e.abs(i),o.body,e.who,{bin:!!o.bin}),e.sh.note("wrote",e.abs(i)),a(`${b(i.slice(0,20),20)}100%[===================>] ${g(C(o.body.length),7)}  --.-KB/s    in 0s
 
-${U("%F %T",e.sh.now())} (42.1 MB/s) - '${i}' saved [${o.body.length}/${o.body.length}]
+${E("%F %T",e.sh.now())} (42.1 MB/s) - '${i}' saved [${o.body.length}/${o.body.length}]
 
 `)};m.nano=async e=>{let t=e.args.filter(n=>!/^[-+]/.test(n))[0];if(!e.term?.nano)return 1;let s=t&&e.abs(t);if(s&&e.vfs.tryGet(s,{who:e.who})?.t==="d")return e.err(`"${t}" is a directory
 `),1;await e.term.nano(s,t,e)};m.vim=async e=>{let t=e.args.filter(s=>!/^[-+]/.test(s))[0];if(!e.term?.vim)return 1;await e.term.vim(t&&e.abs(t),t,e)};m.vi=m.vim;m.sl=async e=>{e.sh.note("egg","sl"),await e.term.train?.()};m.cowsay=e=>{let t=(e.args.join(" ")||e.stdin?.trim()||"Moo?").match(/.{1,38}(\s|$)|.{1,38}/g).map(n=>n.trim()),s=Math.max(...t.map(n=>n.length));e.out(` ${"_".repeat(s+2)}
@@ -373,7 +374,7 @@ It was DNS.`,"A backup you have never restored is a rumour.","The S in IoT stand
 `),e.sh.note("egg","sandwich")):e.out(`What? Make it yourself.
 `),0):(e.err(e.args[0]?`make: *** No rule to make target '${e.args[0]}'.  Stop.
 `:`make: *** No targets specified and no makefile found.  Stop.
-`),2);m["xdg-open"]=e=>{let t=e.args[0];if(!t)throw new S("xdg-open: no file or URL given");let s=/^https?:/.test(t)?t:e.vfs.read(e.abs(t),e.who),n=/https?:\/\/\S+/.exec(s);if(!n)return e.err(`xdg-open: no application knows how to open this
+`),2);m["xdg-open"]=e=>{let t=e.args[0];if(!t)throw new T("xdg-open: no file or URL given");let s=/^https?:/.test(t)?t:e.vfs.read(e.abs(t),e.who),n=/https?:\/\/\S+/.exec(s);if(!n)return e.err(`xdg-open: no application knows how to open this
 `),4;e.sh.note("open-link",n[0])};m.ed=e=>(e.out(`?
 `),e.err(`(ed: this is all it ever says. Try nano or vim.)
 `),1);for(let e of["reboot","shutdown","poweroff","halt"])m[e]=t=>t.who.name!=="root"?(t.err(`${e}: Only root can do that. Try: sudo ${e}
@@ -383,4 +384,4 @@ Just kidding. Other people are working on this server.
 To start this lab again, use Reset at the top.
 `),0);m.emacs=e=>{e.out(`emacs is a great operating system. It just lacks a decent editor.
 Try nano or vim.
-`),e.sh.note("egg","emacs")};function Me(e,t=[],s){let n=new Set([...t,".","[",":"]);for(let o of Object.keys(m))n.has(o)||s.has(o)&&!["echo","pwd","test","true","false","printf","kill"].includes(o)||e.put("/usr/bin/"+o,{data:he+o,bin:!0,mode:o==="sudo"||o==="su"||o==="passwd"?2541:493,mtime:Date.UTC(2026,3,8)})}export{me as a,he as b,Me as c};
+`),e.sh.note("egg","emacs")};function Me(e,t=[],s){let n=new Set([...t,".","[",":"]);for(let o of Object.keys(m))n.has(o)||s.has(o)&&!["echo","pwd","test","true","false","printf","kill"].includes(o)||e.put("/usr/bin/"+o,{data:he+o,bin:!0,mode:o==="sudo"||o==="su"||o==="passwd"?2541:493,mtime:Date.UTC(2026,3,8)})}export{me as a,v as b,he as c,Me as d};

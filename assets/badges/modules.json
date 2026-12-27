@@ -188,7 +188,9 @@
 "short": "Vulnerabilities",
 "color": "#C9E64A",
 "skills": "CVE, CVSS, scanners and patching in the right order.",
-"labs": 10
+"labs": 12,
+"tasks": 157,
+"id": "23-vulnerability-management"
 },
 "24": {
 "name": "Frameworks and careers",
