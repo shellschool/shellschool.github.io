@@ -246,7 +246,9 @@
 "short": "Threat models",
 "color": "#FF6B63",
 "skills": "Finding design flaws early with STRIDE and data flow diagrams.",
-"labs": 12
+"labs": 14,
+"tasks": 180,
+"id": "29-threat-modelling"
 },
 "30": {
 "name": "Security operations basics",
