@@ -107,7 +107,9 @@
 "short": "HTTP",
 "color": "#34E27A",
 "skills": "Methods, headers, status codes and what a browser really sends.",
-"labs": 12
+"labs": 16,
+"tasks": 210,
+"id": "14-http"
 },
 "15": {
 "name": "Cookies, sessions and tokens",

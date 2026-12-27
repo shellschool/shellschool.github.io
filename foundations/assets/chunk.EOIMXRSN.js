@@ -172,7 +172,7 @@ nproc|print the number of processor cores|nproc||nproc~Compare it with the load 
 echo|print text|echo [option]... [text]...|-n~no new line at the end;-e~understand \n and \t|echo "Hello, $USER"~Double quotes expand variables;echo '$USER'~Single quotes do not
 printf|print text in an exact format|printf format [value]...|%s~text;%d~whole number;%-10s~pad to 10 columns|printf '%-10s %5d\n' logs 42~Neat columns
 export|give a variable to the programs you start|export NAME[=value]||export EDITOR=vim~Child programs can now see it;export PATH="$HOME/bin:$PATH"~Add a folder to the search path
-declare|set variables and their attributes|declare [-aAilrux] [-p] [name[=value]]...|-a~an indexed array;-A~an associative array, with text as keys;-i~an integer: assignments are calculated;-r~read-only;-x~export it;-l~store in lower case;-u~store in upper case;-p~print the variable the way bash would recreate it;-f~print functions|declare -A owner=([web01]=Priya)~A table from host to person;declare -i n=2*8~n is 16;declare -p owner~Show a variable exactly
+declare|set variables and their attributes|declare [-aAilrux] [-p] [name[=value]]...|-a~an indexed array;-A~an associative array, with text as keys;-i~an integer: assignments are calculated;-r~read-only;-x~export it;-l~store in lower case;-u~store in upper case;-p~print the variable the way bash would recreate it;-f~print functions|declare -A owner=([web01]=Paige)~A table from host to person;declare -i n=2*8~n is 16;declare -p owner~Show a variable exactly
 local|make a variable that only lives inside a function|local [option] name[=value]...|-a~an array;-r~read-only|f() { local tmp="$1"; }~tmp vanishes when f returns
 readonly|make a variable that cannot change|readonly name[=value]...|-p~list read-only variables|readonly LOG=/var/log/app.log~Protect a setting from a typo later
 getopts|read options like -v or -f file in a script|getopts optstring name [arg...]|:~at the start: report errors yourself through name;a:~a colon after a letter: the option takes a value in $OPTARG|while getopts "vf:" o; do case $o in v) v=1;; f) file=$OPTARG;; esac; done~The usual loop;shift $((OPTIND - 1))~Drop the options, keep the rest
@@ -247,18 +247,18 @@ auditctl|control the audit rules of the kernel|auditctl [option]...|-l~list the 
 augenrules|load the audit rules from the files|augenrules [option]|--load~read /etc/audit/rules.d|sudo augenrules --load~After you changed a file there
 ausearch|search the audit log|ausearch [option]...|-k NAME~by the name of the rule;-f PATH~by file;-i~names instead of numbers|sudo ausearch -k accounts -i~Who changed the accounts?
 #Accounts and access
-useradd|create an account|useradd [option]... name|-m~create the home folder;-s SHELL~login shell;-G GROUPS~extra groups;-r~a system account for a service;-e DATE~stops working on this day;-c TEXT~full name|useradd -m -s /bin/bash -G analysts mira~A normal account;useradd -r -s /usr/sbin/nologin svc-app~For a service, nobody can log in
-adduser|create an account and ask for the details|adduser name [group]||adduser mira~Asks for a password and a name;adduser mira analysts~Add mira to a group
-usermod|change an account|usermod [option]... name|-aG GROUPS~add to groups and keep the others;-L~lock the password;-U~unlock it;-s SHELL~change the shell;-e DATE~account ends on this day|usermod -aG sudo mira~The -a matters: without it, all other groups are lost;usermod -L marcus~Lock the password
+useradd|create an account|useradd [option]... name|-m~create the home folder;-s SHELL~login shell;-G GROUPS~extra groups;-r~a system account for a service;-e DATE~stops working on this day;-c TEXT~full name|useradd -m -s /bin/bash -G analysts mary~A normal account;useradd -r -s /usr/sbin/nologin svc-app~For a service, nobody can log in
+adduser|create an account and ask for the details|adduser name [group]||adduser mary~Asks for a password and a name;adduser mary analysts~Add mary to a group
+usermod|change an account|usermod [option]... name|-aG GROUPS~add to groups and keep the others;-L~lock the password;-U~unlock it;-s SHELL~change the shell;-e DATE~account ends on this day|usermod -aG sudo mary~The -a matters: without it, all other groups are lost;usermod -L martin~Lock the password
 userdel|delete an account|userdel [option] name|-r~also delete the home folder|userdel -r tempuser~Account and files
 groupadd|create a group|groupadd name||groupadd project~A new team
 groupdel|delete a group|groupdel name||groupdel project~The files keep the number
-gpasswd|add or remove group members|gpasswd option group|-a USER~add;-d USER~remove|gpasswd -d marcus sudo~Take marcus out of sudo
-chage|control when passwords and accounts expire|chage [option]... name|-l~show;-E DATE~account ends;-M DAYS~password lasts this long;-d 0~must choose a new password at the next login|chage -l mira~What applies to mira?
-chpasswd|set many passwords at once|chpasswd||echo "mira:New-Pass-42" | chpasswd~From a script
-getent|look something up in a system list|getent list [name]||getent passwd mira~One account;getent group analysts~Who is in the group?
-visudo|edit the sudo rules safely|visudo [option]|-c~check only;-f FILE~another file, like one in /etc/sudoers.d|visudo -f /etc/sudoers.d/mira~Checks the rules before it saves;visudo -c~Are all files correct?
-setfacl|give one more person access to a file|setfacl option file|-m u:NAME:rw~add a person;-m g:NAME:r~add a group;-x u:NAME~remove;-b~remove all extras;-R~all files inside|setfacl -m u:priya:r report.txt~priya may read it, nothing else changes
+gpasswd|add or remove group members|gpasswd option group|-a USER~add;-d USER~remove|gpasswd -d martin sudo~Take martin out of sudo
+chage|control when passwords and accounts expire|chage [option]... name|-l~show;-E DATE~account ends;-M DAYS~password lasts this long;-d 0~must choose a new password at the next login|chage -l mary~What applies to mary?
+chpasswd|set many passwords at once|chpasswd||echo "mary:New-Pass-42" | chpasswd~From a script
+getent|look something up in a system list|getent list [name]||getent passwd mary~One account;getent group analysts~Who is in the group?
+visudo|edit the sudo rules safely|visudo [option]|-c~check only;-f FILE~another file, like one in /etc/sudoers.d|visudo -f /etc/sudoers.d/mary~Checks the rules before it saves;visudo -c~Are all files correct?
+setfacl|give one more person access to a file|setfacl option file|-m u:NAME:rw~add a person;-m g:NAME:r~add a group;-x u:NAME~remove;-b~remove all extras;-R~all files inside|setfacl -m u:paige:r report.txt~paige may read it, nothing else changes
 getfacl|show the extra permissions of a file|getfacl file||getfacl report.txt~Look for this when ls shows a +
 fail2ban-client|block addresses that guess passwords|fail2ban-client [action]|status~which jails are active;status sshd~who is blocked;set sshd unbanip ADDRESS~let somebody in again;set sshd banip ADDRESS~block an address;reload~read the settings again|sudo fail2ban-client status sshd~The list of blocked addresses
 lynis|check how safe a computer is|lynis audit system|--quick~do not wait for a key|sudo lynis audit system~Look for the hardening index at the end
