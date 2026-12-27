@@ -103,7 +103,9 @@
 "short": "Packets",
 "color": "#4FC3F7",
 "skills": "Capturing traffic, filtering it and reading what happened.",
-"labs": 12
+"labs": 17,
+"tasks": 221,
+"id": "12-packet-analysis"
 },
 "13": {
 "name": "Firewalls, VPNs and proxies",
