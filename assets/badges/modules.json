@@ -133,7 +133,9 @@
 "short": "HTML and JS",
 "color": "#FFC53D",
 "skills": "Reading pages and scripts with the browser developer tools.",
-"labs": 12
+"labs": 14,
+"tasks": 177,
+"id": "16-html-js"
 },
 "17": {
 "name": "Web architecture",
