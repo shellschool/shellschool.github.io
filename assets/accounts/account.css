@@ -4,7 +4,7 @@ html[data-theme="light"]{--surface:#fff;--raised:#F3F6F5;--border:#D5DDDA;--ink:
 body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}h1,h2,h3{font-family:var(--display);line-height:1.2;margin:0;letter-spacing:-.01em}h1{font-size:32px}h2{font-size:21px}h3{font-size:16px;margin-top:22px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 24px 80px}
-header{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--border);margin-bottom:48px}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}.topbar{display:flex;align-items:center;justify-content:space-between;min-height:68px}.wrap.topbar{padding-bottom:0}header+.wrap{padding-top:48px}html{scroll-padding-top:88px}
 .brand{display:flex;gap:10px;font:700 20px var(--display);text-decoration:none}.brand i{font-style:normal;color:var(--blue)}.brand b{color:var(--green)}
 #theme{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--raised);color:var(--blue);cursor:pointer;display:grid;place-items:center}#theme svg{width:18px}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
@@ -35,7 +35,7 @@ details{margin-top:16px}summary{cursor:pointer;font-weight:600;font-size:15px;pa
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--muted);border:1px solid currentColor;border-radius:99px;padding:1px 10px}.tag.paid{color:var(--green)}.tag.bad{color:var(--bad)}.empty{padding:28px 4px;color:var(--muted)}.pager{display:flex;gap:10px;align-items:center;padding-top:16px}.pager .dim{margin-right:auto}
 dialog{border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--ink);padding:26px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto}dialog::backdrop{background:#000a}dialog h3{margin-bottom:8px}dialog .sub{margin:4px 0 12px;font-size:15px}.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
 @media(max-width:820px){.gate{grid-template-columns:minmax(0,1fr)}.scr{display:none}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--border)}.th{display:none}.tr{grid-template-columns:minmax(0,1fr) auto auto}.tr span:nth-child(2),.tr span:nth-child(3),.tr span:nth-child(4){display:none}}
-@media(max-width:480px){.wrap{padding:0 16px 60px}header{padding:16px 0;margin-bottom:32px}.mod{grid-template-columns:minmax(0,1fr) 70px 42px;gap:12px}h1{font-size:28px}}
+@media(max-width:480px){.wrap{padding:0 16px 60px}.topbar{min-height:60px}header+.wrap{padding-top:32px}.mod{grid-template-columns:minmax(0,1fr) 70px 42px;gap:12px}h1{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.cur::after{animation:none}}
 .note .go{display:flex;width:max-content;margin-top:12px}
 .how{margin:0 0 20px;padding-left:22px;line-height:1.6}.how li{margin-bottom:8px}

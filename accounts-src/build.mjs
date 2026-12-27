@@ -20,8 +20,8 @@ const page = (id, title, gate, more = '') => `<!DOCTYPE html>
 <script src="/assets/accounts/theme.js"></script>
 </head>
 <body data-page="${id}">
+<header><div class="wrap topbar"><a class="brand" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a><button id="theme" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button></div></header>
 <div class="wrap">
-<header><a class="brand" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a><button id="theme" type="button" aria-label="Switch between dark and light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg></button></header>
 <main${gate ? ' class="gate"' : ''}>
 <div id="app" aria-live="polite"><p class="sub">Loading...</p><noscript><p class="sub">This page needs JavaScript.</p></noscript></div>
 ${gate ? `<div class="scr" aria-hidden="true"><div class="t"><i></i><i></i><i></i></div><div id="term"><div class="l"><b>$</b> whoami</div><div class="l"><b>&gt;</b> guest</div><div class="l cur"><b>$</b></div></div></div>` : ''}

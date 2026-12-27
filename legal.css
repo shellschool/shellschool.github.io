@@ -36,12 +36,9 @@ a:hover{text-decoration:underline;}
   mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 85%);
 }
 
-header{
-  display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;row-gap:12px;
-  padding:28px 0;
-  border-bottom:1px solid var(--border);
-}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:68px;gap:6px 16px;}
+html{scroll-padding-top:88px;}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;flex-shrink:0;}
 .brand .glyph{color:var(--brand-blue);}
 .brand .school{color:var(--brand-green);}
