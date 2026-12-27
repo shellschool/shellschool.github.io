@@ -423,7 +423,7 @@
 <div class="wrap">
 
   <section class="hero">
-    <span class="eyebrow"><span class="dot"></span>Foundations is open: 143 labs</span>
+    <span class="eyebrow"><span class="dot"></span>Foundations is open: 174 labs</span>
     <h1>Learn hacking in your browser.</h1>
     <p class="lede">Real skills on simulated Linux and Windows computers. Start free, from your very first command.</p>
     <div class="cta-row">
@@ -459,7 +459,7 @@
   </section>
 
   <dl class="facts">
-    <div><dt><b id="fLabs">143</b> labs</dt><dd>open right now</dd></div>
+    <div><dt><b id="fLabs">174</b> labs</dt><dd>open right now</dd></div>
     <div><dt><b>0</b> installs</dt><dd>everything runs in your browser</dd></div>
     <div><dt><b>28</b> tracks</dt><dd>planned, from basics to red teaming</dd></div>
     <div><dt><b>Free</b> to start</dt><dd>every Foundations lab, no card</dd></div>
@@ -479,11 +479,11 @@
   <section id="how-it-works" class="inside" aria-labelledby="inH">
     <div class="inside-head"><h2 id="inH">Inside every lab</h2><p>No virtual machines and no VPN. Open a module and you are at the keyboard.</p></div>
     <div class="inside-grid">
-      <figure><div><img class="on-dark" src="/assets/inside/lesson-dark.webp" width="748" height="600" loading="lazy" alt="The start of a lesson: a server sent data to an unknown address at night"><img class="on-light" src="/assets/inside/lesson-light.webp" width="748" height="600" loading="lazy" alt="The start of a lesson: a server sent data to an unknown address at night"></div><figcaption><b>Read a short lesson</b>Plain words, one idea at a time.</figcaption></figure>
+      <figure><div><img class="on-dark" src="/assets/inside/lesson-dark.webp?v=2" width="748" height="600" loading="lazy" alt="The start of a lesson: a server sent data to an unknown address at night"><img class="on-light" src="/assets/inside/lesson-light.webp?v=2" width="748" height="600" loading="lazy" alt="The start of a lesson: a server sent data to an unknown address at night"></div><figcaption><b>Read a short lesson</b>Plain words, one idea at a time.</figcaption></figure>
       <figure class="wide"><div><img src="/assets/inside/desk.webp" width="2042" height="784" loading="lazy" alt="A simulated Windows desktop with Task Manager, File Explorer and PowerShell open"></div><figcaption><b>Do it on a computer that answers back</b>Open, drag and close windows. Type the same commands you would type at work.</figcaption></figure>
       <figure><div><img class="on-dark" src="/assets/inside/hint-dark.webp" width="748" height="600" loading="lazy" alt="Two of three hints opened under a task"><img class="on-light" src="/assets/inside/hint-light.webp" width="748" height="600" loading="lazy" alt="Two of three hints opened under a task"></div><figcaption><b>Stuck? Press the lamp</b>Three hints, then the full answer.</figcaption></figure>
       <figure><div><img class="on-dark" src="/assets/inside/quiz-dark.webp" width="748" height="600" loading="lazy" alt="A quiz question answered correctly"><img class="on-light" src="/assets/inside/quiz-light.webp" width="748" height="600" loading="lazy" alt="A quiz question answered correctly"></div><figcaption><b>Check what you know</b>A short quiz closes every lab.</figcaption></figure>
-      <figure><div><img class="on-dark" src="/assets/inside/rabbit-dark.webp" width="748" height="600" loading="lazy" alt="A list of clues to hidden extras"><img class="on-light" src="/assets/inside/rabbit-light.webp" width="748" height="600" loading="lazy" alt="A list of clues to hidden extras"></div><figcaption><b>Find the rabbit holes</b>Every lab hides a few detours, just for fun.</figcaption></figure>
+      <figure><div><img class="on-dark" src="/assets/inside/phone-dark.webp" width="748" height="600" loading="lazy" alt="A lab on a phone: the task on one screen, the terminal on the other"><img class="on-light" src="/assets/inside/phone-light.webp" width="748" height="600" loading="lazy" alt="A lab on a phone: the task on one screen, the terminal on the other"></div><figcaption><b>Carry on with your phone</b>Every lab works on a small screen too.</figcaption></figure>
     </div>
   </section>
 
@@ -682,7 +682,7 @@
     return esc(text.slice(0,idx)) + '<mark>' + esc(text.slice(idx,idx+q.length)) + '</mark>' + esc(text.slice(idx+q.length));
   }
 
-  fetch('/assets/modules.json?v=15').then(function(r){ return r.json(); }).then(function(json){
+  fetch('/assets/modules.json?v=16').then(function(r){ return r.json(); }).then(function(json){
     data = json;
     render(); drawPath(); welcome();
   }).catch(function(){

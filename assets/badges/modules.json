@@ -141,7 +141,9 @@
 "short": "SQL basics",
 "color": "#2ED3B7",
 "skills": "Tables, queries and the SQL behind most applications.",
-"labs": 14
+"labs": 16,
+"tasks": 200,
+"id": "18-databases"
 },
 "19": {
 "name": "Security concepts",
@@ -199,7 +201,9 @@
 "short": "Git",
 "color": "#FF9A4D",
 "skills": "Commits, branches, pull requests and finding secrets in history.",
-"labs": 12
+"labs": 15,
+"tasks": 181,
+"id": "26-git"
 },
 "27": {
 "name": "Text and data wrangling",
