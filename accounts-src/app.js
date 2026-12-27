@@ -1,4 +1,4 @@
-import { sb, ready, sync, local, forget } from './sync.js'; import { OPEN, MAIL } from './config.js';
+import { sb, ready, sync, local, forget } from './sync.js'; import { OPEN, MAIL } from './config.js'; import { setup, section, verify } from './certs.js';
 let test = false; try { if (new URLSearchParams(location.search).has('test')) sessionStorage.setItem('ss-test', '1'); test = sessionStorage.getItem('ss-test') === '1'; } catch { /* storage is off */ }
 const open = ready && (OPEN || test);
 const page = document.body.dataset.page, root = document.getElementById('app');
@@ -12,6 +12,7 @@ const note = () => h('p.note', { role: 'alert', hidden: true }); const say = (n,
 const work = async (b, f) => { if (b.disabled) return; const t = b.textContent; b.disabled = true; b.textContent = 'One moment...'; try { return await f(); } finally { b.disabled = false; b.textContent = t; } };
 const term = document.getElementById('term'); const line = (p, t) => { if (!term) return; const cur = term.querySelector('.cur'); const l = h('div.l', {}, h('b', {}, p), ' ' + t); cur ? cur.before(l) : term.append(l); while (term.children.length > 9) term.firstChild.remove(); };
 
+setup({ h, show, say, note, work, plain });
 function agreeBox() { const c = h('input', { type: 'checkbox', required: true, id: 'agree' }); return [c, h('label.check', { htmlFor: 'agree' }, c, h('span', {}, 'I am 18 or older, and I agree to the ', h('a', { href: '/terms.html', target: '_blank' }, 'Terms'), ' and ', h('a', { href: '/privacy.html', target: '_blank' }, 'Privacy Policy'), '.'))]; }
 
 function entry(isNew) {
@@ -54,6 +55,7 @@ async function account() {
   if (!p.agreed_at) { let a = null; try { a = sessionStorage.getItem('ss-agreed'); sessionStorage.removeItem('ss-agreed'); } catch { /* ask below */ } if (a) { const r = await sb.rpc('accept_terms', { display_name: a === '-' ? '' : a }); if (!r.error) return account(); } return finish(p, account); }
   if (p.blocked) return show(h('div.narrow', {}, h('h1', {}, 'This account is paused'), h('p.sub', {}, 'Your progress is no longer saved to it. If you think this is a mistake, write to hello@shellschool.net.'), h('div.row', {}, h('button.btn', { onclick: save }, 'Download my data'), h('button.btn', { onclick: out }, 'Log out'))));
   const s = await sync().catch((e) => ({ ok: false, why: e.message })), mods = await fetch('/assets/modules.json').then((r) => r.json()).then((j) => counts(j['shellschool-foundations'].modules, local.data)).catch(() => []), boss = (await sb.rpc('is_admin')).data === true;
+  const certs = await section(mods, p.name, s.ok).catch(() => null);
   const n = note(), all = mods.reduce((a, m) => a + m.full, 0), of = mods.reduce((a, m) => a + m.of, 0), paid = p.plan === 'paid' && (!p.plan_until || new Date(p.plan_until) > new Date());
   function save() { const u = window.URL.createObjectURL(new Blob([JSON.stringify({ email: session.user.email, profile: p, progress: local.data }, null, 1)], { type: 'application/json' })); h('a', { href: u, download: 'shell-school-data.json' }).click(); setTimeout(() => window.URL.revokeObjectURL(u), 1000); }
   const name = h('input', { id: 'name', value: p.name, maxLength: 60, required: true }), keep = h('button.btn', { type: 'submit' }, 'Save name');
@@ -61,7 +63,7 @@ async function account() {
   show(h('div.top', {}, h('div', {}, h('h1', {}, `Hi, ${p.name}`), h('p.sub', {}, session.user.email)), h('div.row', {}, boss && h('a.btn', { href: '/admin/' }, 'Manage users'), h('button.btn', { onclick: out }, 'Log out'))), n,
     h('section', {}, h('div.top', {}, h('h2', {}, 'Progress'), h('span.dim', { className: s.ok ? 'dim ok' : 'dim no' }, s.ok ? 'Saved to your account' : 'Not saved yet. Reload to try again.')), h('p.sub', {}, `${all} of ${of} open labs complete`),
       h('div.mods', {}, mods.map((m) => h('a.mod', { href: m.url }, h('span', {}, m.n), h('span.bar', { role: 'img', ariaLabel: `${m.pct}% done` }, (() => { const i = h('i'); i.style.width = m.pct + '%'; return i; })()), h('span.pct', {}, `${m.pct}%`)))), h('a.btn.pri', { href: '/foundations/' }, all ? 'Continue learning' : 'Start learning')),
-    h('section', {}, h('h2', {}, 'Plan'), h('p.sub', {}, paid ? `Paid${p.plan_until ? `, until ${day(p.plan_until)}` : ''}. All open tracks are unlocked.` : 'Free. All Foundations labs are included. Paid tracks are coming later.')),
+    certs, h('section', {}, h('h2', {}, 'Plan'), h('p.sub', {}, paid ? `Paid${p.plan_until ? `, until ${day(p.plan_until)}` : ''}. All open tracks are unlocked.` : 'Free. All Foundations labs are included. Paid tracks are coming later.')),
     h('section', {}, h('h2', {}, 'Your name'), h('form.inline', { onsubmit: (e) => { e.preventDefault(); work(keep, async () => { const { error: x } = await sb.from('profiles').update({ name: name.value.trim() }).eq('id', p.id); x ? say(n, plain(x)) : account(); }); } }, h('label.sr', { htmlFor: 'name' }, 'Name'), name, keep)),
     h('section', {}, h('h2', {}, 'Your data'), h('p.sub', {}, 'Download everything we hold about you, or delete it for good.'), h('button.btn', { onclick: save }, 'Download my data'),
       h('details', {}, h('summary', {}, 'Delete account'), h('p.sub', {}, 'This removes your account and saved progress. It cannot be undone. Type DELETE to confirm.'), h('form.inline', { onsubmit: (e) => { e.preventDefault(); if (sure.value !== 'DELETE') return say(n, 'Type DELETE in capitals to confirm.'); work(del, async () => { const { error: x } = await sb.rpc('delete_me'); if (x) return say(n, plain(x)); forget(); await sb.auth.signOut({ scope: 'local' }); go('/signup/'); }); } }, h('label.sr', { htmlFor: 'sure' }, 'Type DELETE'), sure, del))));
@@ -101,4 +103,4 @@ function users() {
   show(h('div.top', {}, h('h1', {}, 'Users'), h('a.btn', { href: '/account/' }, 'My account')), n, stats, h('div.tools', {}, tabs, find), body, foot); load();
 }
 const off = () => show(h('div.narrow', {}, h('h1', {}, 'Accounts are not open yet'), h('p.sub', {}, 'You can use every lab without one. Your progress stays in this browser.'), h('a.btn.pri', { href: '/foundations/' }, 'Go to Foundations')));
-(async () => { if (page === 'login' || page === 'signup') { if (ready && (await sb.auth.getSession()).data.session) return go('/account/'); return entry(page === 'signup'); } if (!ready) return off(); return page === 'admin' ? admin() : account(); })().catch((e) => { console.error(e); show(h('div.narrow', {}, h('h1', {}, 'This page could not open'), h('p.sub', {}, plain(e)), h('button.btn.pri', { onclick: () => location.reload() }, 'Try again'))); });
+(async () => { if (page === 'verify') return verify(); if (page === 'login' || page === 'signup') { if (ready && (await sb.auth.getSession()).data.session) return go('/account/'); return entry(page === 'signup'); } if (!ready) return off(); return page === 'admin' ? admin() : account(); })().catch((e) => { console.error(e); show(h('div.narrow', {}, h('h1', {}, 'This page could not open'), h('p.sub', {}, plain(e)), h('button.btn.pri', { onclick: () => location.reload() }, 'Try again'))); });

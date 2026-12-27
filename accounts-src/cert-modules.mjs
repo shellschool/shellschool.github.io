@@ -1,0 +1,3 @@
+// Prints the SQL that tells the database which labs each open module has. Run it again whenever a module opens or its labs change.
+import { readFileSync } from 'node:fs'; const M = JSON.parse(readFileSync(new URL('../assets/modules.json', import.meta.url)))['shellschool-foundations'].modules, q = (s) => `'${s.replaceAll("'", "''")}'`;
+console.log('insert into public.cert_modules (no, id, name, labs) values\n' + M.flatMap((m, i) => m.p?.length ? [`  (${q(String(i + 1).padStart(2, '0'))}, ${q(m.url.split('/m/')[1])}, ${q(m.n)}, ${q(JSON.stringify(m.p))})`] : []).join(',\n') + '\non conflict (no) do update set id = excluded.id, name = excluded.name, labs = excluded.labs;');

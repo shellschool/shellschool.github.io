@@ -4,7 +4,7 @@ const S = new URL('.', import.meta.url).pathname, R = S + '../', A = R + 'assets
 const r = await build({ entryPoints: [S + 'app.js', S + 'sync.js'], outdir: A, bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2022', chunkNames: 'lib-[hash]', metafile: true });
 for (const f of ['account.css', 'theme.js']) cpSync(S + f, A + f);
 const v = createHash('sha1').update(readFileSync(A + 'app.js')).update(readFileSync(A + 'account.css')).digest('hex').slice(0, 8);
-const page = (id, title, gate) => `<!DOCTYPE html>
+const page = (id, title, gate, more = '') => `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
@@ -12,7 +12,7 @@ const page = (id, title, gate) => `<!DOCTYPE html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://kpfqrqujjolmoletszcv.supabase.co; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin">
 <title>${title} | Shell School</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex">${more}
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
@@ -32,4 +32,7 @@ ${gate ? `<div class="scr" aria-hidden="true"><div class="t"><i></i><i></i><i></
 </html>
 `;
 for (const [id, t, g] of [['login', 'Log in', 1], ['signup', 'Create account', 1], ['account', 'My account', 0], ['admin', 'Users', 0]]) { mkdirSync(R + id, { recursive: true }); writeFileSync(R + id + '/index.html', page(id, t, g)); }
+// The certificate check, and one address per module so a shared link shows that module's picture.
+const M = JSON.parse(readFileSync(R + 'assets/badges/modules.json')), og = (t, d, img, u) => `\n<meta property="og:type" content="website"><meta property="og:site_name" content="Shell School"><meta property="og:title" content="${t}"><meta property="og:description" content="${d}"><meta property="og:url" content="https://shellschool.net${u}"><meta property="og:image" content="https://shellschool.net/assets/share/${img}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">`;
+for (const [no, m] of [['', null], ...Object.entries(M)]) { const d = R + 'verify/' + (no && no + '/'); mkdirSync(d, { recursive: true }); writeFileSync(d + 'index.html', page('verify', 'Certificate check', 0, m ? og(`${m.name} certificate, Shell School`, `Every lab finished. ${m.skills}`.replaceAll('&', '&amp;'), no, `/verify/${no}/`) : '')); }
 console.log(Object.entries(r.metafile.outputs).map(([f, o]) => f.split('/').pop() + ' ' + Math.round(o.bytes / 1024) + ' KB').join(', '));

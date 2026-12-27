@@ -1,0 +1,236 @@
+{
+"01": {
+"name": "How computers work",
+"short": "Computers",
+"color": "#2ED3B7",
+"skills": "Processors, memory, storage, processes and how an operating system starts.",
+"labs": 10,
+"tasks": 67,
+"id": "01-how-computers-work"
+},
+"02": {
+"name": "Linux 101",
+"short": "Linux 101",
+"color": "#34E27A",
+"skills": "The filesystem, commands, permissions and pipes, ending with a full break-in investigation.",
+"labs": 13,
+"tasks": 142,
+"id": "02-linux-101"
+},
+"03": {
+"name": "Linux administration",
+"short": "Linux admin",
+"color": "#4FC3F7",
+"skills": "Services, scheduled jobs, logs, disks, accounts and SSH on a running server.",
+"labs": 13,
+"tasks": 179,
+"id": "03-linux-administration"
+},
+"04": {
+"name": "Windows 101",
+"short": "Windows 101",
+"color": "#8FA8FF",
+"skills": "Files, the registry, services, accounts, PowerShell and event logs.",
+"labs": 14,
+"tasks": 181,
+"id": "04-windows-101"
+},
+"05": {
+"name": "Bash and PowerShell scripting",
+"short": "Scripting",
+"color": "#C9E64A",
+"skills": "Variables, loops, functions and everyday automation in Bash and PowerShell.",
+"labs": 12,
+"tasks": 160,
+"id": "05-scripting"
+},
+"06": {
+"name": "Python for security",
+"short": "Python",
+"color": "#FFC53D",
+"skills": "Scripts that read files, talk to the network and speed up security work.",
+"labs": 14
+},
+"07": {
+"name": "Virtualisation and cloud",
+"short": "Cloud basics",
+"color": "#4FC3F7",
+"skills": "Virtual machines, containers and the building blocks of the cloud.",
+"labs": 12
+},
+"08": {
+"name": "Networking fundamentals",
+"short": "Networking",
+"color": "#34E27A",
+"skills": "The network layers, IP addresses, subnets and ARP.",
+"labs": 14
+},
+"09": {
+"name": "TCP, UDP and ports",
+"short": "TCP and UDP",
+"color": "#FF9A4D",
+"skills": "Ports, connections and the three-way handshake.",
+"labs": 10
+},
+"10": {
+"name": "DNS, DHCP, NAT and routing",
+"short": "DNS and DHCP",
+"color": "#C792FF",
+"skills": "How names, addresses and routes get traffic to the right place.",
+"labs": 12
+},
+"11": {
+"name": "Common protocols",
+"short": "Protocols",
+"color": "#FF8FB8",
+"skills": "FTP, SSH, SMTP, SMB, SNMP, LDAP and RDP, and how each one is attacked and protected.",
+"labs": 14
+},
+"12": {
+"name": "Packet analysis",
+"short": "Packets",
+"color": "#4FC3F7",
+"skills": "Capturing traffic, filtering it and reading what happened.",
+"labs": 12
+},
+"13": {
+"name": "Firewalls, VPNs and proxies",
+"short": "Firewalls",
+"color": "#FF6B63",
+"skills": "Firewall rules, VPNs, proxies and network devices.",
+"labs": 12
+},
+"14": {
+"name": "HTTP in depth",
+"short": "HTTP",
+"color": "#34E27A",
+"skills": "Methods, headers, status codes and what a browser really sends.",
+"labs": 12
+},
+"15": {
+"name": "Cookies, sessions and tokens",
+"short": "Sessions",
+"color": "#FF9A4D",
+"skills": "Cookies, sessions, tokens and the rules browsers use to keep sites apart.",
+"labs": 14
+},
+"16": {
+"name": "HTML, JavaScript and DevTools",
+"short": "HTML and JS",
+"color": "#FFC53D",
+"skills": "Reading pages and scripts with the browser developer tools.",
+"labs": 12
+},
+"17": {
+"name": "Web architecture",
+"short": "Architecture",
+"color": "#8FA8FF",
+"skills": "Clients, servers, APIs and how web applications fit together.",
+"labs": 10
+},
+"18": {
+"name": "Databases and SQL basics",
+"short": "SQL basics",
+"color": "#2ED3B7",
+"skills": "Tables, queries and the SQL behind most applications.",
+"labs": 14
+},
+"19": {
+"name": "Security concepts",
+"short": "Security",
+"color": "#34E27A",
+"skills": "Confidentiality, integrity, availability, threats and risk.",
+"labs": 10
+},
+"20": {
+"name": "Cryptography basics",
+"short": "Cryptography",
+"color": "#FFC53D",
+"skills": "Hashing, encryption, certificates and TLS.",
+"labs": 14
+},
+"21": {
+"name": "Authentication and access",
+"short": "Identity",
+"color": "#FF9A4D",
+"skills": "Passwords, multi-factor login, OAuth and access control.",
+"labs": 12
+},
+"22": {
+"name": "OWASP Top 10",
+"short": "OWASP Top 10",
+"color": "#FF6B63",
+"skills": "The ten most serious web risks and how to write code that avoids them.",
+"labs": 16
+},
+"23": {
+"name": "Vulnerability management",
+"short": "Vulnerabilities",
+"color": "#C9E64A",
+"skills": "CVE, CVSS, scanners and patching in the right order.",
+"labs": 10
+},
+"24": {
+"name": "Frameworks and careers",
+"short": "Frameworks",
+"color": "#8FA8FF",
+"skills": "ATT&CK, the kill chain, PTES and NIST, and the jobs that use them.",
+"labs": 10
+},
+"25": {
+"name": "Pentest methodology",
+"short": "Methodology",
+"color": "#2ED3B7",
+"skills": "Scope, ethics, law and reporting for authorised testing.",
+"labs": 12
+},
+"26": {
+"name": "Git and GitHub",
+"short": "Git",
+"color": "#FF9A4D",
+"skills": "Commits, branches, pull requests and finding secrets in history.",
+"labs": 12
+},
+"27": {
+"name": "Text and data wrangling",
+"short": "Data",
+"color": "#C792FF",
+"skills": "grep, sed, awk, jq and regular expressions on real log data.",
+"labs": 12
+},
+"28": {
+"name": "Active Directory basics",
+"short": "AD basics",
+"color": "#FFC53D",
+"skills": "Domains, users, groups and policies in a Windows network.",
+"labs": 14
+},
+"29": {
+"name": "SDLC and threat modelling",
+"short": "Threat models",
+"color": "#FF6B63",
+"skills": "Finding design flaws early with STRIDE and data flow diagrams.",
+"labs": 12
+},
+"30": {
+"name": "Security operations basics",
+"short": "SOC basics",
+"color": "#4FC3F7",
+"skills": "Monitoring, alerts, triage and the daily work of a SOC.",
+"labs": 14
+},
+"31": {
+"name": "Compliance and standards",
+"short": "Compliance",
+"color": "#C9E64A",
+"skills": "ISO 27001, PCI DSS, SOC 2, GDPR and the Indian DPDP Act.",
+"labs": 10
+},
+"32": {
+"name": "Toolkit and lab hygiene",
+"short": "Toolkit",
+"color": "#FF9A4D",
+"skills": "A clean testing machine, good notes and safe habits.",
+"labs": 10
+}
+}
