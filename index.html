@@ -423,7 +423,7 @@
 <div class="wrap">
 
   <section class="hero">
-    <span class="eyebrow"><span class="dot"></span>Foundations is open: 126 labs</span>
+    <span class="eyebrow"><span class="dot"></span>Foundations is open: 143 labs</span>
     <h1>Learn hacking in your browser.</h1>
     <p class="lede">Real skills on simulated Linux and Windows computers. Start free, from your very first command.</p>
     <div class="cta-row">
@@ -459,7 +459,7 @@
   </section>
 
   <dl class="facts">
-    <div><dt><b id="fLabs">126</b> labs</dt><dd>open right now</dd></div>
+    <div><dt><b id="fLabs">143</b> labs</dt><dd>open right now</dd></div>
     <div><dt><b>0</b> installs</dt><dd>everything runs in your browser</dd></div>
     <div><dt><b>28</b> tracks</dt><dd>planned, from basics to red teaming</dd></div>
     <div><dt><b>Free</b> to start</dt><dd>every Foundations lab, no card</dd></div>
@@ -682,7 +682,7 @@
     return esc(text.slice(0,idx)) + '<mark>' + esc(text.slice(idx,idx+q.length)) + '</mark>' + esc(text.slice(idx+q.length));
   }
 
-  fetch('/assets/modules.json?v=14').then(function(r){ return r.json(); }).then(function(json){
+  fetch('/assets/modules.json?v=15').then(function(r){ return r.json(); }).then(function(json){
     data = json;
     render(); drawPath(); welcome();
   }).catch(function(){

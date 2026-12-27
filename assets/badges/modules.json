@@ -155,7 +155,9 @@
 "short": "Cryptography",
 "color": "#FFC53D",
 "skills": "Hashing, encryption, certificates and TLS.",
-"labs": 14
+"labs": 17,
+"tasks": 219,
+"id": "20-cryptography"
 },
 "21": {
 "name": "Authentication and access",
