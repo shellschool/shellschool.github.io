@@ -189,7 +189,9 @@
 "short": "OWASP Top 10",
 "color": "#FF6B63",
 "skills": "The ten most serious web risks and how to write code that avoids them.",
-"labs": 16
+"labs": 17,
+"tasks": 216,
+"id": "22-owasp-top-10"
 },
 "23": {
 "name": "Vulnerability management",
