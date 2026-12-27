@@ -268,7 +268,9 @@
 "short": "Compliance",
 "color": "#C9E64A",
 "skills": "ISO 27001, PCI DSS, SOC 2, GDPR and the Indian DPDP Act.",
-"labs": 10
+"labs": 15,
+"tasks": 183,
+"id": "31-compliance"
 },
 "32": {
 "name": "Toolkit and lab hygiene",
