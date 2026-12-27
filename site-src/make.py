@@ -44,6 +44,10 @@ news='''<form action="https://buttondown.com/api/emails/embed-subscribe/shellsch
     </form>'''
 ex=''.join(f'<li><a href="/certifications/#root-{k}"><img src="/assets/certs/root-{k}.svg" width="320" height="320" alt="ROOT-{k.upper()}" loading="lazy"></a></li>' for k in ('web','net','ad','cloud','mobile','device','client','ai','red'))
 glass='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.3-4.3"/></svg>'
+# the school in numbers: stickers with the whole plan, and what is open today under each
+ST=T('foundations')['stats']; ALLM=sum(len(t['modules']) for t in J.values()); ALLL=sum(m['labs'] for t in J.values() for m in t['modules']); OPM=sum(1 for m in F if m.get('url'))
+NUM=[('Tracks',len(J),'#34E27A','1 open today','#tracks'),('Modules',ALLM,'#4FC3F7',f'{OPM} open today','/foundations/'),('Labs',ALLL,'#FFC53D',f'{labs} open today','/foundations/'),('Tasks',ST['tasks'],'#FF9A4D','all open today','/foundations/'),('Quiz',ST['quiz'],'#FF8FB8','questions, all open today','/foundations/'),('Exams',len(EX),'#C792FF','planned','/certifications/')]
+STATS=''.join(f'<li style="--c:{c}"><a href="{u}"><span class="tl"><span class="sk"><b data-n="{n}">{n:,}</b></span><span class="pl"><i>#</i> {t}</span></span><small>{d}</small></a></li>' for t,n,c,d,u in NUM)
 stick=lambda k,c,t:f'<a class="{c}" href="{href(k)}"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="{t}"></a>'
 home=f'''
 <div class="wrap">
@@ -59,6 +63,12 @@ home=f'''
     <div class="rig" aria-label="Watch a lab">
 {tabs}{player}{stick('web','s1','Web Application Security')}{stick('malware','s2','Malware Analysis')}{stick('wireless','s3','Wireless')}{stick('redteam','s4','Red Teaming')}
     </div>
+  </section>
+
+  <section class="num" aria-labelledby="num-h">
+    <div class="num-h"><h2 id="num-h">Shell School in numbers</h2><p>The whole plan, and what is open today.</p></div>
+    <ul>{STATS}</ul>
+    <p class="num-f">Open today: about {round(labs*.75/10)*10} hours of practice and {ST['commands']} commands to look up, all free.</p>
   </section>
 
   <section class="f1" id="start">

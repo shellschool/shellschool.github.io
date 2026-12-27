@@ -41,3 +41,9 @@
   fetch('/assets/modules.json?v=16').then(function(r){ return r.json(); }).then(function(j){ data = j; progress(); draw(); }).catch(function(){});
   addEventListener('pageshow', function(e){ if(e.persisted && data) progress(); }); addEventListener('storage', function(e){ if(e.key === LK && data) progress(); });
   var old = location.hash.slice(1); if(/^t-[a-z0-9]+$/.test(old) && list.querySelector('[data-k="' + old.slice(2) + '"]')) location.replace('/tracks/' + old.slice(2) + '/'); else if(old === 'foundations') location.replace('/foundations/');
+
+  // ---- The numbers count up once, when they come into view ----
+  (function(){
+    var B = [].slice.call(document.querySelectorAll('.sk b')); if(!B.length || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function(es){ if(!es.some(function(e){ return e.isIntersecting; })) return; io.disconnect(); var t0 = performance.now(); (function step(t){ var p = Math.min(1, Math.max(0, (t - t0) / 1100)), e = 1 - Math.pow(1 - p, 3); B.forEach(function(b){ b.textContent = Math.round(b.dataset.n * e).toLocaleString('en-GB'); }); if(p < 1) requestAnimationFrame(step); })(t0); }, { threshold: .4 }); io.observe(document.querySelector('.num ul'));
+  })();
