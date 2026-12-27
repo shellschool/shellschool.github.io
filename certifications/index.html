@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-THPSJ7RM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pentest certifications | Shell School</title>
+<meta name="description" content="Nine hands-on pentest exams from Shell School: web, network, Active Directory, cloud, mobile, devices, desktop apps, AI and red teaming. Coming soon.">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<meta property="og:title" content="Pentest certifications | Shell School">
+<meta property="og:description" content="Nine hands-on pentest exams from Shell School: web, network, Active Directory, cloud, mobile, devices, desktop apps, AI and red teaming. Coming soon.">
+<meta property="og:image" content="https://shellschool.net/assets/icon-512.png">
+<meta property="og:url" content="https://shellschool.net/certifications/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before first paint to avoid a flash of the wrong theme */
+  (function(){
+    try{
+      var saved = localStorage.getItem('ss-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    }catch(e){}
+  })();
+</script>
+<style>
+  :root{
+    --surface:#0A0E0C;
+    --surface-raised:#121815;
+    --border:#1B2228;
+    --ink:#F3F6F5;
+    --ink-muted:#93A1A1;
+    --brand-green:#34E27A;
+    --ring-left:#F5A524;
+    --brand-blue:#4FC3F7;
+    --space-4:4px; --space-8:8px; --space-16:16px; --space-24:24px; --space-40:40px;
+    --radius-sm:8px; --radius-md:16px; --radius-lg:32px; --radius-pill:999px;
+    --display:'Space Grotesk',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+    --body:'Inter',sans-serif;
+    --ease:cubic-bezier(.4,0,.2,1);
+  }
+  html[data-theme="light"]{
+    --surface:#FFFFFF;
+    --surface-raised:#F3F6F5;
+    --border:#E2E8E6;
+    --ink:#0A0E0C;
+    --ink-muted:#5B6866;
+    --brand-green:#19B566;
+    --ring-left:#E8930C;
+    --brand-blue:#0E96D1;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--surface);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .35s var(--ease), color .35s var(--ease);
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  *, *::before, *::after{
+    border-color:inherit;
+  }
+  header, .how-card, .catalog-item, .catalog-panel-inner, .mini-card, .cta-band, footer, .btn-secondary, .eyebrow, .module-row, .theme-toggle, .filter-tab, .search-box{
+    transition:background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+    html{scroll-behavior:auto;}
+  }
+
+  .bg-grid{
+    position:fixed;inset:0;z-index:-1;
+    background-image:radial-gradient(var(--border) 1px, transparent 1px);
+    background-size:28px 28px;
+    opacity:.35;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 85%);
+    transition:background-image .3s var(--ease);
+  }
+
+  header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:28px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:20px;}
+  .brand .glyph{color:var(--brand-blue);}
+  .brand .school{color:var(--brand-green);}
+  nav{display:flex;gap:28px;align-items:center;}
+  nav a{color:var(--ink-muted);font-size:14px;font-weight:500;transition:color .15s;}
+  nav a:hover{color:var(--ink);}
+  .nav-cta{
+    color:var(--surface) !important;
+    background:var(--brand-green);
+    padding:9px 18px;border-radius:var(--radius-pill);
+    font-weight:600;font-size:14px;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(52,226,122,.25);}
+
+  .theme-toggle{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--surface-raised);border:1px solid var(--border);
+    display:inline-flex;align-items:center;justify-content:center;
+    cursor:pointer;flex-shrink:0;
+    position:relative;
+  }
+  .theme-toggle:hover{border-color:var(--brand-blue);transform:translateY(-1px);}
+  .theme-toggle svg{position:absolute;width:18px;height:18px;transition:opacity .25s var(--ease), transform .4s var(--ease);}
+  .theme-toggle .icon-sun{color:var(--brand-blue);opacity:0;transform:rotate(-60deg) scale(.6);}
+  .theme-toggle .icon-moon{color:var(--brand-blue);opacity:1;transform:rotate(0) scale(1);}
+  html[data-theme="light"] .theme-toggle .icon-sun{opacity:1;transform:rotate(0) scale(1);}
+  html[data-theme="light"] .theme-toggle .icon-moon{opacity:0;transform:rotate(60deg) scale(.6);}
+
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;border-radius:var(--radius-pill);
+    font-weight:600;font-size:15px;border:1px solid transparent;
+    transition:transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--brand-green);color:var(--surface);}
+  .btn-primary:hover{box-shadow:0 10px 24px rgba(52,226,122,.25);}
+  .btn-secondary{background:transparent;color:var(--ink);border-color:var(--border);}
+  .btn-secondary:hover{border-color:var(--brand-blue);}
+
+  .subscribe-form{margin:32px auto 0;max-width:420px;padding-top:28px;border-top:1px solid var(--border);}
+  .subscribe-label{display:block;font-size:13px;color:var(--ink-muted);margin-bottom:12px;}
+  .subscribe-row{display:flex;gap:10px;}
+  .subscribe-row input[type="email"]{
+    flex:1;min-width:0;padding:12px 16px;border-radius:var(--radius-pill);
+    border:1px solid var(--border);background:var(--surface);color:var(--ink);
+    font-family:var(--body);font-size:14px;
+  }
+  .subscribe-row input[type="email"]:focus{outline:none;border-color:var(--brand-green);}
+  .subscribe-row .btn{padding:12px 22px;white-space:nowrap;}
+
+  footer{
+    border-top:1px solid var(--border);padding:40px 0;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  }
+  footer .brand{font-size:15px;}
+  footer .links{display:flex;gap:24px;flex-wrap:wrap;}
+  footer .links a{color:var(--ink-muted);font-size:13px;}
+  footer .links a:hover{color:var(--ink);}
+  .copyright{color:var(--ink-muted);font-size:12px;width:100%;text-align:center;margin-top:24px;}
+
+
+  a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--brand-blue);outline-offset:3px;border-radius:8px;}
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:56px;align-items:center;padding:56px 0 72px;}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.06;margin:0 0 20px;letter-spacing:-0.02em;text-wrap:balance;}
+  .lede{color:var(--ink-muted);font-size:18px;line-height:1.6;margin:0 0 16px;max-width:46ch;}
+  .lede b{color:var(--ink);font-weight:600;}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
+  /* The lid of a laptop, with one sticker for each exam */
+  .lid{background:#1A211E;border:1px solid #2B3531;border-radius:26px;padding:24px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;}
+  html[data-theme="light"] .lid{background:#D3DAD7;border-color:#BCC6C2;}
+  .lid a{display:block;transition:transform .2s var(--ease);}
+  .lid img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));}
+  .lid a:nth-child(1){transform:rotate(-5deg)} .lid a:nth-child(2){transform:rotate(3deg) translateY(6px)} .lid a:nth-child(3){transform:rotate(-2deg)}
+  .lid a:nth-child(4){transform:rotate(4deg)} .lid a:nth-child(5){transform:rotate(-4deg) translateY(4px)} .lid a:nth-child(6){transform:rotate(5deg)}
+  .lid a:nth-child(7){transform:rotate(-3deg)} .lid a:nth-child(8){transform:rotate(2deg) translateY(4px)} .lid a:nth-child(9){transform:rotate(-4deg)}
+  .lid a:hover,.lid a:focus-visible{transform:rotate(0) scale(1.07);}
+  .every{border-top:1px solid var(--border);padding:44px 0 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px;}
+  h2{font-family:var(--display);font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0;letter-spacing:-0.01em;}
+  .every ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;}
+  .every li{color:var(--ink-muted);font-size:15px;} .every li b{display:block;color:var(--ink);font-weight:600;}
+  .certs{padding-top:40px;}
+  .cert{display:grid;grid-template-columns:210px minmax(0,1fr);gap:44px;padding:48px 0;border-top:1px solid var(--border);scroll-margin-top:8px;}
+  .badge{width:210px;height:auto;display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35));}
+  .cert-top{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .cert h3{font-family:var(--display);font-size:26px;line-height:1.2;margin:0;letter-spacing:-0.01em;}
+  .tag{flex-shrink:0;font-size:13px;font-weight:600;color:var(--ring-left);border:1px solid currentColor;border-radius:var(--radius-pill);padding:3px 12px;}
+  html[data-theme="light"] .tag{color:#9A5B00;}
+  .sum{color:var(--ink-muted);font-size:16px;margin:8px 0 24px;max-width:64ch;}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 26px;background:var(--surface-raised);border:1px solid var(--border);border-radius:12px;}
+  .facts div{padding:14px 18px;} .facts div+div{border-left:1px solid var(--border);}
+  .facts dt{font-size:13px;color:var(--ink-muted);} .facts dd{margin:2px 0 0;font-family:var(--display);font-weight:600;font-size:18px;line-height:1.35;}
+  .facts small{display:block;font-family:var(--body);font-weight:400;font-size:13px;line-height:1.45;color:var(--ink-muted);margin-top:2px;}
+  .syl-h{font-size:15px;font-weight:600;margin:0 0 8px;}
+  .syl{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 32px;font-size:15px;}
+  .syl li{position:relative;padding-left:20px;}
+  .syl li::before{content:"#";position:absolute;left:0;font-family:var(--mono);font-weight:700;font-size:13px;line-height:24px;color:var(--brand-green);}
+  .pre{margin:18px 0 0;font-size:15px;color:var(--ink-muted);} .pre a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+  details{margin-top:20px;}
+  summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;list-style:none;padding:8px 0;color:var(--ink);}
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"";width:7px;height:7px;border:solid var(--brand-green);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s var(--ease);}
+  details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px);}
+  .hide,details[open] .show{display:none;} details[open] .hide{display:inline;}
+  .modbox h4{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin:14px 0 0;padding-bottom:8px;border-bottom:1px solid var(--border);}
+  .modbox h4 span{font-weight:400;font-size:13px;color:var(--ink-muted);}
+  .mods{list-style:none;margin:0;padding:10px 0 6px;columns:3;column-gap:28px;font-size:14px;color:var(--ink-muted);}
+  .mods li{padding:3px 0;break-inside:avoid;}
+  .end{border-top:1px solid var(--border);padding:56px 0 64px;display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;align-items:start;}
+  .end p{color:var(--ink-muted);margin:12px 0 0;max-width:52ch;}
+  .end .subscribe-form{margin:0;max-width:none;padding:0;border:0;}
+  .subscribe-label{font-size:15px;color:var(--ink);font-weight:600;}
+  .small{font-size:14px;} button.btn{font-family:var(--body);cursor:pointer;}
+  @media (max-width:980px){ .hero{grid-template-columns:minmax(0,1fr);gap:36px;} .lid{max-width:620px;} .cert{grid-template-columns:150px minmax(0,1fr);gap:28px;} .badge{width:150px;} .mods{columns:2;} }
+  @media (max-width:860px){ nav a:not(.nav-cta){display:none;} .every,.end{grid-template-columns:minmax(0,1fr);} .facts{grid-template-columns:minmax(0,1fr);} .facts div+div{border-left:0;border-top:1px solid var(--border);} }
+  @media (max-width:560px){ .cert{grid-template-columns:minmax(0,1fr);gap:14px;padding:36px 0;} .badge{width:168px;margin-left:-8px;} .cert-top{flex-direction:column-reverse;align-items:flex-start;gap:10px;} .cert h3{font-size:23px;} .syl,.every ul{grid-template-columns:minmax(0,1fr);} .hero{padding:36px 0 48px;} .lid{padding:16px 10px;border-radius:20px;gap:4px;} .subscribe-row{flex-direction:column;} }
+  @media (max-width:480px){ .wrap{padding:0 16px;} header{flex-wrap:wrap;row-gap:14px;padding:20px 0;} .brand{font-size:17px;} nav{width:100%;justify-content:space-between;gap:12px;} .nav-cta{padding:8px 16px;font-size:13px;} .lede{font-size:16px;} .mods{columns:1;} .modbox h4{flex-direction:column;gap:0;} }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">
+      <span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span>
+    </a>
+    <nav>
+      <a href="/foundations/">Foundations</a>
+      <a href="/#tracks">Tracks</a>
+      <a href="/certifications/" aria-current="page" style="color:var(--ink)">Certifications</a>
+      <a href="/#how-it-works">How it works</a>
+      <a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a>
+      <a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener" class="nav-cta">Watch builds</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+  <section class="hero">
+    <div>
+      <h1>Nine exams. Get root in every one.</h1>
+      <p class="lede">Each exam covers one kind of pentest. You get private targets, a clock and a report to write, just like a real client job.</p>
+      <p class="lede"><b>All nine are coming soon.</b> Pick a sticker to see its syllabus, time and modules.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/foundations/">Start with Foundations</a>
+        <a class="btn btn-secondary" href="#notify">Tell me when they open</a>
+      </div>
+    </div>
+    <div class="lid">
+<a href="#root-web"><img src="/assets/certs/root-web.svg" width="320" height="320" alt="ROOT-WEB: Rooted Web &amp; API Pentester"></a>
+<a href="#root-net"><img src="/assets/certs/root-net.svg" width="320" height="320" alt="ROOT-NET: Rooted Network Pentester"></a>
+<a href="#root-ad"><img src="/assets/certs/root-ad.svg" width="320" height="320" alt="ROOT-AD: Rooted Active Directory Pentester"></a>
+<a href="#root-cloud"><img src="/assets/certs/root-cloud.svg" width="320" height="320" alt="ROOT-CLOUD: Rooted Cloud Pentester"></a>
+<a href="#root-mobile"><img src="/assets/certs/root-mobile.svg" width="320" height="320" alt="ROOT-MOBILE: Rooted Mobile Pentester"></a>
+<a href="#root-device"><img src="/assets/certs/root-device.svg" width="320" height="320" alt="ROOT-DEVICE: Rooted Device Pentester"></a>
+<a href="#root-client"><img src="/assets/certs/root-client.svg" width="320" height="320" alt="ROOT-CLIENT: Rooted Desktop App Pentester"></a>
+<a href="#root-ai"><img src="/assets/certs/root-ai.svg" width="320" height="320" alt="ROOT-AI: Rooted AI Pentester"></a>
+<a href="#root-red"><img src="/assets/certs/root-red.svg" width="320" height="320" alt="ROOT-RED: Rooted Red Teamer"></a>
+    </div>
+  </section>
+
+  <section class="every">
+    <h2>What every exam includes</h2>
+    <ul>
+      <li><b>Hands-on tasks only</b>You break into targets. There are no multiple-choice questions.</li>
+      <li><b>New targets</b>Exam targets are private and never appear in the lessons.</li>
+      <li><b>No hints</b>The hint lamp stays off, and the clock keeps running.</li>
+      <li><b>A client report</b>You write up what you found, the risk and the fix.</li>
+    </ul>
+  </section>
+
+  <section class="certs" aria-label="The nine exams">
+    <article class="cert" id="root-web">
+      <img class="badge" src="/assets/certs/root-web.svg" width="320" height="320" alt="ROOT-WEB badge" loading="lazy">
+      <div class="cert-main">
+        <div class="cert-top"><h3>Rooted Web &amp; API Pentester</h3><span class="tag">Coming soon</span></div>
+        <p class="sum">Break a modern web app and the APIs behind it, then explain how to fix them.</p>
+        <dl class="facts">
+          <div><dt>Exam time</dt><dd>24 hours<small>plus 24 hours for the report</small></dd></div>
+          <div><dt>Study time</dt><dd>About 250 hours<small>330 labs at 45 minutes each</small></dd></div>
+          <div><dt>Modules to complete</dt><dd>40 modules<small>Web Application Security and API Security</small></dd></div>
+        </dl>
+        <h4 class="syl-h">Syllabus</h4>
+        <ul class="syl"><li>Mapping a web app and its APIs</li><li>Breaking logins, sessions, JWT and OAuth</li><li>Access control: IDOR, BOLA and hidden functions</li><li>Injection: SQL, XSS, SSRF, XXE and templates</li><li>GraphQL, gRPC, WebSockets and webhooks</li><li>Business logic flaws and race conditions</li></ul>
+        
+        <details><summary><span class="show">Show all 40 modules</span><span class="hide">Hide modules</span></summary><div class="modbox"><h4>Web Application Security<span>23 modules, 205 labs</span></h4><ul class="mods"><li title="Recon and fingerprinting">Recon and fingerprinting</li><li title="Authentication attacks">Authentication attacks</li><li title="Session management">Session management</li><li title="JWT, OAuth and SSO attacks">JWT, OAuth and SSO attacks</li><li title="Access control and IDOR">Access control and IDOR</li><li title="SQL and NoSQL injection">SQL and NoSQL injection</li><li title="Cross-site scripting (XSS)">Cross-site scripting</li><li title="CSRF and clickjacking">CSRF and clickjacking</li><li title="SSRF">SSRF</li><li title="XXE and XML attacks">XXE and XML attacks</li><li title="File upload and path traversal">File upload and path traversal</li><li title="Command injection and deserialization">Injection and deserialization</li><li title="Server-side template injection">Server-side template injection</li><li title="Business logic flaws">Business logic flaws</li><li title="Cache poisoning, request smuggling and CORS">Smuggling, caching and CORS</li><li title="Open redirect, host header and parameter pollution">Redirects and host headers</li><li title="DOM XSS, client-side attacks and prototype pollution">DOM and client-side attacks</li><li title="Race conditions and web cache deception">Race conditions</li><li title="WebSockets, HTML5 and modern browser features">WebSockets and HTML5</li><li title="CMS and framework testing (WordPress, Laravel, Spring, Node)">CMS and framework testing</li><li title="Security misconfiguration and subdomain takeover">Misconfiguration and takeover</li><li title="Secure code review for web apps (SAST workflow)">Secure code review</li><li title="WAF bypass, Burp mastery and reporting">WAF bypass and reporting</li></ul><h4>API Security<span>17 modules, 125 labs</span></h4><ul class="mods"><li title="API recon and documentation">API recon and documentation</li><li title="REST testing methodology">REST testing methodology</li><li title="Broken object level authorisation">Object level authorisation</li><li title="Broken authentication and token flaws">Authentication and token flaws</li><li title="Mass assignment and excessive data exposure">Mass assignment and exposure</li><li title="Rate limiting and resource abuse">Rate limits and resources</li><li title="GraphQL attacks">GraphQL attacks</li><li title="SOAP/XML and gRPC">SOAP/XML and gRPC</li><li title="API injection and SSRF">API injection and SSRF</li><li title="Broken function level authorisation (BFLA)">Function level authorisation</li><li title="JWT, OAuth 2.0 and OIDC attacks">JWT, OAuth and OIDC</li><li title="Security misconfiguration, CORS and API gateways">Misconfiguration and gateways</li><li title="Improper inventory management and shadow APIs">Inventory and shadow APIs</li><li title="Unrestricted access to sensitive business flows">Business flow abuse</li><li title="Unsafe consumption of third-party APIs">Third-party API risks</li><li title="WebSockets, webhooks and event-driven APIs">WebSockets and webhooks</li><li title="API reporting and automation">API reporting and automation</li></ul></div></details>
+      </div>
+    </article>
+    <article class="cert" id="root-net">
+      <img class="badge" src="/assets/certs/root-net.svg" width="320" height="320" alt="ROOT-NET badge" loading="lazy">
+      <div class="cert-main">
+        <div class="cert-top"><h3>Rooted Network Pentester</h3><span class="tag">Coming soon</span></div>
+        <p class="sum">Start from an IP range, find a way in and work up to full control of the hosts.</p>
+        <dl class="facts">
+          <div><dt>Exam time</dt><dd>24 hours<small>plus 24 hours for the report</small></dd></div>
+          <div><dt>Study time</dt><dd>About 170 hours<small>226 labs at 45 minutes each</small></dd></div>
+          <div><dt>Modules to complete</dt><dd>31 modules<small>Network Security and Privilege Escalation</small></dd></div>
+        </dl>
+        <h4 class="syl-h">Syllabus</h4>
+        <ul class="syl"><li>Host discovery, scanning and enumeration</li><li>Attacking SMB, DNS, mail and databases</li><li>Password attacks and known exploits</li><li>ARP spoofing and traffic interception</li><li>Pivoting, tunnelling and firewall evasion</li><li>Linux and Windows privilege escalation</li></ul>
+        
+        <details><summary><span class="show">Show all 31 modules</span><span class="hide">Hide modules</span></summary><div class="modbox"><h4>Network Security<span>17 modules, 128 labs</span></h4><ul class="mods"><li title="Host discovery and port scanning">Discovery and port scanning</li><li title="Service enumeration">Service enumeration</li><li title="SMB and NetBIOS">SMB and NetBIOS</li><li title="SNMP, SMTP, FTP and NFS">SNMP, SMTP, FTP and NFS</li><li title="DNS attacks and zone transfer">DNS attacks and zone transfer</li><li title="Vulnerability scanning and triage">Vulnerability scanning</li><li title="Password attacks and cracking">Password attacks and cracking</li><li title="Exploitation with Metasploit">Exploitation with Metasploit</li><li title="MITM, ARP spoofing and sniffing">MITM and ARP spoofing</li><li title="Pivoting and tunnelling">Pivoting and tunnelling</li><li title="VPN, VLAN and firewall testing">VPN, VLAN and firewall testing</li><li title="IPv6 and routing protocol attacks (OSPF, BGP, HSRP)">IPv6 and routing attacks</li><li title="Database and mail service testing (MSSQL, MySQL, Postgres, Exchange)">Database and mail testing</li><li title="IDS/IPS evasion and firewall bypass">IDS and firewall evasion</li><li title="Remote services attacks (RDP, WinRM, SSH, VNC)">Remote services attacks</li><li title="Post-exploitation and credential hunting on hosts">Post-exploitation</li><li title="Network pentest reporting">Network pentest reporting</li></ul><h4>Privilege Escalation<span>14 modules, 98 labs</span></h4><ul class="mods"><li title="Enumeration methodology">Enumeration methodology</li><li title="Linux: SUID and capabilities">Linux: SUID and capabilities</li><li title="Linux: sudo, cron and PATH abuse">Linux: sudo, cron and PATH</li><li title="Linux: kernel and service flaws">Linux: kernel and services</li><li title="Linux: containers and NFS">Linux: containers and NFS</li><li title="Windows: services and unquoted paths">Windows: services</li><li title="Windows: tokens and potato attacks">Windows: tokens</li><li title="Windows: registry, DLL and scheduled tasks">Windows: registry and DLLs</li><li title="Windows: credentials and UAC bypass">Windows: credentials and UAC</li><li title="Linux: library hijacking, wildcards and environment abuse">Linux: library hijacking</li><li title="Windows: kernel and driver abuse (BYOVD), named pipes">Windows: kernel and drivers</li><li title="Windows: AD-joined local escalation paths">Windows: domain-joined paths</li><li title="macOS privilege escalation basics">macOS privilege escalation</li><li title="Automation tools and reporting">Automation tools and reporting</li></ul></div></details>
+      </div>
+    </article>
+    <article class="cert" id="root-ad">
+      <img class="badge" src="/assets/certs/root-ad.svg" width="320" height="320" alt="ROOT-AD badge" loading="lazy">
+      <div class="cert-main">
+        <div class="cert-top"><h3>Rooted Active Directory Pentester</h3><span class="tag">Coming soon</span></div>
+        <p class="sum">Begin as an ordinary domain user and take over the whole company domain.</p>
+        <dl class="facts">
+          <div><dt>Exam time</dt><dd>24 hours<small>plus 24 hours for the report</small></dd></div>
+          <div><dt>Study time</dt><dd>About 100 hours<small>130 labs at 45 minutes each</small></dd></div>
+          <div><dt>Modules to complete</dt><dd>18 modules<small>Active Directory</small></dd></div>
+        </dl>
+        <h4 class="syl-h">Syllabus</h4>
+        <ul class="syl"><li>Enumeration with BloodHound and LDAP</li><li>Password spraying and Kerberoasting</li><li>NTLM relay and credential dumping</li><li>ACL, delegation and AD CS abuse</li><li>Lateral movement and domain takeover</li><li>Hybrid identity, persistence and detection</li></ul>
+        
+        <details><summary><span class="show">Show all 18 modules</span><span class="hide">Hide modules</span></summary><div class="modbox"><h4>Active Directory<span>18 modules, 130 labs</span></h4><ul class="mods"><li title="AD fundamentals">AD fundamentals</li><li title="Enumeration (BloodHound, LDAP)">Enumeration</li><li title="Password spraying and roasting">Password spraying and roasting</li><li title="Kerberoasting and AS-REP roasting">Kerberoasting and AS-REP</li><li title="NTLM relay and poisoning">NTLM relay and poisoning</li><li title="Credential dumping">Credential dumping</li><li title="Lateral movement">Lateral movement</li><li title="ACL abuse">ACL abuse</li><li title="Delegation attacks">Delegation attacks</li><li title="AD CS abuse (ESC1-ESC8)">AD CS abuse</li><li title="GPO and trust abuse">GPO and trust abuse</li><li title="Domain dominance (DCSync, Golden/Silver tickets)">Domain dominance</li><li title="Persistence">Persistence</li><li title="Hybrid identity attacks (Entra Connect, PHS, PTA)">Hybrid identity attacks</li><li title="MSSQL, Exchange and SCCM abuse">MSSQL, Exchange and SCCM abuse</li><li title="Shadow credentials, LAPS, gMSA and local admin paths">Shadow credentials and LAPS</li><li title="AD pentest reporting and remediation guidance">AD reporting and remediation</li><li title="Defence and detection">Defence and detection</li></ul></div></details>
+      </div>
+    </article>
+    <article class="cert" id="root-cloud">
+      <img class="badge" src="/assets/certs/root-cloud.svg" width="320" height="320" alt="ROOT-CLOUD badge" loading="lazy">
+      <div class="cert-main">
+        <div class="cert-top"><h3>Rooted Cloud Pentester</h3><span class="tag">Coming soon</span></div>
+        <p class="sum">Turn one leaked key into control of cloud accounts, containers and clusters.</p>
+        <dl class="facts">
+          <div><dt>Exam time</dt><dd>24 hours<small>plus 24 hours for the report</small></dd></div>
+          <div><dt>Study time</dt><dd>About 150 hours<small>202 labs at 45 minutes each</small></dd></div>
+          <div><dt>Modules to complete</dt><dd>29 modules<small>Cloud Security and Containers &amp; Kubernetes</small></dd></div>
+        </dl>
+        <h4 class="syl-h">Syllabus</h4>
+        <ul class="syl"><li>IAM enumeration in AWS, Azure and GCP</li><li>Storage, secrets and metadata attacks</li><li>Cloud privilege escalation</li><li>Container escapes and image security</li><li>Kubernetes RBAC, pods and secrets</li><li>Logging, persistence and hardening</li></ul>
+        
+        <details><summary><span class="show">Show all 29 modules</span><span class="hide">Hide modules</span></summary><div class="modbox"><h4>Cloud Security<span>17 modules, 125 labs</span></h4><ul class="mods"><li title="Cloud fundamentals and shared responsibility">Cloud fundamentals</li><li title="AWS IAM and enumeration">AWS IAM and enumeration</li><li title="AWS S3 and storage">AWS S3 and storage</li><li title="AWS compute, Lambda and metadata service">AWS compute and Lambda</li><li title="AWS privilege escalation">AWS privilege escalation</li><li title="Azure and Entra ID enumeration">Azure and Entra ID enumeration</li><li title="Azure RBAC and privilege escalation">Azure RBAC and escalation</li><li title="Azure storage, Key Vault and apps">Azure storage and Key Vault</li><li title="GCP IAM and enumeration">GCP IAM and enumeration</li><li title="GCP privilege escalation and storage">GCP escalation and storage</li><li title="Multi-cloud IaC and CI/CD secrets">IaC and CI/CD secrets</li><li title="Cloud security tooling (Prowler, ScoutSuite, Pacu, CloudFox)">Cloud security tooling</li><li title="Cloud networking and managed Kubernetes (EKS, AKS, GKE)">Cloud networks and Kubernetes</li><li title="Microsoft 365 and Azure DevOps attacks">Microsoft 365 attacks</li><li title="Cloud logging, detection evasion and persistence">Cloud logging and persistence</li><li title="Cloud incident response and forensics">Cloud incident response</li><li title="Cloud pentest reporting and hardening">Cloud reporting and hardening</li></ul><h4>Containers &amp; Kubernetes<span>12 modules, 77 labs</span></h4><ul class="mods"><li title="Container fundamentals">Container fundamentals</li><li title="Docker escapes and misconfigurations">Docker escapes</li><li title="Image and registry security">Image and registry security</li><li title="Kubernetes architecture and enumeration">Kubernetes enumeration</li><li title="RBAC abuse">RBAC abuse</li><li title="Pod and secrets attacks">Pod and secrets attacks</li><li title="Cluster network and node escape">Network and node escape</li><li title="Supply chain and CI/CD">Supply chain and CI/CD</li><li title="Admission control and policy (OPA, Kyverno)">Admission control and policy</li><li title="Runtime security and detection (Falco)">Runtime security and detection</li><li title="Secrets management and managed cluster hardening">Secrets and cluster hardening</li><li title="Hardening and reporting">Hardening and reporting</li></ul></div></details>
+      </div>
+    </article>
+    <article class="cert" id="root-mobile">
+      <img class="badge" src="/assets/certs/root-mobile.svg" width="320" height="320" alt="ROOT-MOBILE badge" loading="lazy">
+      <div class="cert-main">
+        <div class="cert-top"><h3>Rooted Mobile Pentester</h3><span class="tag">Coming soon</span></div>
+        <p class="sum">Take apart Android and iOS apps, on the device and on the wire.</p>
+        <dl class="facts">
+          <div><dt>Exam time</dt><dd>24 hours<small>plus 24 hours for the report</small></dd></div>
+          <div><dt>Study time</dt><dd>About 120 hours<small>163 labs at 45 minutes each</small></dd></div>
+          <div><dt>Modules to complete</dt><dd>25 modules<small>Android Security and iOS Security</small></dd></div>
+        </dl>
+        <h4 class="syl-h">Syllabus</h4>
+        <ul class="syl"><li>Reversing APK and IPA files</li><li>Insecure storage and keychain flaws</li><li>SSL pinning bypass</li><li>Runtime hooking with Frida</li><li>Root, jailbreak and tamper checks</li><li>WebViews, deep links and app components</li></ul>
+        
+        <details><summary><span class="show">Show all 25 modules</span><span class="hide">Hide modules</span></summary><div class="modbox"><h4>Android Security<span>14 modules, 98 labs</span></h4><ul class="mods"><li title="Android fundamentals and architecture">Android architecture</li><li title="Lab setup, ADB and Frida">Lab setup, ADB and Frida</li><li title="APK reverse engineering">APK reverse engineering</li><li title="Static analysis">Static analysis</li><li title="Insecure storage and data">Insecure storage and data</li><li title="Network traffic and SSL pinning bypass">SSL pinning bypass</li><li title="Component attacks (activities, providers)">Component attacks</li><li title="Dynamic instrumentation">Dynamic instrumentation</li><li title="Root detection and anti-tamper bypass">Root and tamper detection</li><li title="WebViews, deep links and intents">WebViews and deep links</li><li title="Cryptography misuse and biometric authentication flaws">Crypto and biometric flaws</li><li title="Mobile API and backend testing">Mobile API and backend testing</li><li title="Android malware analysis basics">Android malware analysis</li><li title="Reporting with MASVS">Reporting with MASVS</li></ul><h4>iOS Security<span>11 modules, 65 labs</span></h4><ul class="mods"><li title="iOS fundamentals">iOS fundamentals</li><li title="Setup and jailbreak concepts">Setup and jailbreak concepts</li><li title="IPA analysis">IPA analysis</li><li title="Insecure storage and keychain">Insecure storage and keychain</li><li title="Network and pinning bypass">Network and pinning bypass</li><li title="Runtime manipulation (Frida, objection)">Runtime manipulation</li><li title="URL schemes and IPC">URL schemes and IPC</li><li title="Data protection and cryptography on iOS">iOS data protection</li><li title="Binary protections and jailbreak detection bypass">Jailbreak detection bypass</li><li title="WebViews, extensions and iOS malware basics">WebViews and extensions</li><li title="Reporting with MASVS">Reporting with MASVS</li></ul></div></details>
+      </div>
+    </article>
+    <article class="cert" id="root-device">
+      <img class="badge" src="/assets/certs/root-device.svg" width="320" height="320" alt="ROOT-DEVICE badge" loading="lazy">
+      <div class="cert-main">
+        <div class="cert-top"><h3>Rooted Device Pentester</h3><span class="tag">Coming soon</span></div>
+        <p class="sum">Go from a sealed gadget to its firmware, its radio and the network behind it.</p>
+        <dl class="facts">
+          <div><dt>Exam time</dt><dd>24 hours<small>plus 24 hours for the report</small></dd></div>
+          <div><dt>Study time</dt><dd>About 140 hours<small>183 labs at 45 minutes each</small></dd></div>
+          <div><dt>Modules to complete</dt><dd>31 modules<small>IoT, Firmware and Wireless</small></dd></div>
+        </dl>
+        <h4 class="syl-h">Syllabus</h4>
+        <ul class="syl"><li>Hardware recon: UART, JTAG and SPI</li><li>Unpacking and emulating firmware</li><li>Hardcoded secrets and backdoors</li><li>MQTT, CoAP and industrial protocols</li><li>Wi-Fi attacks and rogue access points</li><li>Bluetooth, RFID and sub-GHz radio</li></ul>
+        
+        <details><summary><span class="show">Show all 31 modules</span><span class="hide">Hide modules</span></summary><div class="modbox"><h4>IoT<span>11 modules, 65 labs</span></h4><ul class="mods"><li title="IoT architecture and attack surface">IoT attack surface</li><li title="Hardware recon (UART, JTAG, SPI concepts)">Hardware recon</li><li title="Network and protocol analysis (MQTT, CoAP, Zigbee)">Network and protocol analysis</li><li title="Web and mobile companion apps">Web and mobile companion apps</li><li title="Firmware extraction intro">Firmware extraction intro</li><li title="Default credentials and insecure services">Default credentials</li><li title="BLE and radio basics">BLE and radio basics</li><li title="Cloud and smart-home IoT backends">IoT cloud backends</li><li title="OT and ICS protocols (Modbus, DNP3, S7)">OT and ICS protocols</li><li title="OWASP IoT Top 10 and secure design">OWASP IoT Top 10</li><li title="Reporting">Reporting</li></ul><h4>Firmware<span>10 modules, 59 labs</span></h4><ul class="mods"><li title="Firmware formats and extraction">Firmware extraction</li><li title="Binwalk and filesystem unpacking">Filesystem unpacking</li><li title="Static analysis of firmware">Static analysis of firmware</li><li title="Emulation (QEMU, Firmadyne)">Emulation</li><li title="Hardcoded secrets and backdoors">Secrets and backdoors</li><li title="Bootloader and update mechanisms">Bootloaders and updates</li><li title="Binary vulnerabilities in firmware">Firmware vulnerabilities</li><li title="Secure boot, signing and update verification">Secure boot and signing</li><li title="Embedded Linux and RTOS analysis">Embedded Linux and RTOS</li><li title="Reporting">Reporting</li></ul><h4>Wireless<span>10 modules, 59 labs</span></h4><ul class="mods"><li title="Wireless fundamentals (802.11)">Wireless fundamentals</li><li title="Monitor mode and capture">Monitor mode and capture</li><li title="WEP, WPA and WPA2 attacks">WEP, WPA and WPA2 attacks</li><li title="WPA3 and enterprise (EAP)">WPA3 and enterprise</li><li title="Rogue AP and evil twin">Rogue AP and evil twin</li><li title="Bluetooth and BLE">Bluetooth and BLE</li><li title="RFID, NFC and SDR basics">RFID, NFC and SDR basics</li><li title="Zigbee, LoRa and sub-GHz radio">Zigbee, LoRa and sub-GHz radio</li><li title="Wireless pentest methodology and WIDS">Wireless methodology and WIDS</li><li title="Reporting and defence">Reporting and defence</li></ul></div></details>
+      </div>
+    </article>
+    <article class="cert" id="root-client">
+      <img class="badge" src="/assets/certs/root-client.svg" width="320" height="320" alt="ROOT-CLIENT badge" loading="lazy">
+      <div class="cert-main">
+        <div class="cert-top"><h3>Rooted Desktop App Pentester</h3><span class="tag">Coming soon</span></div>
+        <p class="sum">Break desktop software, then break out of locked-down desktops and kiosks.</p>
+        <dl class="facts">
+          <div><dt>Exam time</dt><dd>12 hours<small>plus 24 hours for the report</small></dd></div>
+          <div><dt>Study time</dt><dd>About 70 hours<small>96 labs at 45 minutes each</small></dd></div>
+          <div><dt>Modules to complete</dt><dd>17 modules<small>Thick Client and Thin Client / VDI</small></dd></div>
+        </dl>
+        <h4 class="syl-h">Syllabus</h4>
+        <ul class="syl"><li>Intercepting traffic that is not HTTP</li><li>Decompiling .NET and Java apps</li><li>Secrets in files, registry and memory</li><li>DLL hijacking and injection</li><li>Electron apps and update mechanisms</li><li>Kiosk, Citrix and RDP breakouts</li></ul>
+        
+        <details><summary><span class="show">Show all 17 modules</span><span class="hide">Hide modules</span></summary><div class="modbox"><h4>Thick Client<span>10 modules, 59 labs</span></h4><ul class="mods"><li title="Architecture and recon">Architecture and recon</li><li title="Traffic interception (non-HTTP)">Traffic interception</li><li title="Decompiling .NET and Java binaries">Decompiling .NET and Java</li><li title="Local storage and registry">Local storage and registry</li><li title="DLL hijacking and injection">DLL hijacking and injection</li><li title="Memory analysis and credentials">Memory and credentials</li><li title="Database and thick-client API abuse">Database and API abuse</li><li title="Electron and cross-platform clients">Electron clients</li><li title="Cryptography, licensing and update mechanisms">Licensing and updates</li><li title="Reporting">Reporting</li></ul><h4>Thin Client / VDI<span>7 modules, 37 labs</span></h4><ul class="mods"><li title="VDI, Citrix and RDP fundamentals">VDI, Citrix and RDP</li><li title="Kiosk breakout">Kiosk breakout</li><li title="Published-app escape">Published-app escape</li><li title="Restricted-environment privilege escalation">Restricted escalation</li><li title="Citrix and RDS gateway attacks">Citrix and RDS gateway attacks</li><li title="Hardening: AppLocker, GPO and kiosk lockdown">Kiosk and AppLocker hardening</li><li title="Reporting and hardening">Reporting and hardening</li></ul></div></details>
+      </div>
+    </article>
+    <article class="cert" id="root-ai">
+      <img class="badge" src="/assets/certs/root-ai.svg" width="320" height="320" alt="ROOT-AI badge" loading="lazy">
+      <div class="cert-main">
+        <div class="cert-top"><h3>Rooted AI Pentester</h3><span class="tag">Coming soon</span></div>
+        <p class="sum">Attack chatbots, agents and the tools and data they are trusted with.</p>
+        <dl class="facts">
+          <div><dt>Exam time</dt><dd>12 hours<small>plus 24 hours for the report</small></dd></div>
+          <div><dt>Study time</dt><dd>About 60 hours<small>80 labs at 45 minutes each</small></dd></div>
+          <div><dt>Modules to complete</dt><dd>12 modules<small>AI / LLM Security</small></dd></div>
+        </dl>
+        <h4 class="syl-h">Syllabus</h4>
+        <ul class="syl"><li>Prompt injection and jailbreaks</li><li>Output handling and RAG attacks</li><li>Tool, MCP and agent abuse</li><li>Data poisoning and model extraction</li><li>Plugins, vector stores and supply chain</li><li>Testing guardrails and defences</li></ul>
+        
+        <details><summary><span class="show">Show all 12 modules</span><span class="hide">Hide modules</span></summary><div class="modbox"><h4>AI / LLM Security<span>12 modules, 80 labs</span></h4><ul class="mods"><li title="LLM and agent fundamentals">LLM and agent fundamentals</li><li title="Prompt injection">Prompt injection</li><li title="Jailbreaking and guardrail bypass">Jailbreaks and guardrails</li><li title="Insecure output handling and RAG attacks">Output handling and RAG</li><li title="MCP and tool-permission abuse">MCP and tool-permission abuse</li><li title="Agent privilege escalation">Agent privilege escalation</li><li title="Model and data attacks (poisoning, extraction)">Model and data attacks</li><li title="OWASP LLM Top 10 mapping and threat modelling">OWASP LLM Top 10</li><li title="Excessive agency and sensitive information disclosure">Agency and data disclosure</li><li title="AI supply chain, plugins and vector database attacks">AI supply chain and plugins</li><li title="AI red teaming methodology and governance (NIST AI RMF)">AI red teaming</li><li title="Defences, evaluation and reporting">Defences and evaluation</li></ul></div></details>
+      </div>
+    </article>
+    <article class="cert" id="root-red">
+      <img class="badge" src="/assets/certs/root-red.svg" width="320" height="320" alt="ROOT-RED badge" loading="lazy">
+      <div class="cert-main">
+        <div class="cert-top"><h3>Rooted Red Teamer</h3><span class="tag">Coming soon</span></div>
+        <p class="sum">Run a full operation against a defended company and reach the goal unseen.</p>
+        <dl class="facts">
+          <div><dt>Exam time</dt><dd>48 hours<small>plus 48 hours for the report</small></dd></div>
+          <div><dt>Study time</dt><dd>About 80 hours<small>108 labs at 45 minutes each</small></dd></div>
+          <div><dt>Modules to complete</dt><dd>16 modules<small>Red Teaming</small></dd></div>
+        </dl>
+        <h4 class="syl-h">Syllabus</h4>
+        <ul class="syl"><li>Planning, OPSEC and rules of engagement</li><li>Initial access and C2 infrastructure</li><li>Evasion, persistence and credentials</li><li>Lateral movement and domain takeover</li><li>Cloud and identity attacks</li><li>Exfiltration, reporting and purple teaming</li></ul>
+        <p class="pre">Pass <a href="#root-net">ROOT-NET</a> and <a href="#root-ad">ROOT-AD</a> first.</p>
+        <details><summary><span class="show">Show all 16 modules</span><span class="hide">Hide modules</span></summary><div class="modbox"><h4>Red Teaming<span>16 modules, 108 labs</span></h4><ul class="mods"><li title="Red team planning and OPSEC">Red team planning and OPSEC</li><li title="Threat emulation and TTPs">Threat emulation and TTPs</li><li title="Initial access">Initial access</li><li title="Payload delivery and phishing (conceptual)">Payload delivery and phishing</li><li title="C2 fundamentals and infrastructure">C2 infrastructure</li><li title="Evasion concepts (AV and EDR)">Evasion concepts</li><li title="Persistence">Persistence</li><li title="Credential access">Credential access</li><li title="Lateral movement and pivoting">Lateral movement and pivoting</li><li title="Domain takeover">Domain takeover</li><li title="Exfiltration and objectives">Exfiltration and objectives</li><li title="Rules of engagement, legal and deconfliction">Rules of engagement</li><li title="Social engineering and physical intrusion">Social and physical intrusion</li><li title="Cloud and identity red teaming">Cloud and identity red teaming</li><li title="Adversary emulation with Atomic Red Team and CALDERA">Adversary emulation</li><li title="Reporting and purple teaming">Reporting and purple teaming</li></ul></div></details>
+      </div>
+    </article>
+  </section>
+
+  <section class="end" id="notify">
+    <div>
+      <h2>Good to know</h2>
+      <p class="small">These exams are planned, so times and modules may change before they open. Prices and dates will be announced later. New to security? Finish the Foundations track first.</p>
+      <p class="small">They are Shell School's own exams. No outside body accredits them, and they don't promise a job. All targets are fictional. Use what you learn only on systems you are allowed to test.</p>
+    </div>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/shellschool"
+        method="post"
+        target="popupwindow"
+        onsubmit="window.open('https://buttondown.com/shellschool', 'popupwindow')"
+        class="subscribe-form"
+      >
+        <label for="bd-email" class="subscribe-label">Join the newsletter and we'll email you when the first exam opens</label>
+        <div class="subscribe-row">
+          <input type="email" name="email" id="bd-email" placeholder="you@example.com" required>
+          <input type="hidden" value="1" name="embed">
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </div>
+      </form>
+  </section>
+  </main>
+
+  <footer>
+    <div class="brand"><span class="glyph" style="font-size:14px;">&gt;_</span> Shell<span class="school">School</span></div>
+    <div class="links">
+      <a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a>
+      <a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a>
+      <a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a>
+      <a href="mailto:hello@shellschool.net">hello@shellschool.net</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/certifications/">Certifications</a>
+      <a href="/certificate-policy.html">Certificate policy</a>
+    </div>
+    <div class="copyright">&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</div>
+  </footer>
+</div>
+
+<script>
+document.getElementById('themeToggle').addEventListener('click', function(){
+  var r = document.documentElement, n = (r.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', n); try{ localStorage.setItem('ss-theme', n); }catch(e){}
+});
+</script>
+</body>
+</html>
