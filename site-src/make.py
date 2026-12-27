@@ -95,9 +95,7 @@ def page(k):
     for a in ('name="description"','property="og:description"','name="twitter:description"'): h=re.sub(rf'(<meta {a} content=")[^"]*',lambda m:m[1]+desc,h)
     for a in ('property="og:title"','name="twitter:title"'): h=re.sub(rf'(<meta {a} content=")[^"]*',lambda m:m[1]+N+' | Shell School',h)
     h=re.sub(r'(<link rel="canonical" href=")[^"]*',r'\1'+u,h); h=re.sub(r'(<meta property="og:url" content=")[^"]*',r'\1'+u,h)
-    def li(i,m):
-        d=m.get('d',''); d=d[d.index('(')+1:d.rindex(')')] if '(' in d and d.endswith(')') else ''
-        return f'<li id="m{i+1}"><span>{i+1:02d}</span><div><b>{e(m["n"])}</b>'+(f'<p>{e(d)}</p>' if d else '')+f'</div><small>{m["labs"]} labs</small></li>\n'
+    def li(i,m): return f'<li id="m{i+1}"'+(f' title="{e(m["d"])}"' if m.get('d') and m['d']!=m['n'] else '')+f'><img src="/assets/badges/{k}/{i+1:02d}.svg" width="160" height="148" alt="" loading="lazy"><b>{e(m["n"])}</b><small>{m["labs"]} labs</small></li>\n'
     x=next((a for a,b in EX if k in b.split()),None); xs=''
     if x:
         b=re.search(rf'id="{x}">.*?<h3>(.*?)</h3>.*?<p class="sum">(.*?)</p>',c,re.S); other=[T(z)['name'] for z in next(b2 for a,b2 in EX if a==x).split() if z!=k]
@@ -120,7 +118,7 @@ def page(k):
   </section>
   <section class="sub">
     <div class="sub-h"><h2>What you will learn</h2><p>{len(M)} modules, in this order</p></div>
-    <ol class="subs">
+    <ol class="bwall">
 {"".join(li(i,m) for i,m in enumerate(M))}    </ol>
   </section>
 {xs}  <section class="more">

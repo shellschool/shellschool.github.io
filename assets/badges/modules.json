@@ -210,7 +210,9 @@
 "short": "Data",
 "color": "#C792FF",
 "skills": "grep, sed, awk, jq and regular expressions on real log data.",
-"labs": 12
+"labs": 16,
+"tasks": 206,
+"id": "27-text"
 },
 "28": {
 "name": "Active Directory basics",
