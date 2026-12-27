@@ -76,7 +76,9 @@
 "short": "TCP and UDP",
 "color": "#FF9A4D",
 "skills": "Ports, connections and the three-way handshake.",
-"labs": 10
+"labs": 14,
+"tasks": 170,
+"id": "09-tcp-udp"
 },
 "10": {
 "name": "DNS, DHCP, NAT and routing",

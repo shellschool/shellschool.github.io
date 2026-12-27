@@ -74,7 +74,7 @@
     <div class="hero-t">
       <h1>Learn hacking in your browser.</h1>
       <div>
-        <p class="lede">You get simulated Linux and Windows computers and real problems to solve. <b>Foundations is open: 190 labs.</b> Start from your very first command.</p>
+        <p class="lede">You get simulated Linux and Windows computers and real problems to solve. <b>Foundations is open: 204 labs.</b> Start from your very first command.</p>
         <div class="cta-row"><a class="btn btn-primary" id="heroGo" href="/foundations/">Start learning free</a></div>
         <ul class="note" id="heroNote"><li>No install</li><li>No card</li><li>No experience needed</li></ul>
       </div>
@@ -88,7 +88,7 @@
         </div>
       </div>
       <ul class="grid" id="grid">
-<li data-k="foundations" data-j="start" class="live"><a href="/foundations/"><img src="/assets/stickers/foundations.svg" width="320" height="320" alt=""><b>Foundations</b><small><span id="fLabs">190</span> labs open</small></a></li>
+<li data-k="foundations" data-j="start" class="live"><a href="/foundations/"><img src="/assets/stickers/foundations.svg" width="320" height="320" alt=""><b>Foundations</b><small><span id="fLabs">204</span> labs open</small></a></li>
 <li data-k="web" data-j="break"><a href="/tracks/web/"><img src="/assets/stickers/web.svg" width="320" height="320" alt=""><b>Web Application Security</b><small>23 modules</small></a></li>
 <li data-k="api" data-j="break"><a href="/tracks/api/"><img src="/assets/stickers/api.svg" width="320" height="320" alt=""><b>API Security</b><small>17 modules</small></a></li>
 <li data-k="network" data-j="break"><a href="/tracks/network/"><img src="/assets/stickers/network.svg" width="320" height="320" alt=""><b>Network Security</b><small>17 modules</small></a></li>
@@ -259,7 +259,7 @@
     if(!sum) return; var go = document.getElementById('heroGo'); go.textContent = 'Continue learning'; go.href = /^[\w-]+\/[\w-]+$/.test(S.last || '') ? '/foundations/#/m/' + S.last : '/foundations/';
     document.getElementById('heroNote').innerHTML = '<li>' + (full ? full + ' of ' + labs + ' labs complete' : 'You have started. Finish your first lab next') + '</li>';
   }
-  fetch('/assets/modules.json?v=17').then(function(r){ return r.json(); }).then(function(j){ data = j; progress(); draw(); }).catch(function(){});
+  fetch('/assets/modules.json?v=18').then(function(r){ return r.json(); }).then(function(j){ data = j; progress(); draw(); }).catch(function(){});
   addEventListener('pageshow', function(e){ if(e.persisted && data) progress(); }); addEventListener('storage', function(e){ if(e.key === LK && data) progress(); });
   var old = location.hash.slice(1); if(/^t-[a-z0-9]+$/.test(old) && wall.querySelector('[data-k="' + old.slice(2) + '"]')) location.replace('/tracks/' + old.slice(2) + '/'); else if(old === 'foundations') location.replace('/foundations/');
 })();
