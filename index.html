@@ -380,6 +380,8 @@
   .inside .on-light,html[data-theme="light"] .inside .on-dark{display:none;} html[data-theme="light"] .inside .on-light{display:block;}
   .inside figcaption{padding:18px 20px 20px;font-size:14.5px;line-height:1.5;color:var(--ink-muted);} .inside b{display:block;font-family:var(--display);font-size:18px;line-height:1.3;color:var(--ink);margin-bottom:4px;}
   @media (max-width:980px){ .inside-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .inside .wide{order:-1;} .inside figure>div{height:min(272px,calc((100vw - 68px)*.4));} } @media (max-width:560px){ .inside{padding:44px 0 12px;} .inside-grid{grid-template-columns:minmax(0,1fr);gap:16px;} .inside figure>div{height:min(272px,calc((100vw - 34px)*.8));} .inside .wide{grid-column:auto;order:0;} .inside .wide>div{height:auto;} .inside .wide img{height:auto;} }
+  .step small,.zones p{text-wrap:pretty;} @media (max-width:480px){ .filter-tabs{display:grid;grid-template-columns:repeat(4,auto);} .filter-tab{padding-left:8px !important;padding-right:8px !important;font-size:12.5px !important;} }
+  .zones{padding:56px 0 24px;} .zones .steps{grid-template-columns:repeat(3,minmax(0,1fr));} @media (max-width:760px){ .zones .steps{grid-template-columns:minmax(0,1fr);} .zones .step{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:14px;} .zones .step img{grid-row:1/4;} }
   .certs-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;border-top:1px solid var(--border);padding:56px 0 24px;} .certs-band p{color:var(--ink-muted);margin:-8px 0 22px;max-width:44ch;} .badges{display:flex;} .badges img{width:24%;height:auto;margin-right:-5%;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));} .badges img:nth-child(odd){transform:rotate(-5deg);} .badges img:nth-child(even){transform:rotate(4deg) translateY(8px);}
   @media (max-width:980px){ .steps{grid-template-columns:repeat(2,minmax(0,1fr));} .certs-band{grid-template-columns:minmax(0,1fr);gap:26px;} }
   @media (max-width:760px){ .facts{grid-template-columns:1fr 1fr;} .facts div{padding:16px 14px;} .facts div:nth-child(3){padding-left:0;} .facts div:nth-child(3){border-left:0;} .facts div:nth-child(n+3){border-top:1px solid var(--border);} .facts dt{font-size:19px;} .first{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px;} }
@@ -459,7 +461,7 @@
   <dl class="facts">
     <div><dt><b id="fLabs">62</b> labs</dt><dd>open right now</dd></div>
     <div><dt><b>0</b> installs</dt><dd>everything runs in your browser</dd></div>
-    <div><dt><b>25</b> tracks</dt><dd>planned, from basics to red teaming</dd></div>
+    <div><dt><b>28</b> tracks</dt><dd>planned, from basics to red teaming</dd></div>
     <div><dt><b>Free</b> to start</dt><dd>every Foundations lab, no card</dd></div>
   </dl>
 
@@ -485,21 +487,31 @@
     </div>
   </section>
 
+  <section class="zones" aria-labelledby="znH">
+    <div class="inside-head"><h2 id="znH">Three practice zones are coming</h2><p>Learn it by doing it, not by reading about it.</p></div>
+    <ul class="steps" id="zones">
+      <li><button type="button" class="step" data-t="tools"><img src="/assets/tracks/tools.svg" width="76" height="76" alt="" loading="lazy"><b>Security Tools</b><small>Learn a tool completely, like Burp Suite, Nmap or Splunk, in a simulation that works like the original.</small><em>50 modules, see the list</em></button></li>
+      <li><button type="button" class="step" data-t="cves"><img src="/assets/tracks/cves.svg" width="76" height="76" alt="" loading="lazy"><b>Real-World CVEs</b><small>Replay the famous holes year by year. Attack a safe copy, spot the traces, then fix it and prove it.</small><em>12 modules, see the list</em></button></li>
+      <li><button type="button" class="step" data-t="field"><img src="/assets/tracks/field.svg" width="76" height="76" alt="" loading="lazy"><b>Field Simulator</b><small>Rack a server, flash a phone, pull firmware off a chip. The work you normally need a real room for.</small><em>36 modules, see the list</em></button></li>
+    </ul>
+  </section>
+
   <section id="tracks">
     <div class="section-head reveal">
-      <h2>25 tracks, 349 modules, one catalog</h2>
-      <p>Every security domain, broken down module by module. Core tracks form the main offensive-security path; specialist tracks go deep on a single area.</p>
+      <h2>28 tracks, 447 modules, one catalog</h2>
+      <p>Every security domain, broken down module by module. Core tracks are the main path, practice zones let you do the real work, and specialist tracks go deep on one area.</p>
     </div>
 
     <div class="catalog-controls reveal">
       <div class="filter-tabs" role="tablist" aria-label="Filter tracks">
         <button class="filter-tab active" data-filter="all" type="button">All tracks</button>
         <button class="filter-tab" data-filter="core" type="button">Core</button>
+        <button class="filter-tab" data-filter="practice" type="button">Practice</button>
         <button class="filter-tab" data-filter="optional" type="button">Specialist</button>
       </div>
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="moduleSearch" placeholder="Search 349 modules (e.g. Kerberoasting, SSRF, JWT)...">
+        <input type="text" id="moduleSearch" placeholder="Search 447 modules (e.g. Burp Suite, NemesIIS, UART)...">
       </div>
     </div>
 
@@ -623,8 +635,8 @@
   }
   function choose(b){ goal = b.dataset.g; tabs.forEach(function(x){ x.setAttribute('aria-selected', String(x === b)); x.tabIndex = x === b ? 0 : -1; }); drawPath(); }
   tabs.forEach(function(b, i){ b.addEventListener('click', function(){ choose(b); }); b.addEventListener('keydown', function(e){ var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if(n){ var t = tabs[(i + n + tabs.length) % tabs.length]; t.focus(); choose(t); } }); });
-  path.addEventListener('click', function(e){ var b = e.target.closest('.step'); if(!b) return; if(b.dataset.t === 'foundations'){ location.href = '/foundations/'; return; }
-    var it = catalogRoot.querySelector('.catalog-item[data-key="' + b.dataset.t + '"]'); if(!it) return; it.classList.add('open'); it.querySelector('.catalog-head').setAttribute('aria-expanded', 'true'); it.scrollIntoView({ block: 'start' }); it.querySelector('.catalog-head').focus({ preventScroll: true }); });
+  [path, document.getElementById('zones')].forEach(function(box){ box.addEventListener('click', function(e){ var b = e.target.closest('.step'); if(!b) return; if(b.dataset.t === 'foundations'){ location.href = '/foundations/'; return; }
+    var it = catalogRoot.querySelector('.catalog-item[data-key="' + b.dataset.t + '"]'); if(!it) return; it.classList.add('open'); it.querySelector('.catalog-head').setAttribute('aria-expanded', 'true'); it.scrollIntoView({ block: 'start' }); it.querySelector('.catalog-head').focus({ preventScroll: true }); }); });
 
   // ---- Numbers, and a way back for people who have already started ----
   function welcome(){
@@ -670,7 +682,7 @@
     return esc(text.slice(0,idx)) + '<mark>' + esc(text.slice(idx,idx+q.length)) + '</mark>' + esc(text.slice(idx+q.length));
   }
 
-  fetch('/assets/modules.json?v=9').then(function(r){ return r.json(); }).then(function(json){
+  fetch('/assets/modules.json?v=10').then(function(r){ return r.json(); }).then(function(json){
     data = json;
     render(); drawPath(); welcome();
   }).catch(function(){
@@ -688,13 +700,16 @@
   function render(){
     var order = Object.keys(data);
     var core = order.filter(function(k){ return data[k].tier === 'core'; });
+    var practice = order.filter(function(k){ return data[k].tier === 'practice'; });
     var optional = order.filter(function(k){ return data[k].tier === 'optional'; });
 
     var html = '';
     html += '<div class="tier-label"><span>Core path</span><div class="line"></div></div>';
     core.forEach(function(key, i){ html += renderItem(key, data[key], i+1); });
+    html += '<div class="tier-label"><span>Practice zones</span><div class="line"></div></div>';
+    practice.forEach(function(key, i){ html += renderItem(key, data[key], core.length + i + 1); });
     html += '<div class="tier-label"><span>Specialist tracks</span><div class="line"></div></div>';
-    optional.forEach(function(key, i){ html += renderItem(key, data[key], core.length + i + 1); });
+    optional.forEach(function(key, i){ html += renderItem(key, data[key], core.length + practice.length + i + 1); });
 
     catalogRoot.innerHTML = html;
 
