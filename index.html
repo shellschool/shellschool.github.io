@@ -223,13 +223,15 @@
   .catalog-item:hover{border-color:var(--brand-green);}
   .catalog-item.no-match{display:none;}
   .catalog-head{
-    width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) 88px 66px 16px;align-items:center;column-gap:16px;
+    width:100%;display:grid;grid-template-columns:24px 52px minmax(0,1fr) 88px 66px 16px;align-items:center;column-gap:16px;
     height:78px;padding:0 22px;background:transparent;border:none;cursor:pointer;
     text-align:left;color:var(--ink);font-family:var(--body);
   }
   .catalog-index{
     font-family:var(--mono);font-size:13px;color:var(--brand-blue);
   }
+  .catalog-logo{display:block;width:52px;height:52px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));transition:transform .2s var(--ease);}
+  .catalog-head:hover .catalog-logo{transform:rotate(-5deg) scale(1.08);}
   .catalog-titles{min-width:0;}
   .catalog-titles h4{font-family:var(--display);font-size:16.5px;line-height:1.3;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .catalog-titles p{color:var(--ink-muted);font-size:13.5px;line-height:1.4;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -325,9 +327,10 @@
   }
   @media (max-width:560px){
     .how-grid,.optional-grid{grid-template-columns:1fr;}
-    .catalog-head{grid-template-columns:minmax(0,1fr) 58px 16px;height:auto;padding:15px 16px;column-gap:12px;}
+    .catalog-head{grid-template-columns:44px minmax(0,1fr) 58px 16px;height:auto;padding:15px 14px;column-gap:12px;}
+    .catalog-logo{width:44px;height:44px;}
     .catalog-count,.catalog-index{display:none;}
-    .catalog-titles p{white-space:normal;}
+    .catalog-titles h4,.catalog-titles p{white-space:normal;}
     .subscribe-row{flex-direction:column;}
   }
   @media (max-width:480px){
@@ -599,6 +602,7 @@
     return '<div class="catalog-item" data-tier="' + track.tier + '" data-track="' + esc(track.name.toLowerCase()) + '">' +
       '<button class="catalog-head" aria-expanded="false">' +
         '<span class="catalog-index">' + num + '</span>' +
+        '<img class="catalog-logo" src="/assets/tracks/' + esc(key.replace('shellschool-', '')) + '.svg" width="52" height="52" alt="">' +
         '<div class="catalog-titles"><h4>' + esc(track.name) + '</h4><p>' + esc(track.description) + '</p></div>' +
         '<span class="catalog-count">' + track.modules.length + ' modules</span>' +
         ring(all.sum, all.full, all.n) +
