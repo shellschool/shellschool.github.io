@@ -17,6 +17,14 @@ function finish(me) {
   const n = note(), name = h('input', { id: 'name', value: me.name === 'Learner' ? '' : me.name, maxLength: 60, required: true, autocomplete: 'name' }), [, agree] = agreeBox(), b = h('button.btn.pri', { type: 'submit' }, 'Finish');
   narrow(h('h1', {}, 'One last step'), h('p.sub', {}, 'Tell us what to call you.'), n, h('form', { onsubmit: (e) => { e.preventDefault(); work(b, async () => { const d = await post('agree', { agree: true, name: name.value }); d.error ? say(n, words(d)) : go(wanted() || to('/account/')); }); } }, field('Name', name), agree, b), h('p.alt', {}, h('button.link', { type: 'button', onclick: out }, 'Log out')));
 }
+// What a member of staff can open, or the one step that is still missing.
+function staff(me) {
+  if (!me.may.includes('users.see')) return null; const T = [['users', 'Users', 'Search accounts, block, give paid access, delete.'], ['roles', 'Roles', 'What each role may do.'], ['log.see', 'Log', 'Every change made by staff.']];
+  const start = () => { location.hash = '#settings'; setTimeout(() => { const b = document.getElementById('two-on'); b?.scrollIntoView({ block: 'center' }); b?.click(); }, 60); };
+  return h('section.staff', { ariaLabel: `${me.role_name} tools` }, h('div', {}, h('h2', {}, `${me.role_name} tools`), h('p.sub', {}, me.two_step ? 'Manage the people on Shell School.' : 'These are locked. Turn on two-step login to open them. It takes about a minute and needs an authenticator app on your phone.')),
+    me.two_step ? null : button('Turn on two-step login', start, '.pri'),
+    h('div.staff-t', {}, T.filter(([k]) => k !== 'log.see' || me.may.includes(k)).map(([k, t, d]) => { const x = [h('b', {}, t), h('small', {}, d)]; return me.two_step ? h('a', { href: to('/admin/') + '#' + k.split('.')[0] }, ...x) : h('span', {}, ...x); })));
+}
 async function account(me, flash) {
   if (!me.agreed) return finish(me);
   if (me.blocked) { const n = note(); return narrow(h('h1', {}, 'This account is paused'), h('p.sub', {}, me.blocked_why ? `The reason: ${me.blocked_why}` : 'You cannot open labs or save progress with it.'), h('p.sub', {}, 'If you think this is a mistake, write to hello@shellschool.net.'), n, h('div.row', {}, button('Download my data', () => download(n)), h('button.btn', { onclick: out }, 'Log out'))); }
@@ -24,7 +32,7 @@ async function account(me, flash) {
   const again = async (t) => { const m = await get('me'); if (m.step !== 'in') return go(to('/login/')); account(m.me, t); };
   const tabs = h('nav.tabs.big', { ariaLabel: 'Profile' }, [['', 'Progress'], ['settings', 'Settings']].map(([k, t]) => { const a = h('a', { href: '#' + k }, t); a.dataset.k = k; return a; }));
   const draw = () => { const set = location.hash === '#settings'; for (const a of tabs.children) a.dataset.k === (set ? 'settings' : '') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); body.replaceChildren(...(set ? [settings(me, n, again)] : [matrix(local.data, cmds), certs, calendar(local.data)].filter(Boolean))); };
-  show(top({ title: `Hi, ${me.name}`, name: me.name, avatar: me.avatar, role: me.role === 'learner' ? 'Learner' : me.role_name, sub: [me.email, h('span.dim', { className: s.ok ? 'dim ok' : 'dim no' }, s.ok ? 'Saved to your account' : 'Not saved yet. Reload to try again.')], d: local.data, mods, cmds, buttons: [me.may.includes('users.see') && h('a.btn', { href: to('/admin/') }, 'Manage users'), button('Log out', out)] }), n, tabs, body);
+  show(top({ title: `Hi, ${me.name}`, name: me.name, avatar: me.avatar, role: me.role === 'learner' ? 'Learner' : me.role_name, sub: [me.email, h('span.dim', { className: s.ok ? 'dim ok' : 'dim no' }, s.ok ? 'Saved to your account' : 'Not saved yet. Reload to try again.')], d: local.data, mods, cmds, buttons: [me.two_step && me.may.includes('users.see') && h('a.btn', { href: to('/admin/') }, 'Manage users'), button('Log out', out)] }), n, staff(me), tabs, body);
   onhashchange = () => { say(n, ''); draw(); }; draw(); if (flash) { say(n, flash, true); n.scrollIntoView({ block: 'center' }); }
 }
 (async () => {
