@@ -1,5 +1,9 @@
 // node accounts-src/build.mjs  (needs esbuild and qrcode-generator)
 import { build } from 'esbuild'; import { mkdirSync, writeFileSync, cpSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { readFileSync } from 'node:fs';
+import { DOMAINS } from './web.js';
+{ // every track and every module of Foundations belongs to exactly one domain of the skill web
+  const P = JSON.parse(readFileSync(new URL('../assets/modules.json', import.meta.url))), want = [...Object.keys(P).filter((k) => P[k].modules && k !== 'shellschool-foundations').map((k) => k.replace('shellschool-', '')), ...P['shellschool-foundations'].modules.map((m) => m.url.split('/m/')[1].slice(0, 2))], have = DOMAINS.flatMap((x) => [...x.t, ...x.f]);
+  const bad = [...want.filter((k) => have.filter((y) => y === k).length !== 1), ...have.filter((k) => !want.includes(k))]; if (bad.length) { console.error('STOP: give these exactly one domain in accounts-src/web.js:', bad.join(', ')); process.exit(1); } }
 const S = new URL('.', import.meta.url).pathname, R = S + '../', A = R + 'assets/accounts/'; mkdirSync(A, { recursive: true });
 const r = await build({ entryPoints: [S + 'app.js', S + 'sync.js'], outdir: A, bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2022', chunkNames: 'lib-[hash]', metafile: true });
 for (const f of ['account.css', 'theme.js']) cpSync(S + f, A + f);

@@ -1,4 +1,4 @@
-// The parts of the profile that come from the saved progress: the panel on top, the command matrix, the days and the progress file.
+// The parts of the profile that come from the saved progress: the panel on top, the days and the progress file.
 import { local, forget } from './sync.js';
 const APP = '/tracks/foundations/', DAY = 864e5, key = (t) => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const s1 = (n, one, many = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
@@ -18,12 +18,6 @@ export function top({ title, name, avatar, role, sub, d, mods, cmds, buttons }) 
   return h('section.me', { ariaLabel: 'Your profile' }, cv, pass(name, avatar, role?.toLowerCase()), h('div.me-t', {}, h('h1', {}, title), h('p.sub', {}, sub),
     h('dl', {}, num(all, 'Labs complete', `of ${of} open`), num(mods.filter((m) => m.full === m.of).length, 'Badges earned', `of ${mods.length} open`), num(tasks, 'Tasks solved', `on ${s1(by.size, 'day')}`), num(used, 'Commands used', list.length ? `of ${list.length}` : '')),
     h('div.row', {}, h('a.btn.pri', { href: next(d, mods) }, all || d.last ? 'Continue learning' : 'Start learning'), buttons)));
-}
-// every command of the Linux terminal as a tile that lights up when it has been used
-export function matrix(d, cmds) {
-  if (!cmds.length) return null; const lv = (n) => !n ? 0 : n < 3 ? 1 : n < 10 ? 2 : 3, list = cmds.flatMap(([, L]) => L), used = list.filter(([c]) => d.cmds?.[c]).length;
-  return h('section', {}, h('div.top', {}, h('div', {}, h('h2', {}, 'Your command matrix'), h('p.sub', {}, `${used} of ${list.length} Linux commands used. A tile lights up when you run its command in a lab. Press one to read about it.`)), h('p.key', { ariaHidden: 'true' }, h('i.l0'), 'Not yet', h('i.l1'), 'Used', h('i.l2'), '3 times', h('i.l3'), '10 times')),
-    h('div.mx', {}, cmds.map(([cat, L]) => h('div', {}, h('b', {}, cat, h('small', {}, `${L.filter(([c]) => d.cmds?.[c]).length} of ${L.length}`)), h('p', {}, L.map(([c, t]) => { const n = d.cmds?.[c] ?? 0; return h('a', { className: 'l' + lv(n), href: `${APP}#/commands/${encodeURIComponent(c)}`, title: `${t}. ${n ? `You used it ${s1(n, 'time')}.` : 'Not used yet.'}` }, c); }))))));
 }
 export function calendar(d) {
   const by = days(d), W = 26, now = new Date(); now.setHours(12, 0, 0, 0); const start = now.getTime() - ((now.getDay() + 6) % 7 + (W - 1) * 7) * DAY, cells = []; let run = 0, best = 0;
