@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-THPSJ7RM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wireless | Shell School</title>
@@ -35,7 +28,7 @@
   })();
 </script>
 <link rel="stylesheet" href="/assets/pages.css?v=4f0ba811">
-<link rel="stylesheet" href="/assets/foot.css?v=97110180">
+<link rel="stylesheet" href="/assets/foot.css?v=de71209c">
 </head><body>
 <div class="bg-grid"></div>
 
@@ -114,7 +107,7 @@
 
 </div>
 <footer class="ft">
-  <canvas data-rain aria-hidden="true"></canvas>
+  <canvas data-lines aria-hidden="true"></canvas>
   <div class="ft-w">
     <div class="ft-b">
       <a class="ft-l" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a>
@@ -128,7 +121,7 @@
     <p class="ft-c"><span>&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</span><a href="mailto:hello@shellschool.net">hello@shellschool.net</a></p>
   </div>
 </footer>
-<script src="/assets/rain.js?v=e7c23cd3" defer></script>
+<script src="/assets/lines.js?v=b562b848" defer></script>
 
 <script>
 (function(){
@@ -144,7 +137,7 @@
 
 
   // ---- Signed in? Show the account button instead of Log in and Join ----
-  try{ if(localStorage.getItem('ss-auth')){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
+  try{ if(document.cookie.indexOf('ss-in=1') >= 0){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
   document.querySelector('.menu-theme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
   document.addEventListener('click', function(e){ var m = document.querySelector('.nav-menu[open]'); if(m && (!m.contains(e.target) || e.target.closest('.nav-menu a'))) m.open = false; });
 

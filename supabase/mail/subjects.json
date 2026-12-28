@@ -1,0 +1,11 @@
+{
+ "confirmation": "Confirm your email for Shell School",
+ "recovery": "Reset your Shell School password",
+ "email_change": "Confirm the new email for your Shell School account",
+ "password_changed": "Your Shell School password was changed",
+ "email_changed": "The email of your Shell School account was changed",
+ "mfa_on": "Two-step login is on for your Shell School account",
+ "mfa_off": "Two-step login is off for your Shell School account",
+ "new_module": "New module: Linux 101",
+ "platform_update": "What is new on Shell School"
+}

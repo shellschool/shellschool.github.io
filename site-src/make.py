@@ -16,8 +16,8 @@ S=base+css+'\n'.join(pl)+'\n'+tail
 hv=lambda s:hashlib.sha1(s.encode()).hexdigest()[:8]
 # shell/: the top bar, the footer, the falling characters and the search box, the same on every page
 sh=lambda f:rd(D+'shell/'+f); foot=sh('foot.html').strip(); footcss=sh('me.css')+sh('foot.css'); fjs=rd(D+'find.js').replace('find.css?v=0','find.css?v='+hv(sh('find.css')))
-for f,x in {'pages.css':S,'find.js':fjs,'find.css':sh('find.css'),'shell.css':sh('shell.css'),'foot.css':footcss,'shell.js':sh('shell.js'),'rain.js':sh('rain.js')}.items(): wr(H+'assets/'+f,x)
-CV,FV,QV=hv(S),hv(fjs),hv(footcss); RAIN=f'<script src="/assets/rain.js?v={hv(sh("rain.js"))}" defer></script>'
+for f,x in {'pages.css':S,'find.js':fjs,'find.css':sh('find.css'),'shell.css':sh('shell.css'),'foot.css':footcss,'shell.js':sh('shell.js'),'lines.js':sh('lines.js')}.items(): wr(H+'assets/'+f,x)
+CV,FV,QV=hv(S),hv(fjs),hv(footcss); RAIN=f'<script src="/assets/lines.js?v={hv(sh("lines.js"))}" defer></script>'
 head=o[:o.index('<style>')]; header=o[o.index('</style>')+8:o.index('</header>')+9]
 s=o[o.rindex('<script>'):]; s=s[:s.index('  // ---- Pick a goal ----')]; plain=s[:s.index('  // ---- Watch a lab')]
 tabs=re.search(r'      <div class="show-tabs".*?</div>\n',o,re.S)[0]; i=o.index('        <div class="player" id="player">'); player=o[i:o.index('        <img class="stick s1"')]
@@ -126,7 +126,7 @@ home=f'''
   </section>
 
   <section class="end">
-    <div><h2>Your first lab takes a few minutes</h2><p>Start without an account. Your progress is saved in your browser.</p><div class="cta-row"><a class="btn btn-primary" href="/tracks/foundations/">Start learning free</a><a class="btn btn-secondary" href="/signup/" data-out>Join free</a></div></div>
+    <div><h2>Your first lab takes a few minutes</h2><p>Join free with your email. Your progress is saved to your account, so you can go on from any device.</p><div class="cta-row"><a class="btn btn-primary" href="/tracks/foundations/">Start learning free</a><a class="btn btn-secondary" href="/signup/" data-out>Join free</a></div></div>
     {news}
   </section>
   </main>
@@ -205,5 +205,5 @@ for f in [H+x+'.html' for x in ('terms','privacy','disclaimer','certificate-poli
     x=rd(f); wr(f,put(put(put(x,'css',SH),'top',TOP),'foot',END))
 # the footer inside the Foundations app is the same file. It goes there when that repository is next door, or named in FND.
 FND=os.environ.get('FND',H+'../shellschool-foundations')+'/src/shell/'
-if os.path.isdir(FND): wr(FND+'foot.css',sh('foot.css')); wr(FND+'rain.js',sh('rain.js')); wr(FND+'foot.js','// Made by shellschool.github.io/site-src/make.py from shell/foot.html\nexport default '+json.dumps(foot.split('\n<script')[0])+';\n')
+if os.path.isdir(FND): wr(FND+'foot.css',sh('foot.css')); wr(FND+'lines.js',sh('lines.js')); wr(FND+'foot.js','// Made by shellschool.github.io/site-src/make.py from shell/foot.html\nexport default '+json.dumps(foot.split('\n<script')[0])+';\n')
 print(len(out),V,labs,CV,FV)

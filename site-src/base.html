@@ -1,13 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-THPSJ7RM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Shell School: Learn hacking in your browser.</title>
@@ -518,7 +511,7 @@
   <section>
     <div class="cta-band reveal">
       <h2>Your first lab takes a few minutes</h2>
-      <p>Start now without an account. New Foundations modules open one at a time.</p>
+      <p>All 32 Foundations modules are open, and they are free. All you need is an account.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="/tracks/foundations/">Start learning free</a>
         <a class="btn btn-secondary" href="/signup/" data-out>Join free</a>
@@ -557,7 +550,7 @@
 
 
   // ---- Signed in? Show the account button instead of Log in and Join ----
-  try{ if(localStorage.getItem('ss-auth')){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
+  try{ if(document.cookie.indexOf('ss-in=1') >= 0){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
   document.querySelector('.menu-theme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
   document.addEventListener('click', function(e){ var m = document.querySelector('.nav-menu[open]'); if(m && (!m.contains(e.target) || e.target.closest('.nav-menu a'))) m.open = false; });
 

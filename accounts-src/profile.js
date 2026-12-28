@@ -10,12 +10,12 @@ export const commands = () => fetch('/assets/commands.json').then((r) => r.json(
 export const next = (d, mods) => { const [m, l] = String(d.last ?? '').split('/'); return /^[\w-]+$/.test(m) && /^[\w-]+$/.test(l ?? '') ? `${APP}#/m/${m}/${l}` : mods.find((x) => x.full < x.of)?.url ?? APP; };
 
 // a conference badge with the name on it, the same as beside the login form
-const pass = (name) => h('div.pass', { ariaHidden: 'true' }, h('i.strap'), h('div.card', {}, h('span.hole'), h('b.ev', {}, 'Shell', h('i', {}, 'School')), h('img.face', { src: '/assets/stickers/foundations.svg', width: 320, height: 320, alt: '' }), h('strong', {}, name), h('span.rank', {}, h('i', {}, '#'), ' learner')));
-export function top({ title, name, sub, d, mods, cmds, buttons }) {
+const pass = (name, avatar = 'foundations', role = 'learner') => h('div.pass', { ariaHidden: 'true' }, h('i.strap'), h('div.card', {}, h('span.hole'), h('b.ev', {}, 'Shell', h('i', {}, 'School')), h('img.face', { src: `/assets/stickers/${/^[a-z0-9-]+$/.test(avatar) ? avatar : 'foundations'}.svg`, width: 320, height: 320, alt: '' }), h('strong', {}, name), h('span.rank', {}, h('i', {}, '#'), ` ${role}`)));
+export function top({ title, name, avatar, role, sub, d, mods, cmds, buttons }) {
   const all = mods.reduce((a, m) => a + m.full, 0), of = mods.reduce((a, m) => a + m.of, 0), list = cmds.flatMap(([, L]) => L), used = list.filter(([c]) => d.cmds?.[c]).length, by = days(d), tasks = [...by.values()].reduce((a, x) => a + x, 0);
-  const cv = h('canvas', { ariaHidden: 'true' }); queueMicrotask(() => globalThis.ssRain?.(cv)); addEventListener('load', () => globalThis.ssRain?.(cv), { once: true });
+  const cv = h('canvas', { ariaHidden: 'true' }); queueMicrotask(() => globalThis.ssLines?.(cv)); addEventListener('load', () => globalThis.ssLines?.(cv), { once: true });
   const num = (v, t, s) => h('div', {}, h('dt', {}, t), h('dd', {}, v.toLocaleString('en-US')), h('small', {}, s));
-  return h('section.me', { ariaLabel: 'Your profile' }, cv, pass(name), h('div.me-t', {}, h('h1', {}, title), h('p.sub', {}, sub),
+  return h('section.me', { ariaLabel: 'Your profile' }, cv, pass(name, avatar, role?.toLowerCase()), h('div.me-t', {}, h('h1', {}, title), h('p.sub', {}, sub),
     h('dl', {}, num(all, 'Labs complete', `of ${of} open`), num(mods.filter((m) => m.full === m.of).length, 'Badges earned', `of ${mods.length} open`), num(tasks, 'Tasks solved', `on ${s1(by.size, 'day')}`), num(used, 'Commands used', list.length ? `of ${list.length}` : '')),
     h('div.row', {}, h('a.btn.pri', { href: next(d, mods) }, all || d.last ? 'Continue learning' : 'Start learning'), buttons)));
 }

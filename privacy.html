@@ -1,17 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-THPSJ7RM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy | Shell School</title>
-<meta name="description" content="How Shell School handles data: no accounts, no server-side database at launch, privacy-friendly analytics, optional email list.">
+<meta name="description" content="How Shell School handles data: what we store for your account, who helps us run it, which cookies we use, and how to delete everything.">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
@@ -20,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("ss-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"))}catch(e){}</script>
 <!--css--><link rel="stylesheet" href="/assets/shell.css?v=0dca7e12">
-<link rel="stylesheet" href="/assets/foot.css?v=97110180"><!--/css-->
+<link rel="stylesheet" href="/assets/foot.css?v=de71209c"><!--/css-->
 <link rel="stylesheet" href="/legal.css?v=3">
 </head>
 <body>
@@ -59,16 +52,23 @@
   <main class="doc">
     <nav class="rules" aria-label="Rules"><a href="/terms.html">Terms</a><a href="/privacy.html" aria-current="page">Privacy</a><a href="/disclaimer.html">Disclaimer</a><a href="/certificate-policy.html">Certificate policy</a></nav>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 25 December 2026</p>
+    <p class="updated">Last updated: 28 December 2026</p>
 
-    <p>This policy explains what data Shell School ("we", "us") collects when you use <strong>shellschool.net</strong> and related spaces (GitHub, YouTube, Discord, our email list), and how we handle it. We've tried to design the Platform to collect as little personal data as possible.</p>
+    <p>This policy explains what data Shell School ("we", "us") collects when you use <strong>shellschool.net</strong> and related spaces (GitHub, YouTube, Discord, our email list), and how we handle it. We collect as little as we can.</p>
 
-    <h2>1. No accounts, no server-side database</h2>
-    <p>Shell School does not require you to create an account to use any lab. At launch there is no server-side database at all. Your lab progress, XP, ranks, and settings are stored <strong>locally in your own browser</strong> (via localStorage), and you can export or import that progress yourself as a file. We never see or receive this data.</p>
-
-    <h2>2. Analytics</h2>
-    <p>We use a privacy-friendly, cookie-less analytics tool (such as Plausible or GoatCounter) to understand aggregate traffic: page views, referrers, country-level location, and device type. This data is anonymised and aggregated; it does not build individual visitor profiles, is not used for advertising, and is not shared with ad networks.</p>
-
+    <h2>1. Your account</h2>
+    <p>You need a free account to open the labs. Module lists, the command reference and all other pages work without one. For your account we store:</p>
+    <ul>
+      <li><strong>Your email address</strong>, to log you in and to send codes and security notices.</li>
+      <li><strong>Your password as a hash.</strong> Nobody, including us, can read it. When you choose one, we compare the first five characters of a fingerprint of it with the list of leaked passwords at haveibeenpwned.com. The password itself is never sent there.</li>
+      <li><strong>The name and sticker</strong> you choose for your badge.</li>
+      <li><strong>Your progress:</strong> which lessons, tasks and quizzes you finished, and which commands you used.</li>
+      <li><strong>Your logins:</strong> for each device the type of browser, the country, the time and the IP address, so that you can see and end your sessions and so that we can stop attacks.</li>
+      <li><strong>If you use Google or GitHub to log in:</strong> your email address, name and account number there. We do not get your password or anything else from that account.</li>
+    </ul>
+    <p>We keep this until you delete your account. Accounts whose email was never confirmed are deleted after seven days. A record of actions by our staff stays, with the email address hidden.</p>
+    <h2>2. Visitor statistics</h2>
+    <p>Cloudflare, which delivers the site, counts page views for us without cookies and without following you across websites. We see totals, such as pages, countries and types of browser, never single visitors.</p>
     <h2>3. Email list</h2>
     <p>If you choose to subscribe to our newsletter, we collect your email address via our email list provider (such as Buttondown or Substack) solely to send you Shell School updates. You can unsubscribe at any time using the link in any email. We don't sell, rent, or share your email address with third parties.</p>
 
@@ -78,20 +78,31 @@
     <h2>5. Certificates</h2>
     <p>If you request a completion certificate, we ask for the name you'd like printed on it, and create a random certificate ID. The name, module, number of labs and tasks, and issue date are stored so that anyone with the ID can confirm the certificate at shellschool.net/verify. Your email address is never shown there. See the <a href="/certificate-policy.html">Certificate Policy</a> for detail, including how to request removal.</p>
 
-    <h2>6. Hosting &amp; infrastructure</h2>
-    <p>The Platform is hosted on GitHub Pages and served through Cloudflare. Both providers may log standard technical access data (such as IP address and user agent) as part of operating their infrastructure, under their own respective privacy policies. This is outside our control and not data we separately collect or access.</p>
-
-    <h2>7. Cookies</h2>
-    <p>We do not use third-party advertising or cross-site tracking cookies. Any cookie set by the analytics tool, if applicable, is limited to what's needed for aggregate, anonymised traffic counting.</p>
-
+    <h2>6. Who works for us</h2>
+    <p>These companies process data for us, each only for its own part:</p>
+    <ul>
+      <li><strong>Supabase</strong> keeps accounts, progress and certificates in a database in Mumbai, India.</li>
+      <li><strong>Cloudflare</strong> delivers the site worldwide and runs our login server.</li>
+      <li><strong>Resend</strong> sends our emails from Tokyo, Japan. It sees your address and the text of the email.</li>
+      <li><strong>GitHub</strong> hosts the pages of the site.</li>
+      <li><strong>Google Fonts</strong> delivers the lettering, so Google sees the IP address of your browser.</li>
+    </ul>
+    <h2>7. Cookies and browser storage</h2>
+    <p>We only use cookies that the login needs, and no advertising or tracking cookies. That is why there is no cookie banner.</p>
+    <ul>
+      <li><strong>__Host-ss</strong> keeps you logged in. It is encrypted, no script can read it, and it ends when you close the browser or after 30 days if you choose to stay logged in.</li>
+      <li><strong>__Host-ss-way</strong> exists for up to ten minutes while you log in with Google or GitHub.</li>
+      <li><strong>ss-in</strong> only says that you are logged in, so the page can show the right buttons.</li>
+    </ul>
+    <p>Your browser also keeps a copy of your progress, and your choice of dark or light. Logging out removes the progress from that browser once it is saved in your account.</p>
     <h2>8. Children</h2>
-    <p>The Platform is intended for people old enough to consent to use of an online educational service in their own jurisdiction (generally 16 or older, or as required by local law). We do not knowingly collect personal data from anyone below that age.</p>
+    <p>You must be 18 or older to have an account. We do not knowingly keep data of anyone younger, and we delete such an account when we learn about it.</p>
 
     <h2>9. Your rights</h2>
-    <p>Because we hold minimal personal data, generally limited to an email address (if you opted into the newsletter) or a name (if you hold a certificate), you can ask us to delete what we hold about you at any time by emailing <a href="mailto:hello@shellschool.net">hello@shellschool.net</a>.</p>
+    <p>In your profile, under Settings, you can see and change your data, download all of it, and delete your account at any time. Deleting removes your progress and certificates too, and cannot be undone. Copies in backups disappear on their own after a short time. For anything else, write to <a href="mailto:hello@shellschool.net">hello@shellschool.net</a>.</p>
 
     <h2>10. International processing</h2>
-    <p>The Platform runs on infrastructure provided by GitHub (United States) and Cloudflare (global content delivery network). By using the Platform you understand your traffic may be processed in these locations.</p>
+    <p>The companies above work in several countries, among them India, Japan and the United States. By using the site you understand that your data is processed there.</p>
 
     <h2>11. Changes to this policy</h2>
     <p>We may update this policy as the Platform evolves. Continued use after an update means you accept the revised policy.</p>
@@ -101,7 +112,7 @@
   </main>
 </div>
 <!--foot--><footer class="ft">
-  <canvas data-rain aria-hidden="true"></canvas>
+  <canvas data-lines aria-hidden="true"></canvas>
   <div class="ft-w">
     <div class="ft-b">
       <a class="ft-l" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a>
@@ -115,8 +126,8 @@
     <p class="ft-c"><span>&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</span><a href="mailto:hello@shellschool.net">hello@shellschool.net</a></p>
   </div>
 </footer>
-<script src="/assets/rain.js?v=e7c23cd3" defer></script>
-<script src="/assets/shell.js?v=70ec112c" defer></script>
+<script src="/assets/lines.js?v=b562b848" defer></script>
+<script src="/assets/shell.js?v=81cf5b7d" defer></script>
 <script src="/assets/find.js?v=7a090c0e" defer></script><!--/foot-->
 </body>
 </html>
