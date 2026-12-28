@@ -16,7 +16,7 @@ const page = (id, title, gate, more = '') => `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'${gate ? ' https://challenges.cloudflare.com' : ''}; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self';${gate ? ' frame-src https://challenges.cloudflare.com;' : ''} base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin">
 <title>${title} | Shell School</title>
 <meta name="robots" content="noindex">${more}

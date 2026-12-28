@@ -74,3 +74,4 @@ select{font:16px var(--body);color:var(--ink);background:var(--raised);border:1p
 @media(max-width:480px){.scan{grid-template-columns:minmax(0,1fr)}.scan .qr{margin:0 auto}.li{flex-wrap:wrap}.codes{font-size:15px;padding:12px}}
 dialog .top{flex-wrap:nowrap}dialog .top .btn{flex:none}
 @media(max-width:480px){.social{grid-template-columns:1fr}}
+.robot:not(:empty){margin:0 0 16px}
