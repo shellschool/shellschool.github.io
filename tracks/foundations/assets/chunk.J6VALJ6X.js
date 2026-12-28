@@ -1,4 +1,4 @@
-import{a as O,b as c,c as I,e as N}from"./chunk.UVRHHL7N.js";import{b as D,c as L,f as j,x as A}from"./chunk.FWJP3NID.js";import{b as M}from"./chunk.JYSITELL.js";var P=`:root{--sea:#0f4c5c;--deep:#0b2f3a;--sand:#f7f3ea;--sun:#e9a23b;--ink:#17262b;--mut:#5b6d73;--line:#dcd6c8}
+import{a as O,b as c,c as I,e as N}from"./chunk.JJQHHPI3.js";import{b as D,c as L,f as j,x as A}from"./chunk.2CPA3PWX.js";import{b as M}from"./chunk.JYSITELL.js";var P=`:root{--sea:#0f4c5c;--deep:#0b2f3a;--sand:#f7f3ea;--sun:#e9a23b;--ink:#17262b;--mut:#5b6d73;--line:#dcd6c8}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
 a{color:var(--sea)}

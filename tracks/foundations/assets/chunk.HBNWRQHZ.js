@@ -1,4 +1,4 @@
-import{c as S}from"./chunk.HBWQU6BK.js";import{a as w,b as x,c as b}from"./chunk.FWJP3NID.js";import{b as v}from"./chunk.K36XF645.js";var A=n=>`#!/usr/bin/env python3
+import{c as S}from"./chunk.HBWQU6BK.js";import{a as w,b as x,c as b}from"./chunk.2CPA3PWX.js";import{b as v}from"./chunk.K36XF645.js";var A=n=>`#!/usr/bin/env python3
 # ${n}: starts the web application. Change settings.py, not this file.
 import settings
 from ${n} import create_app

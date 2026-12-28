@@ -1,4 +1,4 @@
-import{c as m,i as T,k as x,w}from"./chunk.FWJP3NID.js";import{a as u,d as g,i as b}from"./chunk.M2FWXG5W.js";var S=`
+import{c as m,i as T,k as x,w}from"./chunk.2CPA3PWX.js";import{a as u,d as g,i as b}from"./chunk.M2FWXG5W.js";var S=`
 Accept|q|The types that the client can use, best first. "q" is a rank from 0 to 1.
 Accept-Encoding|q|The kinds of compression that the client understands, such as gzip.
 Accept-Language|q|The languages that the person prefers.
