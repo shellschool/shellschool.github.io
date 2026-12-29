@@ -1,6 +1,6 @@
 // The skill web on the profile. The whole web is the complete plan of Shell School (assets/modules.json), so new modules never change its shape:
 // a dashed line shows how much of a domain is open today, and every finished lab spins thread towards it in the colour of the domain.
-// f = modules of Foundations by number, t = whole tracks. build.mjs stops when a track or a module of Foundations has no domain.
+// f = modules of Foundations by number, t = whole tracks. An open module of a track stands beside those of Foundations, the rest of its track is "Coming". build.mjs stops when a track or a module of Foundations has no domain.
 export const DOMAINS = [
   { n: 'Systems', title: 'Systems', c: '#34E27A', f: ['01', '02', '03', '04'], t: ['privesc'], s: 'Linux and Windows from the inside, up to full control of a computer.' },
   { n: 'Networks', title: 'Networks', c: '#2ED3B7', f: ['08', '09', '10', '11', '12', '13'], t: ['network', 'wireless'], s: 'How data travels, by cable and by radio, and how to test the way.' },
@@ -16,6 +16,7 @@ export const DOMAINS = [
   { n: 'Defence', title: 'Defence and risk', c: '#E6E04A', f: ['19', '23', '24', '29', '30', '31'], t: ['detection', 'dfir'], s: 'Planning for attacks, noticing them and answering them.' },
   { n: 'Tools', title: 'Tools and code', c: '#A6E84A', f: ['05', '06', '26', '27', '32'], t: ['tools'], s: 'The programs of the trade, and scripts that do the slow work for you.' },
 ];
+import { art } from './tracks.js';
 const RINGS = 10, R0 = 26, R1 = 234, NS = 'http://www.w3.org/2000/svg', no = (m) => (m.url ?? '').split('/m/')[1]?.slice(0, 2);
 const f = (x) => Math.round(x * 10) / 10, rad = (k) => R0 + (R1 - R0) * k / RINGS, far = (part) => RINGS * Math.sqrt(part), sum = (L, g) => L.reduce((a, x) => a + g(x), 0), num = (x) => x.toLocaleString('en-US'), at = (i, r) => { const a = (i / DOMAINS.length) * 2 * Math.PI - Math.PI / 2; return [Math.cos(a) * r, Math.sin(a) * r]; };
 const s = (t, a, ...k) => { const e = document.createElementNS(NS, t); for (const x in a) e.setAttribute(x, a[x]); e.append(...k); return e; };
@@ -28,15 +29,15 @@ const spider = () => s('g', { class: 'spider' }, s('g', { transform: 'scale(.7)'
   ...['sp-o', 'sp-l'].map((c) => s('g', { class: c }, ...[-1, 1].flatMap((d) => [[-9, -20, -17, -26, -7], [-4, -23, -8, -30, 6], [2, -23, 4, -29, 16], [8, -18, 14, -22, 24]].map(([y, x1, y1, x2, y2], n) => s('path', { class: `leg g${(n + (d > 0 ? 1 : 0)) % 2}`, d: `M${d * 11} ${y}L${-d * x1} ${y1}L${-d * x2} ${y2}` }))))),
   s('rect', { class: 'sp-o', x: -15, y: -14, width: 30, height: 27, rx: 9 }), s('rect', { class: 'sp-s', x: -15, y: -14, width: 30, height: 27, rx: 9 }), s('path', { class: 'sp-e', d: 'M-8 -5L-3 -0.5L-8 4M1 4.5H8' })));
 
-// d = the saved progress, mods = the open modules of Foundations with their progress, plan = assets/modules.json
+// d = the saved progress, mods = the open modules of all tracks with their progress, plan = assets/modules.json
 export function web(h, d, mods, plan) {
   if (!mods.length || !plan) return null; const F = plan['shellschool-foundations'].modules, labs = (m) => m.labs ?? m.p?.length ?? 0;
   const D = DOMAINS.map((x) => {
-    const L = x.f.map((k) => mods.find((m) => no(m) === k)).filter(Boolean), T = x.t.map((k) => ({ k, ...plan['shellschool-' + k] })).filter((t) => t.modules), open = sum(L, (m) => m.of), done = sum(L, (m) => m.full);
+    const L = [...x.f.map((k) => mods.find((m) => m.no === k)).filter(Boolean), ...x.t.flatMap((k) => mods.filter((m) => m.track === k))], T = x.t.map((k) => ({ k, ...plan['shellschool-' + k] })).filter((t) => t.modules), open = sum(L, (m) => m.of), done = sum(L, (m) => m.full);
     const all = sum(F.filter((m) => x.f.includes(no(m))), labs) + sum(T, (t) => sum(t.modules, labs)), v = sum(L, (m) => m.pct * m.of / 100);
     // the area of the thread, not its length, is the finished part of the plan
     return { ...x, L, T, open, done, all, far: v ? Math.max(.8, far(v / all)) : 0, edge: open ? far(open / all) : 0 }; });
-  const last = String(d.last ?? '').slice(0, 2), best = D.reduce((a, x) => x.done > a.done ? x : a, D[0]); let cur = D.findIndex((x) => x.f.includes(last)); if (cur < 0) cur = D.indexOf(best);
+  const last = String(d.last ?? '').split('/')[0], best = D.reduce((a, x) => x.done > a.done ? x : a, D[0]); let cur = D.findIndex((x) => x.L.some((m) => m.id === last)); if (cur < 0) cur = D.indexOf(best);
   const svg = s('svg', { viewBox: '-300 -300 600 600', 'aria-hidden': 'true' }), base = s('g', { class: 'w0' }), sp = spider(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // the web that is still to be spun
   D.forEach((x, i) => { base.append(s('path', { class: 'spoke', d: `M0 0L${pt(at(i, R1 + 14))}` })); for (let k = 1; k <= RINGS; k++) base.append(s('path', { class: k === RINGS ? 'edge' : '', d: thread(i, rad(k)) })); });
@@ -51,8 +52,8 @@ export function web(h, d, mods, plan) {
   function pick(i) {
     if (pos && i === cur) return; cur = i; const x = D[i], nx = x.L.find((m) => m.pct && m.full < m.of) ?? x.L.find((m) => m.full < m.of); tabs.forEach((t, k) => { t.ariaPressed = String(k === i); }); sides.forEach((g, k) => g.classList.toggle('on', k === i)); walk(i); side.style.setProperty('--c', x.c);
     side.replaceChildren(h('h3', {}, x.title), h('p.sub', {}, x.s), x.open ? h('p.dom-n', {}, h('b', {}, x.done), ` of ${x.open} open labs complete. ${num(x.all)} in the full plan.`) : h('p.dom-n', {}, h('b', {}, num(x.all)), ' labs in the plan. None is open yet.'),
-      h('ul', {}, x.L.map((m) => { const bar = h('i', {}); bar.style.width = m.pct + '%'; return h('li', {}, h('a', { href: m.url }, h('img', { src: `/assets/badges/${no(m)}.svg`, width: 40, height: 40, alt: '' }), h('span', {}, h('b', {}, m.n), h('span.bar', {}, bar)), h('small', {}, `${m.full} of ${m.of}`))); }),
-        x.T.map((t) => h('li.soon', {}, h('a', { href: `/tracks/${t.k}/` }, h('img', { src: `/assets/stickers/${t.k}.svg`, width: 40, height: 40, alt: '' }), h('span', {}, h('b', {}, t.name), h('small', {}, `${t.modules.length} modules`)), h('small', {}, 'Coming'))))),
+      h('ul', {}, x.L.map((m) => { const bar = h('i', {}); bar.style.width = m.pct + '%'; return h('li', {}, h('a', { href: m.url }, h('img', { src: art(m.no), width: 40, height: 40, alt: '' }), h('span', {}, h('b', {}, m.n), h('span.bar', {}, bar)), h('small', {}, `${m.full} of ${m.of}`))); }),
+        x.T.map((t) => ({ ...t, n: x.L.filter((m) => m.track === t.k).length })).filter((t) => t.n < t.modules.length).map((t) => h('li.soon', {}, h('a', { href: `/tracks/${t.k}/` }, h('img', { src: `/assets/stickers/${t.k}.svg`, width: 40, height: 40, alt: '' }), h('span', {}, h('b', {}, t.name), h('small', {}, `${t.modules.length - t.n} ${t.n ? 'more ' : ''}${t.modules.length - t.n === 1 ? 'module' : 'modules'}`)), h('small', {}, 'Coming'))))),
       nx ? h('a.btn.pri', { href: nx.url }, `${nx.pct ? 'Continue' : 'Start'} ${nx.n}`) : x.open ? h('p.dom-ok', {}, 'You finished everything that is open here.') : h('a.btn', { href: `/tracks/${x.T[0].k}/` }, `See the plan for ${x.T[0].name}`));
   }
   const total = sum(Object.values(plan), (t) => t.modules?.length ?? 0), box = h('div.skill', {}, h('div.net', { role: 'group', ariaLabel: 'Domains' }, svg, ...tabs), side); pick(cur);

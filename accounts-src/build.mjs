@@ -5,11 +5,12 @@ import { DOMAINS } from './web.js';
   const P = JSON.parse(readFileSync(new URL('../assets/modules.json', import.meta.url))), want = [...Object.keys(P).filter((k) => P[k].modules && k !== 'shellschool-foundations').map((k) => k.replace('shellschool-', '')), ...P['shellschool-foundations'].modules.map((m) => m.url.split('/m/')[1].slice(0, 2))], have = DOMAINS.flatMap((x) => [...x.t, ...x.f]);
   const bad = [...want.filter((k) => have.filter((y) => y === k).length !== 1), ...have.filter((k) => !want.includes(k))]; if (bad.length) { console.error('STOP: give these exactly one domain in accounts-src/web.js:', bad.join(', ')); process.exit(1); } }
 const S = new URL('.', import.meta.url).pathname, R = S + '../', A = R + 'assets/accounts/'; mkdirSync(A, { recursive: true });
-const r = await build({ entryPoints: [S + 'app.js', S + 'sync.js'], outdir: A, bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2022', chunkNames: 'lib-[hash]', metafile: true });
+const SAME = { absWorkingDir: new URL('..', import.meta.url).pathname.replace(/\/$/, ''), preserveSymlinks: true }; // the same names, wherever this folder is
+const r = await build({ ...SAME, entryPoints: [S + 'app.js', S + 'sync.js'], outdir: A, bundle: true, splitting: true, format: 'esm', minify: true, target: 'es2022', chunkNames: 'lib-[hash]', metafile: true });
 for (const f of ['account.css', 'theme.js']) cpSync(S + f, A + f);
 // The demo uses the same pages with a stand-in server, so its files are built apart and never include the real one.
 const swap = { name: 'swap', setup(b) { b.onResolve({ filter: /^\.\.?\/(sync|place|api)\.js$/ }, (a) => (a.importer.includes('/demo/') && a.path.startsWith('..') ? undefined : { path: S + 'demo/' + (a.path.includes('place') ? 'place' : a.path.includes('api') ? 'api' : 'backend') + '.js' })); } };
-await build({ stdin: { contents: "import './demo/demo.js'; import './app.js';", resolveDir: S }, outfile: R + 'assets/demo/demo.js', bundle: true, format: 'esm', minify: true, target: 'es2022', plugins: [swap] });
+await build({ ...SAME, stdin: { contents: "import './demo/demo.js'; import './app.js';", resolveDir: S }, outfile: R + 'assets/demo/demo.js', bundle: true, format: 'esm', minify: true, target: 'es2022', plugins: [swap] });
 const dv = createHash('sha1').update(readFileSync(R + 'assets/demo/demo.js')).update(readFileSync(A + 'account.css')).digest('hex').slice(0, 8);
 const v = createHash('sha1').update(readFileSync(A + 'app.js')).update(readFileSync(A + 'account.css')).digest('hex').slice(0, 8);
 // The board beside the login form: a conference badge that shows the name while it is typed, and a few stickers.

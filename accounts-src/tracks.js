@@ -1,0 +1,3 @@
+// Which modules are open, over all tracks (assets/modules.json). The number of a module is "01" in Foundations and "web-01" in every other track.
+export const FND = 'foundations', trackOf = (no) => (no.includes('-') ? no.slice(0, no.lastIndexOf('-')) : FND), art = (no) => `/assets/badges/${no.replace(/-(\d\d)$/, '/$1')}.svg`;
+export const open = (plan) => Object.entries(plan ?? {}).flatMap(([key, t]) => { const track = key.replace('shellschool-', ''); return (t.modules ?? []).filter((m) => m.url && m.p?.length).map((m) => { const id = m.url.split('/m/')[1], nn = id.slice(0, 2); return { track, tname: t.name, id, no: track === FND ? nn : `${track}-${nn}`, n: m.n, url: m.url, p: m.p }; }); });

@@ -1,8 +1,8 @@
 // Stand-in for the real server. Everything is made up and lives only in this browser tab. It never contacts the database.
-const KEY = 'ss-demo-2', DAY = 864e5, now = Date.now(), iso = (d) => new Date(now - d * DAY).toISOString();
-const MODS = await fetch('/assets/modules.json').then((r) => r.json()).then((j) => j['shellschool-foundations'].modules.filter((m) => m.p?.length));
+import { open } from '../tracks.js'; const KEY = 'ss-demo-2', DAY = 864e5, now = Date.now(), iso = (d) => new Date(now - d * DAY).toISOString();
+const MODS = await fetch('/assets/modules.json').then((r) => r.json()).then(open);
 const CMDS = await fetch('/assets/commands.json').then((r) => r.json()).then((j) => j.flatMap(([, L]) => L.map(([c]) => c))).catch(() => []);
-const progress = (k) => { const labs = {}; let n = 0; for (const m of MODS) for (const [l, t] of m.p) { if (n++ >= k) break; labs[`${m.url.split('/m/')[1]}/${l}`] = { read: 1, solved: now, best: 100, quiz: [4, 4], full: now, done: Object.fromEntries(Array.from({ length: t }, (_, i) => ['t' + i, now - Math.floor(Math.max(0, k - n) / 4) * (n % 3 ? 1 : 1.4) * DAY])) }; } return { v: 1, labs, eggs: {}, cmds: k > 100 ? Object.fromEntries(CMDS.map((c, i) => [c, (i * 7) % 5 ? 1 + ((i * 13) % 14) : 0]).filter(([, x]) => x)) : k ? { ls: 12, cd: 11, cat: 7, pwd: 3, grep: 2 } : {}, started: now - 40 * DAY, days: {} }; };
+const progress = (k) => { const labs = {}; let n = 0; for (const m of MODS) for (const [l, t] of m.p) { if (n++ >= k) break; labs[`${m.id}/${l}`] = { read: 1, solved: now, best: 100, quiz: [4, 4], full: now, done: Object.fromEntries(Array.from({ length: t }, (_, i) => ['t' + i, now - Math.floor(Math.max(0, k - n) / 4) * (n % 3 ? 1 : 1.4) * DAY])) }; } return { v: 1, labs, eggs: {}, cmds: k > 100 ? Object.fromEntries(CMDS.map((c, i) => [c, (i * 7) % 5 ? 1 + ((i * 13) % 14) : 0]).filter(([, x]) => x)) : k ? { ls: 12, cd: 11, cat: 7, pwd: 3, grep: 2 } : {}, started: now - 40 * DAY, days: {} }; };
 const ALL = MODS.reduce((a, m) => a + m.p.length, 0);
 const FIRST = 'Emma Jack Olivia Harry Charlotte George Amelia Thomas Grace Oliver Chloe Henry Lucy Ethan Hannah Logan Megan Dylan Abigail Connor Ellie Mason Lauren Austin Sophie Caleb Rachel Jacob Molly Hunter Rebecca Wyatt Holly Luke Natalie Cole'.split(' '), LAST = 'Bennett Carter Hughes Parker Foster Coleman Reed Morgan Turner Hayes Brooks Collins Walsh Sanders Price Griffin Barnes Fletcher Palmer Dawson Ellis Harper Webb Lawson Pearson Hudson Mills Spencer Chapman Holt Gibson Porter Shaw Barrett Knight Lane'.split(' ');
 let r = 7; const rnd = (n) => Math.floor((r = (r * 16807) % 2147483647) / 2147483647 * n);
@@ -12,7 +12,7 @@ function fresh() {
   return { people: [role('regular', 'Learner', 'new.user@example.com', { agreed_at: null, created_at: iso(0) }), role('tester', 'Test Learner', 'tester@example.com', { labs_done: ALL }), role('admin', 'Demo Admin', 'admin@example.com', { role: 'owner', two_step: true, avatar: 'redteam', labs_done: 14, created_at: iso(90) }), ...people],
     certs: [['01', 12], ['02', 3]].map(([no, d]) => ({ id: `SAMPLE-${no}`, user_id: 'tester', no, name: 'Test Learner', issued_at: iso(d), ...size(no) })) };
 }
-export const size = (no) => { const m = MODS.find((x) => x.url.split('/m/')[1].startsWith(no)); return { labs: m.p.length, tasks: m.p.reduce((a, [, t]) => a + t, 0) }; };
+export const size = (no) => { const m = MODS.find((x) => x.no === no); return { labs: m.p.length, tasks: m.p.reduce((a, [, t]) => a + t, 0) }; };
 const read = (k) => { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } }, write = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* storage is off */ } };
 export const D = read(KEY) ?? fresh(), save = () => write(KEY, D); export let as = read('ss-demo-as');
 export const become = (w) => { as = w; write('ss-demo-as', w); }; export const reset = () => { try { sessionStorage.removeItem(KEY); } catch { /* storage is off */ } };

@@ -104,7 +104,8 @@ Monitoring, alerts, triage and the daily work of a SOC.
 ISO 27001, PCI DSS, SOC 2, GDPR and the Indian DPDP Act.
 A clean testing machine, good notes and safe habits.'''.split('\n'),1))
 if __name__=='__main__':
-    json.dump({f'{i:02d}':dict(name=m['n'],short=g[i][0],color=g[i][1],skills=SK[i],labs=m['labs'],**({'tasks':sum(x[1] for x in m['p']),'id':m['url'].split('/m/')[1]} if m.get('p') else {})) for i,m in enumerate(mods,1)},open(OUT+'/modules.json','w'),indent=0)
+    old=json.load(open(OUT+'/modules.json')) if os.path.exists(OUT+'/modules.json') else {} # the modules of other tracks (web-01) come from open.py and stay
+    json.dump({**{f'{i:02d}':dict(name=m['n'],short=g[i][0],color=g[i][1],skills=SK[i],labs=m['labs'],**({'tasks':sum(x[1] for x in m['p']),'id':m['url'].split('/m/')[1]} if m.get('p') else {})) for i,m in enumerate(mods,1)},**{k:v for k,v in old.items() if '-' in k}},open(OUT+'/modules.json','w'),indent=0)
     for i in g: open(f"{OUT}/{i:02d}.svg",'w').write(badge(i))
     row=lambda px:''.join(f'<img src="{OUT}/{i:02d}.svg" width="{px}" style="margin:4px">' for i in g)
     open('/tmp/b.html','w').write(f'<body style="margin:0"><div style="background:#0A0E0C;width:1480px;padding:10px">{row(174)}<br>{row(56)}</div><div style="background:#fff;width:1480px;padding:10px"><div style="filter:drop-shadow(0 1px 2px #0008)">{row(80)}</div></div>')

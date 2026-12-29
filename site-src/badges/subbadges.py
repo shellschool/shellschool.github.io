@@ -74,11 +74,16 @@ def badge(n,c,gl,labs):
     s+=''.join(f'<circle cx="{pt(160,136,q,a)[0]:.1f}" cy="{pt(160,136,q,a)[1]:.1f}" r="2.6" fill="{c}"/>' for q,a in rim(labs))
     s+=f'<g transform="translate(108 68) scale(1.04)" stroke-linecap="round" stroke-linejoin="round">{gl.replace(chr(34)+"C"+chr(34),chr(34)+c+chr(34))}</g><path d="{tail}" fill="{dark[c]}"/><path d="{rib}" fill="{c}" stroke="{c}" stroke-width="4" stroke-linejoin="round"/>'+text(n,160-tw/2,237+z*.35,z,D)[0]
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 320 296">{s}</svg>'
+def looks(k,mods):
+    """(short name, icon, colour, module) for every module of a track, in order"""
+    L=[x.rsplit(':',1) for x in MAP[k].split()]; q=list(MAP).index(k); assert len(L)==len(mods),(k,len(L),len(mods)); ic=[i for _,i in L]; dup={i for i in ic if ic.count(i)>1}; assert not dup,(k,dup); out=[]
+    for i,((n,ico),m) in enumerate(zip(L,mods)): n=n.replace('_',' '); assert width(n,25 if len(n)<15 else 23)<228,(k,n); out.append((n,ico,M if n=='Purple team' else PAL[(i+q)%10],m))
+    return out
 if __name__=='__main__':
     J=json.load(open(SITE+'/assets/modules.json')); H=[]
-    for q,(k,v) in enumerate(MAP.items()):
-        L=[x.rsplit(':',1) for x in v.split()]; mods=J['shellschool-'+k]['modules']; assert len(L)==len(mods),(k,len(L),len(mods)); ic=[i for _,i in L]; dup={i for i in ic if ic.count(i)>1}; assert not dup,(k,dup); os.makedirs(f'{SITE}/assets/badges/{k}',exist_ok=True)
-        for i,((n,ico),m) in enumerate(zip(L,mods)):
-            n=n.replace('_',' '); assert width(n,25 if len(n)<15 else 23)<228,(k,n); open(f'{SITE}/assets/badges/{k}/{i+1:02d}.svg','w').write(badge(n,M if n=='Purple team' else PAL[(i+q)%10],I[ico],m['labs'])); H.append(f'<img src="{SITE}/assets/badges/{k}/{i+1:02d}.svg" width="150">')
+    for k in MAP:
+        os.makedirs(f'{SITE}/assets/badges/{k}',exist_ok=True)
+        for i,(n,ico,c,m) in enumerate(looks(k,J['shellschool-'+k]['modules'])):
+            open(f'{SITE}/assets/badges/{k}/{i+1:02d}.svg','w').write(badge(n,c,I[ico],m['labs'])); H.append(f'<img src="{SITE}/assets/badges/{k}/{i+1:02d}.svg" width="150">')
     for a in range(0,len(H),72): open(f'/tmp/pub/sb{a//72}.html','w').write('<body style="margin:0;background:#0A0E0C;width:1360px">'+''.join(H[a:a+72]))
     print(len(H))

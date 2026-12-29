@@ -1,5 +1,5 @@
 // Draws a module certificate on a canvas. The curves on the coloured side come from the certificate ID, so no two certificates share a pattern.
-import qrcode from 'qrcode-generator';
+import qrcode from 'qrcode-generator'; import { art } from './tracks.js';
 export const W = 2000, H = 1414;
 const INK = { dark: { bg: '#0A0E0C', ink: '#F3F6F5', mut: '#9DB0A9', line: '#26312C', go: '#34E27A', blue: '#4FC3F7' }, light: { bg: '#FFFFFF', ink: '#0A0E0C', mut: '#54625F', line: '#D8E1DE', go: '#0C7D42', blue: '#0B78A8' } };
 const seedOf = (t) => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; }; };
@@ -10,7 +10,7 @@ export const longDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'n
 // c: { name, no, module, color, labs, tasks, skills, date, id, url }
 export async function drawCert(canvas, c, theme = 'dark') {
   await Promise.all([`700 90px ${SG}`, `600 40px ${IN}`, `400 30px ${IN}`, `700 30px ${MO}`, `400 30px ${MO}`].map((f) => document.fonts.load(f, c.name))).catch(() => {});
-  const badge = await load(`/assets/badges/${c.no}.svg`), T = INK[theme], g = canvas.getContext('2d'), L = 130, X = 1330; canvas.width = W; canvas.height = H;
+  const badge = await load(art(c.no)), T = INK[theme], g = canvas.getContext('2d'), L = 130, X = 1330; canvas.width = W; canvas.height = H;
   const say = (t, x, y, font, fill) => { g.font = font; g.fillStyle = fill; g.fillText(t, x, y); return g.measureText(t).width; };
   g.fillStyle = T.bg; g.fillRect(0, 0, W, H);
   // coloured side with the one-of-a-kind pattern

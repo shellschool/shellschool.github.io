@@ -9,7 +9,7 @@
   function load(){ return D ? Promise.resolve(D) : fetch('/assets/modules.json?h=' + Math.floor(Date.now() / 36e5)).then(function(r){ return r.json(); }).then(function(j){ return D = j; }); }
   // every hit: [kind, key, title, small text, address, rank]
   function find(w){
-    var T = [], M = []; ORDER.forEach(function(k){ var t = D['shellschool-' + k]; if(!t) return; var n = t.name.toLowerCase().indexOf(w), d = t.description.toLowerCase().indexOf(w); if(!w || n >= 0 || d >= 0 || k.indexOf(w) === 0) T.push(['t', k, t.name, t.modules.length + ' modules', url(k), n === 0 ? 0 : n > 0 ? 1 : 2]);
+    var T = [], M = []; ORDER.forEach(function(k){ var t = D['shellschool-' + k]; if(!t) return; var n = t.name.toLowerCase().indexOf(w), d = t.description.toLowerCase().indexOf(w), n0 = t.modules.filter(function(m){ return m.url; }).length; if(!w || n >= 0 || d >= 0 || k.indexOf(w) === 0) T.push(['t', k, t.name, t.modules.length + ' modules' + (n0 && n0 < t.modules.length ? ', ' + n0 + ' open' : ''), url(k), n === 0 ? 0 : n > 0 ? 1 : 2]);
       if(w) t.modules.forEach(function(m, i){ var a = m.n.toLowerCase().indexOf(w), b = (m.d || '').toLowerCase().indexOf(w); if(a >= 0 || b >= 0) M.push(['m', k, m.n, t.name + (m.url ? '' : ', coming'), m.url || (k === 'foundations' ? '/tracks/foundations/' : url(k) + '#m' + (i + 1)), (m.url ? 0 : 1) + (a >= 0 ? 0 : 2), (k === 'foundations' ? '' : k + '/') + String(i + 1).padStart(2, '0')]); }); });
     var s = function(a, b){ return a[5] - b[5]; }; return T.sort(s).concat(M.sort(s).slice(0, 40));
   }
@@ -30,4 +30,16 @@
   window.ssFindButton = function(){ var b = document.createElement('button'); b.type = 'button'; b.className = 'sf-b'; b.setAttribute('aria-label', 'Find a track or a module'); b.innerHTML = G + '<span>Search</span><kbd>/</kbd>'; b.addEventListener('click', open); if(!st.sheet){ b.hidden = true; st.addEventListener('load', function(){ b.hidden = false; }); } return b; };
   var side = document.querySelector('.nav-side'); if(side){ side.insertBefore(window.ssFindButton(), side.firstChild); var lg = side.querySelector('.nav-login'), mb = side.querySelector('.nav-menu div'); if(lg && mb){ var a = document.createElement('a'); a.href = lg.getAttribute('href'); a.textContent = 'Log in'; a.className = 'sf-in'; a.hidden = lg.hidden; mb.insertBefore(a, mb.firstChild); } }
   document.addEventListener('keydown', function(e){ if(document.body.classList.contains('in-lab') || (box && box.open)) return; var t = e.target, typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable; if((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey) && !e.shiftKey)){ e.preventDefault(); open(); } });
+})();
+
+/* The learner's first name and picture in the top bar, on every page. The login server knows them; a copy is kept for ten minutes so that pages do not ask each time. */
+(function(){
+  if(!/(?:^|;\s*)ss-in=1/.test(document.cookie)){ try{ localStorage.removeItem('ss-me'); }catch(e){} return; }
+  function draw(m){
+    if(!m || !m.n) return; var first = String(m.n).trim().split(/\s+/)[0].slice(0, 18), pic = /^[a-z0-9-]+$/.test(m.a || '') ? m.a : 'foundations';
+    document.querySelectorAll('a.nav-cta[data-in]').forEach(function(a){ var i = document.createElement('img'), s = document.createElement('span'); i.src = '/assets/stickers/' + pic + '.svg'; i.alt = ''; i.width = 30; i.height = 30; s.textContent = first; a.textContent = ''; a.append(i, s); a.classList.add('nav-who'); a.setAttribute('aria-label', 'My profile, ' + m.n); });
+  }
+  var c = null; try{ c = JSON.parse(localStorage.getItem('ss-me')); }catch(e){}
+  if(c) draw(c); if(c && Date.now() - c.t < 6e5 && !/^\/account/.test(location.pathname)) return;
+  fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){ if(d && d.step === 'in' && d.me){ var m = { n: d.me.name, a: d.me.avatar, t: Date.now() }; try{ localStorage.setItem('ss-me', JSON.stringify(m)); }catch(e){} draw(m); } }).catch(function(){});
 })();

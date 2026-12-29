@@ -7,7 +7,7 @@ let h; export const kit = (k) => { h = k.h; };
 // how many tasks were solved on each day, taken from the time stamp of every solved task
 export function days(d) { const by = new Map(); for (const l of Object.values(d.labs ?? {})) for (const t of Object.values(l?.done ?? {})) if (typeof t === 'number' && t > 1.6e12) by.set(key(t), (by.get(key(t)) ?? 0) + 1); return by; }
 export const commands = () => fetch('/assets/commands.json').then((r) => r.json()).catch(() => []);
-export const next = (d, mods) => { const [m, l] = String(d.last ?? '').split('/'); return /^[\w-]+$/.test(m) && /^[\w-]+$/.test(l ?? '') ? `${APP}#/m/${m}/${l}` : mods.find((x) => x.full < x.of)?.url ?? APP; };
+export const next = (d, mods) => { const [m, l] = String(d.last ?? '').split('/'); return /^[\w-]+$/.test(m) && /^[\w-]+$/.test(l ?? '') ? `${mods.find((x) => x.id === m)?.url ?? `${APP}#/m/${m}`}/${l}` : mods.find((x) => x.full < x.of)?.url ?? APP; };
 
 // a conference badge with the name on it, the same as beside the login form
 const pass = (name, avatar = 'foundations', role = 'learner') => h('div.pass', { ariaHidden: 'true' }, h('i.strap'), h('div.card', {}, h('span.hole'), h('b.ev', {}, 'Shell', h('i', {}, 'School')), h('img.face', { src: `/assets/stickers/${/^[a-z0-9-]+$/.test(avatar) ? avatar : 'foundations'}.svg`, width: 320, height: 320, alt: '' }), h('strong', {}, name), h('span.rank', {}, h('i', {}, '#'), ` ${role}`)));

@@ -18,6 +18,7 @@ Nothing here is live until `config.js` has values and the branch is merged.
 ## Certificates
 
 - Run `supabase/certificates.sql` once, after `schema.sql`.
+- Then run `supabase/tracks.sql` once, before the first module of a track other than Foundations opens. The number of such a module is `web-01`, its badge is `assets/badges/web/01.svg`. `site-src/badges/open.py` and `site-src/badges/share.cjs` make the texts and pictures, `publish-web.sh` calls them.
 - When a module opens or its labs change: run `badges.py` (updates `assets/badges/modules.json`), then `node accounts-src/cert-modules.mjs` and paste its output into the SQL editor.
 - `assets/share/NN.png` is the picture LinkedIn shows for a shared certificate link. `/verify/NN/` pages come from `build.mjs`.
 

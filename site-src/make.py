@@ -7,6 +7,10 @@ def wr(f,s): os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w',encoding=
 o=rd(D+'base.html'); css=rd(D+'pages.css'); wall=rd(D+'wall.js'); J=json.load(open(H+'assets/modules.json')); T=lambda k:J['shellschool-'+k]
 cur=rd(H+'index.html'); V=re.search(r'modules\.json\?v=(\d+)',cur)[1]; wall=wall.replace('modules.json?v=16','modules.json?v='+V)
 F=T('foundations')['modules']; labs=sum(m['labs'] for m in F if m.get('url'))
+# the open modules of every track. A track with one has its app at /tracks/<key>/ (web/scripts/deploy.mjs puts it there); all others get a "Coming soon" page here
+OPEN={k[12:]:[m for m in t['modules'] if m.get('url')] for k,t in J.items()}; MORE=[k for k in OPEN if k!='foundations' and OPEN[k]]
+for k in MORE:
+    if not (os.path.exists(H+f'tracks/{k}/index.html') and os.path.isdir(H+f'tracks/{k}/assets')): sys.exit(f'STOP: {k} has open modules in assets/modules.json, but no app in tracks/{k}/')
 st=o[o.index('<style>')+7:o.index('</style>')]
 c=rd(H+'certifications/index.html'); cs=c[c.index('<style>')+7:c.index('</style>')]; base=cs[:cs.index('  .hero{')]; tail=cs[cs.index('  .topbar{min-height:68px'):]
 base=re.sub(r"  header, \.how-card.*?\n  \}\n","  header,.btn-secondary,.theme-toggle{transition:background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),transform .2s var(--ease);}\n",base,flags=re.S)
@@ -15,7 +19,7 @@ pl.append("  @media (max-width:480px){ .show-tabs{display:grid;grid-template-col
 S=base+css+'\n'.join(pl)+'\n'+tail
 hv=lambda s:hashlib.sha1(s.encode()).hexdigest()[:8]
 # shell/: the top bar, the footer, the falling characters and the search box, the same on every page
-sh=lambda f:rd(D+'shell/'+f); foot=sh('foot.html').strip(); footcss=sh('me.css')+sh('foot.css'); fjs=rd(D+'find.js').replace('find.css?v=0','find.css?v='+hv(sh('find.css')))
+sh=lambda f:rd(D+'shell/'+f); foot=sh('foot.html').strip(); footcss=sh('me.css')+sh('foot.css'); fjs=rd(D+'find.js').replace('find.css?v=0','find.css?v='+hv(sh('find.css')))+sh('chip.js')
 for f,x in {'pages.css':S,'find.js':fjs,'find.css':sh('find.css'),'shell.css':sh('shell.css'),'foot.css':footcss,'shell.js':sh('shell.js'),'lines.js':sh('lines.js')}.items(): wr(H+'assets/'+f,x)
 CV,FV,QV=hv(S),hv(fjs),hv(footcss); RAIN=f'<script src="/assets/lines.js?v={hv(sh("lines.js"))}" defer></script>'
 head=o[:o.index('<style>')]; header=o[o.index('</style>')+8:o.index('</header>')+9]
@@ -32,15 +36,16 @@ CAT={'break':('#34E27A','The work of a penetration tester, from one web page to 
 sys.path.insert(0,D+'badges'); from subbadges import MAP
 short=lambda k:[x.rsplit(':',1)[0].replace('_',' ') for x in MAP[k].split()]
 nl=lambda k:sum(m['labs'] for m in T(k)['modules'])
+state=lambda k:'Open now' if len(OPEN[k])==len(T(k)['modules']) else f'{len(OPEN[k])} module{"" if len(OPEN[k])==1 else "s"} open'
 def card(k,j):
     t=T(k); s3=short(k); x=next((a for a,b in EX if k in b.split()),None)
-    return f'<li data-k="{k}" data-j="{j}" style="--c:{COL[k]}"'+('' if j=='break' else ' hidden')+f'><a href="{href(k)}"><span class="pic"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="" loading="lazy"></span><span class="tb"><b>{e(t["name"])}</b><p>{e(t["description"])}.</p><ul class="top3">'+''.join(f'<li>{e(y)}</li>' for y in s3[:2])+f'<li>{len(s3)-2} more</li></ul><span class="tm"><i><strong>{len(t["modules"])}</strong> modules</i><i><strong>{nl(k)}</strong> labs</i><i class="h">{hours(nl(k)).replace("About ","")}</i>'+(f'<img src="/assets/certs/{x}.svg" width="320" height="320" alt="{x.upper()} exam" title="{x.upper()} exam" loading="lazy">' if x else '')+'</span></span></a></li>\n'
+    return f'<li data-k="{k}" data-j="{j}"{" class="+chr(34)+"now"+chr(34) if OPEN[k] else ""} style="--c:{COL[k]}"'+('' if j=='break' else ' hidden')+f'><a href="{href(k)}"><span class="pic"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="" loading="lazy">'+(f'<em>{state(k)}</em>' if OPEN[k] else '')+f'</span><span class="tb"><b>{e(t["name"])}</b><p>{e(t["description"])}.</p><ul class="top3">'+''.join(f'<li>{e(y)}</li>' for y in s3[:2])+f'<li>{len(s3)-2} more</li></ul><span class="tm"><i><strong>{len(t["modules"])}</strong> modules</i><i><strong>{nl(k)}</strong> labs</i><i class="h">{hours(nl(k)).replace("About ","")}</i>'+(f'<img src="/assets/certs/{x}.svg" width="320" height="320" alt="{x.upper()} exam" title="{x.upper()} exam" loading="lazy">' if x else '')+'</span></span></a></li>\n'
 CARDS=''.join(card(k,j) for j,_,x in JOBS for k in x.split())
 FAN={'break':'network web redteam','cloud':'k8s cloud llm','devices':'android iot firmware','software':'re malware binexp','catch':'dfir detection darknet','zones':'cves tools field'}
 CATS=''.join(f'<button class="cat" type="button" data-j="{j}" data-d="{e(CAT[j][1])}" style="--c:{CAT[j][0]}" aria-pressed="{"true" if j=="break" else "false"}"><span class="fan">'+''.join(f'<img src="/assets/stickers/{k}.svg" width="320" height="320" alt="">' for k in FAN[j].split())+f'</span><b>{n}</b><small>{len(x.split())} tracks</small></button>\n' for j,n,x in JOBS)
 FB=''.join(f'<li data-n="{e(m["n"])}, {m["labs"]} labs"><a href="{m["url"]}" aria-label="{e(m["n"])}"><img src="/assets/badges/{i:02d}.svg" width="160" height="148" alt=""></a></li>' if m.get('url') else f'<li data-n="{e(m["n"])}, coming"><span class="off"><img src="/assets/badges/{i:02d}.svg" width="160" height="148" alt="{e(m["n"])}, coming"></span></li>' for i,m in enumerate(F,1))
 ROUTES=[('Penetration tester','Companies pay you to break in before criminals do, and to explain how to stop it.','network web privesc ad'),('Web and API tester','You look for holes in websites, apps and the APIs behind them.','web api tools'),('SOC analyst','You watch the alarms of a company, decide what is real and act first.','detection dfir threatintel'),('Cloud security engineer','You build and test cloud accounts, containers and clusters.','cloud k8s detection'),('Red teamer','You play a real attacker against a whole company, quietly, to train its defenders.','network privesc ad redteam'),('AI security tester','You test chatbots, agents and the tools they are trusted with.','web api llm'),('Mobile app tester','You take Android and iPhone apps apart, on the device and on the wire.','android ios api'),('Malware analyst','You take hostile programs apart and tell others how to find them.','re malware dfir'),('Hardware hacker','You open gadgets, read their chips and test their radio.','iot firmware wireless')]
-RJ=json.dumps({'t':{k:[T(k)['name'],nl(k)] for k in ['foundations']+KEYS},'x':[[a,b.split()] for a,b in EX],'jobs':[{'d':d,'t':t.split()} for _,d,t in ROUTES]},separators=(',',':')).replace('</','<\\/')
+RJ=json.dumps({'t':{k:[T(k)['name'],nl(k)]+([state(k)] if OPEN[k] else []) for k in ['foundations']+KEYS},'x':[[a,b.split()] for a,b in EX],'jobs':[{'d':d,'t':t.split()} for _,d,t in ROUTES]},separators=(',',':')).replace('</','<\\/')
 RB=''.join(f'<button type="button" aria-pressed="{"true" if i==0 else "false"}">{n}</button>' for i,(n,_,_) in enumerate(ROUTES))
 news='''<form action="https://buttondown.com/api/emails/embed-subscribe/shellschool" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/shellschool', 'popupwindow')" class="subscribe-form" id="notify">
       <label for="bd-email" class="subscribe-label">Get an email when a new module or track opens</label>
@@ -49,8 +54,9 @@ news='''<form action="https://buttondown.com/api/emails/embed-subscribe/shellsch
 ex=''.join(f'<li><a href="/certifications/#root-{k}"><img src="/assets/certs/root-{k}.svg" width="320" height="320" alt="ROOT-{k.upper()}" loading="lazy"></a></li>' for k in ('web','net','ad','cloud','mobile','device','client','ai','red'))
 glass='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.3-4.3"/></svg>'
 # the school in numbers: stickers with the whole plan, and what is open today under each
-ST=T('foundations')['stats']; ALLM=sum(len(t['modules']) for t in J.values()); ALLL=sum(m['labs'] for t in J.values() for m in t['modules']); OPM=sum(1 for m in F if m.get('url'))
-NUM=[('Tracks',len(J),'#34E27A','1 open today','#tracks'),('Modules',ALLM,'#4FC3F7',f'{OPM} open today','/tracks/foundations/'),('Labs',ALLL,'#FFC53D',f'{labs} open today','/tracks/foundations/'),('Tasks',ST['tasks'],'#FF9A4D','all open today','/tracks/foundations/'),('Quiz',ST['quiz'],'#FF8FB8','questions, all open today','/tracks/foundations/'),('Exams',len(EX),'#C792FF','planned','/certifications/')]
+ST=T('foundations')['stats']; ALLM=sum(len(t['modules']) for t in J.values()); ALLL=sum(m['labs'] for t in J.values() for m in t['modules']); OPM=len(OPEN['foundations']); OPT=1+len(MORE); OPA=sum(map(len,OPEN.values())); OPL=sum(m['labs'] for x in OPEN.values() for m in x); PAID=any(m.get('paid') for x in OPEN.values() for m in x)
+add=lambda k:sum(t.get('stats',{}).get(k,0) for t in J.values())
+NUM=[('Tracks',len(J),'#34E27A',f'{OPT} open today','#tracks'),('Modules',ALLM,'#4FC3F7',f'{OPA} open today','/tracks/foundations/'),('Labs',ALLL,'#FFC53D',f'{OPL} open today','/tracks/foundations/'),('Tasks',add('tasks'),'#FF9A4D','all open today','/tracks/foundations/'),('Quiz',add('quiz'),'#FF8FB8','questions, all open today','/tracks/foundations/'),('Exams',len(EX),'#C792FF','planned','/certifications/')]
 STATS=''.join(f'<li style="--c:{c}"><a href="{u}"><span class="tl"><span class="sk"><b data-n="{n}">{n:,}</b></span><span class="pl"><i>#</i> {t}</span></span><small>{d}</small></a></li>' for t,n,c,d,u in NUM)
 stick=lambda k,c,t:f'<a class="{c}" href="{href(k)}"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="{t}"></a>'
 home=f'''
@@ -72,7 +78,7 @@ home=f'''
   <section class="num" aria-labelledby="num-h">
     <div class="num-h"><h2 id="num-h">Shell School in numbers</h2><p>The whole plan, and what is open today.</p></div>
     <ul>{STATS}</ul>
-    <p class="num-f">Open today: about {round(labs*.75/10)*10} hours of practice and {ST['commands']} commands to look up, all free.</p>
+    <p class="num-f">Open today: about {round(OPL*.75/10)*10} hours of practice and {ST['commands']} commands to look up{'. All of Foundations is free' if PAID else ', all free'}.</p>
   </section>
 
   <section class="f1" id="start">
@@ -183,7 +189,14 @@ def page(k):
 {foot}
 '''
     wr(H+f'tracks/{k}/index.html',h+link+hdr+body+'\n'+plain+'})();\n</script>\n'+find+'\n\n</body>\n</html>\n')
-for k in KEYS: page(k)
+# An app brings its own page. Its title and address must be right, and it gets the share picture of its track.
+def app(k):
+    f=H+f'tracks/{k}/index.html'; h=rd(f); u=f'https://shellschool.net/tracks/{k}/'; N=e(T(k)['name']); pic=f'assets/share/track-{k}.png'
+    for x in (f'<title>{N} | Shell School</title>',f'<link rel="canonical" href="{u}">',f'<meta property="og:url" content="{u}">','<meta name="description" content="','<meta property="og:title" content="','<meta property="og:description" content="'):
+        if x not in h: sys.exit(f'STOP: tracks/{k}/index.html has no {x}')
+    if not os.path.exists(H+pic): sys.exit(f'STOP: no {pic}. Run site-src/badges/share.cjs {k} first')
+    h=re.sub(r'\n<meta (property="og:image:(width|height)"|name="twitter:card")[^>]*>','',h); wr(f,re.sub(r'<meta property="og:image" content="[^"]*">',f'<meta property="og:image" content="https://shellschool.net/{pic}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="627">\n<meta name="twitter:card" content="summary_large_image">',h))
+for k in KEYS: (app if k in MORE else page)(k)
 
 # ---- the pricing page: plans follow the groups of the catalogue (tier: core, practice, optional) ----
 def pricing():
@@ -194,7 +207,7 @@ def pricing():
     h=re.sub(r'(<link rel="canonical" href=")[^"]*',r'\1'+u,h); h=re.sub(r'(<meta property="og:url" content=")[^"]*',r'\1'+u,h)
     tier=lambda x:[k for k in ['foundations']+KEYS if T(k)['tier']==x]; core=[k for k in tier('core') if k!='foundations']; zones=tier('practice'); spec=tier('optional')
     nm=lambda ks:sum(len(T(k)['modules']) for k in ks); nlabs=lambda ks:sum(nl(k) for k in ks); isopen=lambda k:any(m.get('url') for m in T(k)['modules'])
-    chip=lambda k:f'<li><a href="{href(k)}"><img src="/assets/stickers/{k}.svg" width="52" height="52" alt="" loading="lazy">{e(T(k)["name"])}'+('<em>open</em>' if isopen(k) else '')+'</a></li>'
+    chip=lambda k:f'<li><a href="{href(k)}"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="" loading="lazy"><b>{e(T(k)["name"])}</b><small>'+('<em>Open</em>, ' if isopen(k) else '')+f'{len(T(k)["modules"])} modules</small></a></li>'
     chips=lambda ks:''.join(chip(k) for k in ks); names=lambda ks:', '.join(e(T(k)['name']) for k in ks)
     body=f"""
 <div class="wrap">
@@ -257,7 +270,7 @@ def pricing():
   <section>
     <div class="pr-h"><h2>What each plan opens</h2><p>Tracks open one after another. A plan always includes every open module of its tracks, and the first two modules of each track stay free for everybody.</p></div>
     <div class="pr-rows">
-      <div class="pr-row guest"><div><h3 data-s="&gt;">Guest</h3><p>Free with an account.</p></div><ul class="pr-chips">{chip('foundations')}<li><span class="txt">Modules 1 and 2 of all {len(core+spec+zones)} other tracks</span></li></ul></div>
+      <div class="pr-row guest"><div><h3 data-s="&gt;">Guest</h3><p>Free with an account.</p></div><ul class="pr-chips">{chip('foundations')}<li class="plus"><span><b>+ 2 modules</b><small>the first two of each of the {len(core+spec+zones)} other tracks</small></span></li></ul></div>
       <div class="pr-row shell"><div><h3 data-s="$">Shell</h3><p>Guest, and the {len(core)} core tracks complete.</p></div><ul class="pr-chips">{chips(core)}</ul></div>
       <div class="pr-row root"><div><h3 data-s="#">Root</h3><p>Shell, and the {len(spec)} specialist tracks and {len(zones)} practice zones.</p></div><ul class="pr-chips">{chips(zones+spec)}</ul></div>
     </div>
@@ -266,7 +279,7 @@ def pricing():
   <section>
     <div class="pr-h"><h2>Good to know</h2></div>
     <dl class="pr-faq">
-      <div><dt>What is open today?</dt><dd>Foundations is complete and free. Web Application Security opens next, and the other tracks follow one by one.</dd></div>
+      <div><dt>What is open today?</dt><dd>Foundations is complete and free. Web Application Security is opening module by module, and the other tracks follow one by one.</dd></div>
       <div><dt>How does the yearly price work?</dt><dd>You pay for 10 months and learn for 12. It is one payment for the whole year.</dd></div>
       <div><dt>Which currencies can I pay in?</dt><dd>Indian rupees, US, Australian, Canadian and Singapore dollars, euros, British pounds and UAE dirhams. Cards, UPI, net banking, wallets and PayPal are planned.</dd></div>
       <div><dt>I have a coupon. Where does it go?</dt><dd>Choose a plan and enter the code on the order sheet. It is checked and taken off when you pay.</dd></div>
