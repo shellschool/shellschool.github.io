@@ -344,6 +344,7 @@ def pricing():
     hd=hdr.replace('<a href="/pricing/">','<a href="/pricing/" aria-current="page">')
     wr(H+'pricing/index.html',h+link.replace('\n</head>',f'\n<link rel="stylesheet" href="/assets/pricing.css?v={hv(pc)}">\n</head>')+hd+body+'\n'+plain+'})();\n</script>\n'+f'<script src="/assets/pricing.js?v={hv(pj)}" defer></script>\n'+find+'\n\n</body>\n</html>\n')
 pricing()
+import resources; resources.build(globals())
 wr(H+'tracks/index.html','<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>All tracks | Shell School</title><link rel="canonical" href="https://shellschool.net/"><meta http-equiv="refresh" content="0;url=/#tracks"></head><body><p><a href="/#tracks">See all main modules</a></p></body></html>\n')
 # Foundations used to live at /foundations/. Old links keep working, with the lab they point to.
 wr(H+'foundations/index.html','<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Foundations | Shell School</title><link rel="canonical" href="https://shellschool.net/tracks/foundations/"><meta name="robots" content="noindex"><script>location.replace("/tracks/foundations/"+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=/tracks/foundations/"></noscript></head><body><p><a href="/tracks/foundations/">Foundations has moved here</a></p></body></html>\n')

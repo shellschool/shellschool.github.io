@@ -1,0 +1,8 @@
+https://x.catch.example\@www.harrowmill.example/
+https:///x.catch.example/
+https:\\x.catch.example/
+/\x.catch.example
+https://%61.example/
+https://x.catch.example#@www.harrowmill.example/
+https://www.kestrel.example@x.catch.example/
+https://www.kestrel.example\@x.catch.example/

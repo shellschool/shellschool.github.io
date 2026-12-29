@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Methodology | Shell School</title>
+<meta name="description" content="The phases of a penetration test, what each needs and produces, and how they map to PTES, OWASP WSTG and NIST SP 800-115.">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<meta property="og:title" content="Methodology | Shell School">
+<meta property="og:description" content="The phases of a penetration test, what each needs and produces, and how they map to PTES, OWASP WSTG and NIST SP 800-115.">
+<meta property="og:image" content="https://shellschool.net/assets/icon-512.png">
+<meta property="og:url" content="https://shellschool.net/resources/methodology/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before first paint to avoid a flash of the wrong theme */
+  (function(){
+    try{
+      var saved = localStorage.getItem('ss-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    }catch(e){}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/pages.css?v=4f0ba811">
+<link rel="stylesheet" href="/assets/foot.css?v=c729be8f">
+<link rel="stylesheet" href="/assets/resources.css?v=0405b753">
+</head><body>
+<div class="bg-grid"></div>
+
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>
+    <nav class="nav-main" aria-label="Main">
+      <a href="/#tracks">Tracks</a>
+      <details class="nav-dd"><summary>Certifications</summary><div><a href="/certifications/root-web/"><img src="/assets/certs/root-web.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-WEB</b>Rooted Web &amp; API Pentester</span></a><a href="/certifications/root-net/"><img src="/assets/certs/root-net.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-NET</b>Rooted Network Pentester</span></a><a href="/certifications/root-ad/"><img src="/assets/certs/root-ad.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-AD</b>Rooted Active Directory Pentester</span></a><a href="/certifications/root-cloud/"><img src="/assets/certs/root-cloud.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-CLOUD</b>Rooted Cloud Pentester</span></a><a href="/certifications/root-mobile/"><img src="/assets/certs/root-mobile.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-MOBILE</b>Rooted Mobile Pentester</span></a><a href="/certifications/root-device/"><img src="/assets/certs/root-device.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-DEVICE</b>Rooted Device Pentester</span></a><a href="/certifications/root-client/"><img src="/assets/certs/root-client.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-CLIENT</b>Rooted Desktop App Pentester</span></a><a href="/certifications/root-ai/"><img src="/assets/certs/root-ai.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-AI</b>Rooted AI Pentester</span></a><a href="/certifications/root-red/"><img src="/assets/certs/root-red.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-RED</b>Rooted Red Teamer</span></a></div></details>
+      <a href="/pricing/">Pricing</a>
+      <details class="nav-dd nav-res"><summary>Resources</summary><div><a href="/tracks/foundations/#/commands"><i class="c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg></i><span><b>COMMANDS</b>Every command of the labs, explained</span></a><a href="/resources/checklists/"><i class="c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></i><span><b>CHECKLISTS</b>A real job in each field, step by step</span></a><a href="/resources/methodology/"><i class="c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 6H14a2 2 0 0 1 2 2v1.5M8.5 18H14a2 2 0 0 0 2-2v-1.5"/></svg></i><span><b>METHODOLOGY</b>One method, from scoping to retest</span></a><a class="all" href="/resources/">All resources</a></div></details>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <div class="nav-side">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="/login/" class="nav-login" data-out>Log in</a>
+      <a href="/signup/" class="nav-cta" data-out>Join free</a>
+      <a href="/account/" class="nav-cta" data-in hidden>My profile</a>
+      <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
+      <a href="/#tracks">Tracks</a>
+      <a href="/certifications/">Certifications</a>
+      <a href="/pricing/">Pricing</a>
+      <span class="menu-h">Resources</span>
+      <a class="sub" href="/tracks/foundations/#/commands">Commands</a>
+      <a class="sub" href="/resources/checklists/">Checklists</a>
+      <a class="sub" href="/resources/methodology/">Methodology</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+        <button type="button" class="menu-theme">Dark or light</button>
+      </div></details>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+  <nav class="rs-crumb" aria-label="You are here"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Methodology</nav>
+  <section class="rs-hero">
+    <h1>Methodology</h1>
+    <p class="rs-lede">One order of work runs through every field. Learn it once and the checklists make sense: each is this method, shaped to a particular job.</p>
+  </section>
+  <div class="rs-body">
+    <h2>The phases of an engagement</h2>
+    <p class="rs-sub">Eight phases, in order, for every kind of engagement: a web application, a network, a cloud account, a phone app, a building. The first sets the rules, the last checks the fixes.</p>
+    <div class="rs-flow" role="img" aria-label="The eight phases in order: Scoping, Recon, Mapping, Testing, Exploitation within the rules, Evidence and clean-up, Reporting, Retest.">
+      <ol><li style="--c:#34E27A"><span class="n">1</span><b>Scoping</b><small>Agree what may be tested, by whom, how and when, before anything else</small></li><li style="--c:#4FC3F7"><span class="n">2</span><b>Recon</b><small>Learn the target from the outside, with the lightest touch</small></li><li style="--c:#8FA8FF"><span class="n">3</span><b>Mapping</b><small>Turn what you found into a full list of what to test</small></li><li style="--c:#FFC53D"><span class="n">4</span><b>Testing</b><small>Test each part and note where it is weak</small></li><li style="--c:#FF9A4D"><span class="n">5</span><b>Exploitation within the rules</b><small>Show that a weakness is real, with the smallest step the rules allow</small></li><li style="--c:#FF5A52"><span class="n">6</span><b>Evidence and clean-up</b><small>Record the proof so that others can repeat it, then leave the target as you found it</small></li><li style="--c:#C792FF"><span class="n">7</span><b>Reporting</b><small>Write it so the owner understands it and can fix it</small></li><li style="--c:#2ED3B7"><span class="n">8</span><b>Retest</b><small>Check that each fix works, and that it opened nothing new</small></li></ol>
+    </div>
+    <p class="rs-loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.7 3H21"/><path d="M21 3v4h-4"/><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.7-3H3"/><path d="M3 21v-4h4"/></svg> Testing, exploitation and evidence repeat: each proof teaches you something that sends you back to look again.</p>
+
+    <h2>What to do in each phase</h2>
+    <p class="rs-sub">The same moves in every field. The checklists fill in the tools and the details.</p>
+    <div class="rs-steps"><section class="rs-step" style="--c:#34E27A"><h3><span class="n">1</span>Scoping</h3><p>Agree what may be tested, by whom, how and when, before anything else.</p><ul><li>Check that the person who signs really owns the targets or may speak for the owner. Hosted and cloud systems often need a second yes.</li><li>Write down what is in scope, what is out, the dates and hours, and the techniques that are forbidden.</li><li>Agree the starting point: no knowledge, some knowledge, or accounts and documentation.</li><li>Fix the contacts and how a critical finding or an accident is reported on the same day.</li></ul></section><section class="rs-step" style="--c:#4FC3F7"><h3><span class="n">2</span>Recon</h3><p>Learn the target from the outside, with the lightest touch.</p><ul><li>Start with public sources that send nothing to the target: names, addresses, documents, old copies.</li><li>Then look at the target itself: which hosts answer, which services and versions they show.</li><li>Check every address you find against the scope before you touch it.</li><li>Keep the raw output with the time. You will need it for the report.</li></ul></section><section class="rs-step" style="--c:#8FA8FF"><h3><span class="n">3</span>Mapping</h3><p>Turn what you found into a full list of what to test.</p><ul><li>List every way in: pages, parameters, API calls, ports, radios, people, doors.</li><li>Note who may do what: the roles, the accounts and the trust between systems.</li><li>Mark what matters most to the owner: money, personal data, control of the system.</li><li>Decide the order of testing from that list, the most valuable first.</li></ul></section><section class="rs-step" style="--c:#FFC53D"><h3><span class="n">4</span>Testing</h3><p>Test each part and note where it is weak.</p><ul><li>Go through the map part by part with the checklist of the field. Do not jump to the interesting corner and forget the rest.</li><li>Test by hand first, then let tools cover the breadth, at a speed the target can bear.</li><li>Treat every scanner result as a question, not as a finding. Confirm it yourself.</li><li>Note what you tested and found sound. Coverage is part of the result.</li></ul></section><section class="rs-step" style="--c:#FF9A4D"><h3><span class="n">5</span>Exploitation within the rules</h3><p>Show that a weakness is real, with the smallest step the rules allow.</p><ul><li>Read the rules of engagement again before each exploit: is this technique, on this system, at this hour, allowed?</li><li>Take the least harmful proof: your own account, one record, one harmless command.</li><li>Read exploit code before you run it, and try it on a copy first when a crash would hurt.</li><li>Stop and call the contact at once if something breaks or if you find signs of a real intruder.</li></ul></section><section class="rs-step" style="--c:#FF5A52"><h3><span class="n">6</span>Evidence and clean-up</h3><p>Record the proof so that others can repeat it, then leave the target as you found it.</p><ul><li>Save the request or command, the output and a screenshot, each with host, account and time.</li><li>Mask passwords and personal data in what you keep. Store the evidence encrypted.</li><li>Remove your files, accounts, jobs and tools, and undo each change.</li><li>Give the owner a list of everything you could not remove.</li></ul></section><section class="rs-step" style="--c:#C792FF"><h3><span class="n">7</span>Reporting</h3><p>Write it so the owner understands it and can fix it.</p><ul><li>Open with a summary a manager can read: what was tested, the main risks, what to do first.</li><li>Write each finding with location, steps to repeat it, proof, impact and a fix.</li><li>Rate every finding on one agreed scale and explain the rating.</li><li>Say what was not tested and why. Send the report over a protected channel and talk it through.</li></ul></section><section class="rs-step" style="--c:#2ED3B7"><h3><span class="n">8</span>Retest</h3><p>Check that each fix works, and that it opened nothing new.</p><ul><li>Repeat the original steps for every finding that was fixed.</li><li>Try one way around each fix: another encoding, another route, another role.</li><li>Look at what the fix changed nearby.</li><li>Update the report with the status and date of each finding, then delete or hand over the data as agreed.</li></ul></section></div>
+
+    <h2>What goes in and what comes out</h2>
+    <p class="rs-sub">A phase is done when it has produced the thing the next phase needs.</p>
+    <div class="rs-io"><div class="hd"><span>Phase</span><span>What goes in</span><span>What comes out</span></div><div><h4>Scoping</h4><span><b>In</b>A request from somebody who has the right to ask.</span><span><b>Out</b>Written permission, a scope you can point to, rules and contacts.</span></div><div><h4>Recon</h4><span><b>In</b>The scope and your permission.</span><span><b>Out</b>A picture of what the target runs and exposes.</span></div><div><h4>Mapping</h4><span><b>In</b>The recon picture.</span><span><b>Out</b>Every entry point, role and sensitive function, written down.</span></div><div><h4>Testing</h4><span><b>In</b>The map and the sensitive functions.</span><span><b>Out</b>A list of likely weaknesses, ranked.</span></div><div><h4>Exploitation within the rules</h4><span><b>In</b>A ranked weakness.</span><span><b>Out</b>A confirmed finding and what it gives an attacker.</span></div><div><h4>Evidence and clean-up</h4><span><b>In</b>A confirmed finding, and whatever you added or changed.</span><span><b>Out</b>Proof with exact steps, output and time. A system back to normal.</span></div><div><h4>Reporting</h4><span><b>In</b>Your evidence and notes.</span><span><b>Out</b>A clear report: summary, scope, findings, risk and fixes.</span></div><div><h4>Retest</h4><span><b>In</b>The report and the owner’s fixes.</span><span><b>Out</b>Each finding marked fixed, partly fixed or open, with the date.</span></div></div>
+
+    <h2>How it maps to the standards</h2>
+    <p>The same work is described by three widely used guides. The names differ, the order is much the same. Use whichever your client asks for; the method does not change. Where a guide has no part of its own for a phase, the table says so.</p>
+    <div class="rs-mapwrap"><table class="rs-map">
+      <caption>Shell School phases lined up with PTES, the OWASP Web Security Testing Guide (stable, 4.2) and NIST SP 800-115.</caption>
+      <thead><tr><th scope="col">Shell School</th><th scope="col">PTES</th><th scope="col">OWASP WSTG</th><th scope="col">NIST SP 800-115</th></tr></thead>
+      <tbody><tr><th scope="row">Scoping</th><td>Pre-engagement Interactions</td><td>Not a test category. The guide puts testing inside the development life cycle.</td><td>Planning</td></tr><tr><th scope="row">Recon</th><td>Intelligence Gathering</td><td>Information Gathering (WSTG-INFO)</td><td>Discovery</td></tr><tr><th scope="row">Mapping</th><td>Threat Modeling</td><td>Information Gathering: entry points, execution paths and architecture</td><td>Discovery</td></tr><tr><th scope="row">Testing</th><td>Vulnerability Analysis</td><td>The test categories from Configuration and Deployment Management to API Testing</td><td>Discovery: vulnerability analysis</td></tr><tr><th scope="row">Exploitation within the rules</th><td>Exploitation</td><td>Part of each test case</td><td>Attack</td></tr><tr><th scope="row">Evidence and clean-up</th><td>Post Exploitation</td><td>Not a named part of the guide</td><td>Attack, and notes kept for the report</td></tr><tr><th scope="row">Reporting</th><td>Reporting</td><td>Reporting</td><td>Reporting</td></tr><tr><th scope="row">Retest</th><td>Not a named section</td><td>Not a named part of the guide</td><td>Not a named phase</td></tr></tbody>
+    </table></div>
+    <p class="rs-note">PTES, the Penetration Testing Execution Standard, has seven main sections: pre-engagement interactions, intelligence gathering, threat modeling, vulnerability analysis, exploitation, post exploitation and reporting. The OWASP Web Security Testing Guide groups web tests into information gathering, configuration and deployment management, identity management, authentication, authorization, session management, input validation, error handling, weak cryptography, business logic, client-side and API testing, then reporting. NIST SP 800-115 describes four phases of a penetration test: planning, discovery, attack and reporting, with a loop from attack back to discovery.</p>
+  </div>
+  <section class="rs-end">
+    <div><h2>See it in practice</h2><p>Each track checklist is this method applied to one field. Start with the Foundations checklist, which is free with an account.</p></div>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/shellschool" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/shellschool', 'popupwindow')" class="subscribe-form" id="notify">
+      <label for="bd-email" class="subscribe-label">Get an email when a new module or track opens</label>
+      <div class="subscribe-row"><input type="email" name="email" id="bd-email" placeholder="you@example.com" required><input type="hidden" value="1" name="embed"><button type="submit" class="btn btn-primary">Subscribe</button></div>
+    </form>
+  </section>
+  </main>
+</div>
+<footer class="ft">
+  <canvas data-lines aria-hidden="true"></canvas>
+  <div class="ft-w">
+    <div class="ft-b">
+      <a class="ft-l" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a>
+      <p>Learn hacking in your browser.</p>
+      <div class="ft-s" aria-hidden="true"><img src="/assets/stickers/web.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/wireless.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/malware.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/dfir.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/redteam.svg" width="320" height="320" alt="" loading="lazy"></div>
+    </div>
+    <ul aria-labelledby="ft-1"><li id="ft-1">Learn</li><li><a href="/#tracks">All tracks</a></li><li><a href="/tracks/foundations/">Foundations</a></li><li><a href="/resources/">Resources</a></li><li><a href="/tracks/foundations/#/commands">Commands</a></li><li><a href="/resources/checklists/">Checklists</a></li><li><a href="/resources/methodology/">Methodology</a></li><li><a href="/certifications/">Certifications</a></li><li><a href="/pricing/">Pricing</a></li></ul>
+    <ul aria-labelledby="ft-2"><li id="ft-2">You</li><li><a href="/account/">My profile</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Join free</a></li><li><a href="/verify/">Check a certificate</a></li></ul>
+    <ul aria-labelledby="ft-3"><li id="ft-3">Community</li><li><a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a></li></ul>
+    <ul aria-labelledby="ft-4"><li id="ft-4">Rules</li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/certificate-policy.html">Certificate policy</a></li></ul>
+    <p class="ft-c"><span>&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</span><a href="mailto:hello@shellschool.net">hello@shellschool.net</a></p>
+  </div>
+</footer>
+<script src="/assets/lines.js?v=b562b848" defer></script>
+
+<script>
+(function(){
+  // ---- Theme toggle ----
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme') || 'dark';
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('ss-theme', next); }catch(e){}
+  });
+
+
+  // ---- Signed in? Show the account button instead of Log in and Join ----
+  try{ if(document.cookie.indexOf('ss-in=1') >= 0){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
+  document.querySelector('.menu-theme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
+  document.addEventListener('click', function(e){ var m = document.querySelector('.nav-menu[open]'); if(m && (!m.contains(e.target) || e.target.closest('.nav-menu a'))) m.open = false; });
+
+})();
+</script>
+<script src="/assets/find.js?v=34275aa3" defer></script>
+
+</body>
+</html>
