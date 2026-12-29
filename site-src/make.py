@@ -278,9 +278,10 @@ def pricing():
 
   <section>
     <div class="pr-h"><h2>Compare the plans</h2></div>
-    <div class="pr-cmp-w"><table class="pr-cmp">
-      <thead><tr><th scope="col">What you get</th><th scope="col"><span class="ptag guest"><span class="s">&gt;</span>Guest</span></th><th scope="col"><span class="ptag shell"><span class="s">$</span>Shell</span></th><th scope="col" class="hi"><span class="ptag root"><span class="s">#</span>Root</span></th></tr></thead>
-      <tbody>{"".join('<tr><th scope="row">'+r[0]+(f'<small>{r[1]}</small>' if r[1] else '')+'</th>'+''.join(('<td'+(' class="hi"' if i==2 else '')+'>'+('<span class="y" aria-label="Yes"></span>' if v is True else '<span class="n" aria-label="No"></span>' if v is False else f'<b>{v}</b>')+'</td>') for i,v in enumerate(r[2:]))+'</tr>' for r in [
+    <div class="pr-acc">
+      <p class="pr-prompt">you@shellschool:~$ ls -l access/<i></i></p>
+      <p class="pr-key"><span class="ptag guest"><span class="s">&gt;</span>Guest</span><span class="ptag shell"><span class="s">$</span>Shell</span><span class="ptag root"><span class="s">#</span>Root</span><em>A lit sign means the plan opens it.</em></p>
+      <ul>{"".join('<li><div><b>'+r[0]+'</b>'+(f'<small>{r[1]}</small>' if r[1] else '')+'</div><span class="ac">'+''.join((lambda k,sg,nm,v:f'<i class="{k}{" on" if v else ""}{" txt" if isinstance(v,str) else ""}" title="{nm}: {"yes" if v is True else "no" if v is False else v}"><span class="sr-only">{nm}: {"yes" if v is True else "no" if v is False else v}</span><span aria-hidden="true">{sg if not isinstance(v,str) else sg+" "+v}</span></i>')(k,sg,nm,v) for (k,sg,nm),v in zip((('g','&gt;','Guest'),('s','$','Shell'),('r','#','Root')),r[2:]))+'</span></li>' for r in [
         ('All of Foundations',f'{len(F)} modules, {nl("foundations")} labs',True,True,True),
         ('Modules 1 and 2 of every track','a free start in all 27 other tracks',True,True,True),
         (f'The {len(core)} core tracks, complete',f'{nm(core)} modules',False,True,True),
@@ -290,8 +291,8 @@ def pricing():
         ('Commands and methodology','',True,True,True),
         ('Pentest checklists','from recon to report','Foundations','Core tracks','All tracks'),
         ('Saved progress, on computer and phone','nothing to install',True,True,True),
-        ('Discount on exam passes','with a yearly plan',False,'15%','30%')])}</tbody>
-    </table></div>
+        ('Discount on exam passes','with a yearly plan',False,'15%','30%')])}</ul>
+    </div>
   </section>
 
   <section>
@@ -366,7 +367,7 @@ CH={'web':['A shop with accounts, a cart and an admin area','A REST and a GraphQ
  'red':['A company with staff, mail and a defended network','A goal set by the client, not a list of hosts','A blue team that is watching','A report of what was seen and what was missed']}
 PRICE=('&#8377;4,999','$79')
 def certpage(m):
-    k=m[1]; cid='root-'+k; a=m[0]; N=re.search(r'<h3>(.*?)</h3>',a,re.S)[1]; sm=re.search(r'<p class="sum">(.*?)</p>',a,re.S)[1]; F=re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>',a,re.S); syl=re.findall(r'<li>(.*?)</li>',re.search(r'<ul class="syl">(.*?)</ul>',a,re.S)[1])
+    k=m[1]; cid='root-'+k; a=m[0]; N=re.sub(r'<.*?>','',re.search(r'<h3>(.*?)</h3>',a,re.S)[1]); sm=re.search(r'<p class="sum">(.*?)</p>',a,re.S)[1]; F=re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>',a,re.S); syl=re.findall(r'<li>(.*?)</li>',re.search(r'<ul class="syl">(.*?)</ul>',a,re.S)[1])
     ks=next(b for x,b in EX if x==cid).split(); u=f'https://shellschool.net/certifications/{cid}/'; ttl=f'{cid.upper()}: {html.unescape(N)}'; desc=e(f'{ttl}. {html.unescape(sm)} Syllabus, exam time, targets and price.')
     h=re.sub(r'<title>.*?</title>',f'<title>{e(ttl)} | Shell School</title>',head)
     for x in ('name="description"','property="og:description"','name="twitter:description"'): h=re.sub(rf'(<meta {x} content=")[^"]*',lambda q:q[1]+desc,h)
