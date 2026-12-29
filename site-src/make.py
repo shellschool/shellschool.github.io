@@ -325,6 +325,88 @@ def exam(m):
     box=''.join(f'<h4>{e(t["name"])}<span>{len(t["modules"])} modules, {sum(x["labs"] for x in t["modules"])} labs</span></h4><ul class="mods">'+''.join(f'<li title="{e(x.get("d") or x["n"])}">{e(x["n"])}</li>' for x in t['modules'])+'</ul>' for t in T2)
     return re.sub(r'<div class="modbox">.*?</div></details>',lambda q:f'<div class="modbox">{box}</div></details>',h,flags=re.S)
 c=re.sub(r'<article class="cert" id="root-(\w+)">.*?</article>',exam,c,flags=re.S)
+# ---- one page for each exam ----
+CH={'web':['A shop with accounts, a cart and an admin area','A REST and a GraphQL API behind a mobile app','A single sign-on that joins both','One chain from an anonymous visitor to another customer\'s data'],
+ 'net':['An outside perimeter with a handful of services','A foothold on one Linux and one Windows host','Privilege escalation to root and to SYSTEM','A pivot into a second network'],
+ 'ad':['A domain with users, groups and trusts','A low-rights account as your only start','Kerberos, relay and certificate paths to find','Domain admin, proved without breaking anything'],
+ 'cloud':['A cloud account and one leaked low-rights key','Storage, functions and roles that are set up loosely','A Kubernetes cluster with one exposed workload','A path from a container to the cloud account'],
+ 'mobile':['An Android app and an iOS app of the same bank','Storage, traffic and login to inspect','Certificate pinning and root checks to get past','The API behind both apps'],
+ 'device':['A smart camera and its firmware file','A serial console and a flash chip to read','Its Wi-Fi and Bluetooth set-up','The cloud service it reports to'],
+ 'client':['A Windows desktop app with a local database','Its traffic to the server','A kiosk you have to break out of','A published app on a shared desktop'],
+ 'ai':['A support chatbot that can use tools','A document search that reads what users upload','An agent that sends mail and calls APIs','Guardrails to test, and then to improve'],
+ 'red':['A company with staff, mail and a defended network','A goal set by the client, not a list of hosts','A blue team that is watching','A report of what was seen and what was missed']}
+PRICE=('&#8377;4,999','$79')
+def certpage(m):
+    k=m[1]; cid='root-'+k; a=m[0]; N=re.search(r'<h3>(.*?)</h3>',a,re.S)[1]; sm=re.search(r'<p class="sum">(.*?)</p>',a,re.S)[1]; F=re.findall(r'<div><dt>(.*?)</dt><dd>(.*?)</dd></div>',a,re.S); syl=re.findall(r'<li>(.*?)</li>',re.search(r'<ul class="syl">(.*?)</ul>',a,re.S)[1])
+    ks=next(b for x,b in EX if x==cid).split(); u=f'https://shellschool.net/certifications/{cid}/'; ttl=f'{cid.upper()}: {html.unescape(N)}'; desc=e(f'{ttl}. {html.unescape(sm)} Syllabus, exam time, targets and price.')
+    h=re.sub(r'<title>.*?</title>',f'<title>{e(ttl)} | Shell School</title>',head)
+    for x in ('name="description"','property="og:description"','name="twitter:description"'): h=re.sub(rf'(<meta {x} content=")[^"]*',lambda q:q[1]+desc,h)
+    for x in ('property="og:title"','name="twitter:title"'): h=re.sub(rf'(<meta {x} content=")[^"]*',lambda q:q[1]+e(ttl)+' | Shell School',h)
+    h=re.sub(r'(<link rel="canonical" href=")[^"]*',r'\1'+u,h); h=re.sub(r'(<meta property="og:url" content=")[^"]*',r'\1'+u,h)
+    plan=('shell','Shell','$') if all(T(z)['tier']=='core' for z in ks) else ('root','Root','#'); et=F[0][1].split('<small>'); hours=et[0]
+    sats=''.join(f'<img class="sat" style="--i:{i};--n:{max(3,len(ks)*3)}" src="/assets/badges/{z}/{j:02d}.svg" width="160" height="148" alt="" loading="lazy">' for i,(z,j) in enumerate([(z,j) for j in (1,2,3) for z in ks]))
+    mods=''.join(f'<h3><img src="/assets/stickers/{z}.svg" width="320" height="320" alt="" loading="lazy"><a href="{href(z)}">{e(T(z)["name"])}</a><span>{len(T(z)["modules"])} modules, {nl(z)} labs</span></h3><ul>'+''.join(f'<li>{e(x["n"])}</li>' for x in T(z)['modules'])+'</ul>' for z in ks)
+    more=''.join(f'<a href="/certifications/{i}/"><img src="/assets/certs/{i}.svg" width="320" height="320" alt="" loading="lazy">{i.upper()}</a>' for i,_ in EX if i!=cid)
+    body=f"""
+<div class="wrap">
+
+  <main class="cx">
+  <nav class="crumb" aria-label="You are here"><a href="/certifications/">All exams</a></nav>
+  <section class="cx-hero">
+    <div>
+      <p class="cx-code">{cid.upper()} <span class="tag">Coming soon</span></p>
+      <h1>{N}</h1>
+      <p class="cx-sum">{sm}</p>
+      <div class="cta-row"><a class="btn btn-primary" href="{href(ks[0])}">Start the {e(T(ks[0])["name"])} track</a><a class="btn btn-secondary" href="#notify">Tell me when it opens</a></div>
+    </div>
+    <div class="cx-art" aria-hidden="true"><span class="ring"></span>{sats}<img class="main" src="/assets/certs/{cid}.svg" width="320" height="320" alt=""></div>
+  </section>
+  <dl class="cx-facts">
+    <div><dt>Exam time</dt><dd>{F[0][1]}</dd></div><div><dt>Study time</dt><dd>{F[1][1]}</dd></div><div><dt>Modules to complete</dt><dd>{F[2][1]}</dd></div>
+    <div><dt>Price</dt><dd>{PRICE[0]}<small>or {PRICE[1]}, for one attempt</small></dd></div>
+  </dl>
+
+  <section>
+    <div class="cx-h"><h2>What you face</h2><p>Private targets that never appear in the lessons. All of them are fictional and run in your browser.</p></div>
+    <ol class="cx-ch">{"".join(f'<li class="rv" style="--d:{i}">{e(x)}</li>' for i,x in enumerate(CH[k]))}</ol>
+  </section>
+
+  <section class="cx-two">
+    <div><div class="cx-h"><h2>Syllabus</h2><p>What the exam can ask of you.</p></div><ol class="cx-syl">{"".join(f'<li class="rv" style="--d:{i}">{x}</li>' for i,x in enumerate(syl))}</ol></div>
+    <div><div class="cx-h"><h2>How the exam runs</h2><p>Like a real client job, with a clock.</p></div>
+      <ol class="cx-run"><li><b>Briefing</b><span>You read the scope and the rules. The clock starts when you say so.</span></li><li><b>{hours} of testing</b><span>You work alone. The hint lamp is off, and your notes are yours.</span></li><li><b>The report</b><span>{re.sub("<.*?>","",et[1]).strip().capitalize() if len(et)>1 else "You write the report"}. You write what you found, the risk and the fix.</span></li><li><b>The result</b><span>A person reads your report. If you pass, you get a certificate with an ID that anybody can check.</span></li></ol></div>
+  </section>
+
+  <section>
+    <div class="cx-h"><h2>Price</h2></div>
+    <div class="cx-price"><div><h2>One exam, one attempt</h2><p>You need the <span class="ptag {plan[0]}"><span class="s">{plan[2]}</span>{plan[1]}</span> plan to study the modules. The exam itself is paid once, when you book it. Exams are not open yet, so nothing can be bought today.</p></div><p class="n">{PRICE[0]}<small>or {PRICE[1]}. Planned price.</small></p></div>
+  </section>
+
+  <section class="cx-mods">
+    <div class="cx-h"><h2>Modules to complete first</h2><p>Finish every module of {"these tracks" if len(ks)>1 else "this track"} to unlock the exam.</p></div>
+    {mods}
+  </section>
+
+  <section>
+    <div class="cx-h"><h2>The other exams</h2></div>
+    <div class="cx-more">{more}</div>
+  </section>
+
+  <section class="cx-end">
+    <div><h2>Good to know</h2><p>This is Shell School's own exam. No outside body accredits it, and it does not promise a job. Times, modules and the price may change before it opens.</p></div>
+    {news}
+  </section>
+  </main>
+
+</div>
+{foot}
+"""
+    cc=rd(D+'certs.css'); js="<script>(function(){var E=[].slice.call(document.querySelectorAll('.rv,.cx-run'));if(!('IntersectionObserver' in window)){E.forEach(function(x){x.classList.add('in')});return;}var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target);}});},{threshold:.2});E.forEach(function(x){o.observe(x)});})();</script>\n"
+    wr(H+'assets/certs.css',cc); wr(H+f'certifications/{cid}/index.html',h+link.replace('\n</head>',f'\n<link rel="stylesheet" href="/assets/certs.css?v={hv(cc)}">\n</head>')+hdr+body+'\n'+plain+'})();\n</script>\n'+js+find+'\n\n</body>\n</html>\n')
+    return m[0]
+re.sub(r'<article class="cert" id="root-(\w+)">.*?</article>',certpage,c,flags=re.S)
+# on the overview every exam links to its page
+c=re.sub(r'(<article class="cert" id="(root-\w+)">.*?<h3>)(?!<a)(.*?)(</h3>)',lambda q:f'{q[1]}<a href="/certifications/{q[2]}/">{q[3]}</a>{q[4]}',c,flags=re.S)
 # the parts of shell/ on the pages that are not made here
 def put(s,k,x): return re.sub(rf'<!--{k}-->.*?<!--/{k}-->',lambda _:f'<!--{k}-->{x}<!--/{k}-->',s,flags=re.S)
 top=sh('top.html').strip(); SH=f'<link rel="stylesheet" href="/assets/shell.css?v={hv(sh("shell.css"))}">\n{fl}'; TOP=f'<div class="bg-grid"></div>\n{top}'; END=f'{foot}\n<script src="/assets/shell.js?v={hv(sh("shell.js"))}" defer></script>\n{find}'

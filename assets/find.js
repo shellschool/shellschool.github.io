@@ -43,3 +43,11 @@
   if(c) draw(c); if(c && c.p && Date.now() - c.t < 6e5 && !/^\/account/.test(location.pathname)) return;
   fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){ if(d && d.step === 'in' && d.me){ var m = { n: d.me.name, a: d.me.avatar, t: Date.now(), p: (d.me.plan === 'paid' && (!d.me.plan_until || new Date(d.me.plan_until) > new Date())) || (d.me.role && d.me.role !== 'learner') ? 'root' : 'guest' }; try{ localStorage.setItem('ss-me', JSON.stringify(m)); }catch(e){} draw(m); } }).catch(function(){});
 })();
+
+/* dropdowns in the top bar: one open at a time, closed by a click outside or Escape */
+(function(){
+  var D = [].slice.call(document.querySelectorAll('.nav-dd')); if(!D.length) return;
+  D.forEach(function(d){ d.addEventListener('toggle', function(){ if(d.open) D.forEach(function(x){ if(x !== d) x.open = false; }); }); });
+  document.addEventListener('click', function(e){ D.forEach(function(d){ if(d.open && !d.contains(e.target)) d.open = false; }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') D.forEach(function(d){ if(d.open){ d.open = false; d.querySelector('summary').focus(); } }); });
+})();

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOT-DEVICE: &lt;a href=&quot;/certifications/root-device/&quot;&gt;Rooted Device Pentester&lt;/a&gt; | Shell School</title>
+<meta name="description" content="ROOT-DEVICE: &lt;a href=&quot;/certifications/root-device/&quot;&gt;Rooted Device Pentester&lt;/a&gt;. Go from a sealed gadget to its firmware, its radio and the network behind it. Syllabus, exam time, targets and price.">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<meta property="og:title" content="ROOT-DEVICE: &lt;a href=&quot;/certifications/root-device/&quot;&gt;Rooted Device Pentester&lt;/a&gt; | Shell School">
+<meta property="og:description" content="ROOT-DEVICE: &lt;a href=&quot;/certifications/root-device/&quot;&gt;Rooted Device Pentester&lt;/a&gt;. Go from a sealed gadget to its firmware, its radio and the network behind it. Syllabus, exam time, targets and price.">
+<meta property="og:image" content="https://shellschool.net/assets/icon-512.png">
+<meta property="og:url" content="https://shellschool.net/certifications/root-device/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before first paint to avoid a flash of the wrong theme */
+  (function(){
+    try{
+      var saved = localStorage.getItem('ss-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    }catch(e){}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/pages.css?v=4f0ba811">
+<link rel="stylesheet" href="/assets/foot.css?v=fed87cbb">
+<link rel="stylesheet" href="/assets/certs.css?v=3625c2ef">
+</head><body>
+<div class="bg-grid"></div>
+
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>
+    <nav class="nav-main" aria-label="Main">
+      <a href="/#tracks">Tracks</a>
+      <details class="nav-dd"><summary>Certifications</summary><div><a href="/certifications/root-web/"><img src="/assets/certs/root-web.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-WEB</b>Rooted Web &amp; API Pentester</span></a><a href="/certifications/root-net/"><img src="/assets/certs/root-net.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-NET</b>Rooted Network Pentester</span></a><a href="/certifications/root-ad/"><img src="/assets/certs/root-ad.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-AD</b>Rooted Active Directory Pentester</span></a><a href="/certifications/root-cloud/"><img src="/assets/certs/root-cloud.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-CLOUD</b>Rooted Cloud Pentester</span></a><a href="/certifications/root-mobile/"><img src="/assets/certs/root-mobile.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-MOBILE</b>Rooted Mobile Pentester</span></a><a href="/certifications/root-device/"><img src="/assets/certs/root-device.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-DEVICE</b>Rooted Device Pentester</span></a><a href="/certifications/root-client/"><img src="/assets/certs/root-client.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-CLIENT</b>Rooted Desktop App Pentester</span></a><a href="/certifications/root-ai/"><img src="/assets/certs/root-ai.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-AI</b>Rooted AI Pentester</span></a><a href="/certifications/root-red/"><img src="/assets/certs/root-red.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-RED</b>Rooted Red Teamer</span></a><a class="all" href="/certifications/">All nine exams</a></div></details>
+      <a href="/pricing/">Pricing</a>
+      <a href="/tracks/foundations/#/commands">Commands</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <div class="nav-side">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="/login/" class="nav-login" data-out>Log in</a>
+      <a href="/signup/" class="nav-cta" data-out>Join free</a>
+      <a href="/account/" class="nav-cta" data-in hidden>My profile</a>
+      <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
+      <a href="/#tracks">Tracks</a>
+      <a href="/certifications/">Certifications</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/tracks/foundations/#/commands">Commands</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+        <button type="button" class="menu-theme">Dark or light</button>
+      </div></details>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+
+  <main class="cx">
+  <nav class="crumb" aria-label="You are here"><a href="/certifications/">All exams</a></nav>
+  <section class="cx-hero">
+    <div>
+      <p class="cx-code">ROOT-DEVICE <span class="tag">Coming soon</span></p>
+      <h1><a href="/certifications/root-device/">Rooted Device Pentester</a></h1>
+      <p class="cx-sum">Go from a sealed gadget to its firmware, its radio and the network behind it.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="/tracks/iot/">Start the IoT track</a><a class="btn btn-secondary" href="#notify">Tell me when it opens</a></div>
+    </div>
+    <div class="cx-art" aria-hidden="true"><span class="ring"></span><img class="sat" style="--i:0;--n:9" src="/assets/badges/iot/01.svg" width="160" height="148" alt="" loading="lazy"><img class="sat" style="--i:1;--n:9" src="/assets/badges/firmware/01.svg" width="160" height="148" alt="" loading="lazy"><img class="sat" style="--i:2;--n:9" src="/assets/badges/wireless/01.svg" width="160" height="148" alt="" loading="lazy"><img class="sat" style="--i:3;--n:9" src="/assets/badges/iot/02.svg" width="160" height="148" alt="" loading="lazy"><img class="sat" style="--i:4;--n:9" src="/assets/badges/firmware/02.svg" width="160" height="148" alt="" loading="lazy"><img class="sat" style="--i:5;--n:9" src="/assets/badges/wireless/02.svg" width="160" height="148" alt="" loading="lazy"><img class="sat" style="--i:6;--n:9" src="/assets/badges/iot/03.svg" width="160" height="148" alt="" loading="lazy"><img class="sat" style="--i:7;--n:9" src="/assets/badges/firmware/03.svg" width="160" height="148" alt="" loading="lazy"><img class="sat" style="--i:8;--n:9" src="/assets/badges/wireless/03.svg" width="160" height="148" alt="" loading="lazy"><img class="main" src="/assets/certs/root-device.svg" width="320" height="320" alt=""></div>
+  </section>
+  <dl class="cx-facts">
+    <div><dt>Exam time</dt><dd>24 hours<small>plus 24 hours for the report</small></dd></div><div><dt>Study time</dt><dd>About 450 hours<small>604 labs at 45 minutes each</small></dd></div><div><dt>Modules to complete</dt><dd>41 modules<small>IoT, Firmware and Wireless</small></dd></div>
+    <div><dt>Price</dt><dd>&#8377;4,999<small>or $79, for one attempt</small></dd></div>
+  </dl>
+
+  <section>
+    <div class="cx-h"><h2>What you face</h2><p>Private targets that never appear in the lessons. All of them are fictional and run in your browser.</p></div>
+    <ol class="cx-ch"><li class="rv" style="--d:0">A smart camera and its firmware file</li><li class="rv" style="--d:1">A serial console and a flash chip to read</li><li class="rv" style="--d:2">Its Wi-Fi and Bluetooth set-up</li><li class="rv" style="--d:3">The cloud service it reports to</li></ol>
+  </section>
+
+  <section class="cx-two">
+    <div><div class="cx-h"><h2>Syllabus</h2><p>What the exam can ask of you.</p></div><ol class="cx-syl"><li class="rv" style="--d:0">Hardware recon: UART, JTAG and SPI</li><li class="rv" style="--d:1">Unpacking and emulating firmware</li><li class="rv" style="--d:2">Hardcoded secrets and backdoors</li><li class="rv" style="--d:3">MQTT, CoAP and industrial protocols</li><li class="rv" style="--d:4">Wi-Fi attacks and rogue access points</li><li class="rv" style="--d:5">Bluetooth, RFID and sub-GHz radio</li></ol></div>
+    <div><div class="cx-h"><h2>How the exam runs</h2><p>Like a real client job, with a clock.</p></div>
+      <ol class="cx-run"><li><b>Briefing</b><span>You read the scope and the rules. The clock starts when you say so.</span></li><li><b>24 hours of testing</b><span>You work alone. The hint lamp is off, and your notes are yours.</span></li><li><b>The report</b><span>Plus 24 hours for the report. You write what you found, the risk and the fix.</span></li><li><b>The result</b><span>A person reads your report. If you pass, you get a certificate with an ID that anybody can check.</span></li></ol></div>
+  </section>
+
+  <section>
+    <div class="cx-h"><h2>Price</h2></div>
+    <div class="cx-price"><div><h2>One exam, one attempt</h2><p>You need the <span class="ptag root"><span class="s">#</span>Root</span> plan to study the modules. The exam itself is paid once, when you book it. Exams are not open yet, so nothing can be bought today.</p></div><p class="n">&#8377;4,999<small>or $79. Planned price.</small></p></div>
+  </section>
+
+  <section class="cx-mods">
+    <div class="cx-h"><h2>Modules to complete first</h2><p>Finish every module of these tracks to unlock the exam.</p></div>
+    <h3><img src="/assets/stickers/iot.svg" width="320" height="320" alt="" loading="lazy"><a href="/tracks/iot/">IoT</a><span>15 modules, 219 labs</span></h3><ul><li>IoT attack surface</li><li>Hardware recon</li><li>Network and protocol analysis</li><li>Web and mobile companion apps</li><li>Firmware extraction intro</li><li>Pairing, setup and updates</li><li>Default credentials</li><li>Cameras, routers and voice</li><li>BLE and radio basics</li><li>IoT cloud backends</li><li>IoT botnets and monitoring</li><li>OT and ICS protocols</li><li>OT defence and incidents</li><li>OWASP IoT Top 10</li><li>Reporting</li></ul><h3><img src="/assets/stickers/firmware.svg" width="320" height="320" alt="" loading="lazy"><a href="/tracks/firmware/">Firmware</a><span>14 modules, 207 labs</span></h3><ul><li>Firmware extraction</li><li>Debug ports and consoles</li><li>Filesystem unpacking</li><li>Static analysis of firmware</li><li>Emulation</li><li>Secrets and backdoors</li><li>Bootloaders and updates</li><li>UEFI and BIOS firmware</li><li>Firmware vulnerabilities</li><li>Firmware fuzzing and debugging</li><li>Secure boot and signing</li><li>Glitching and side channels</li><li>Embedded Linux and RTOS</li><li>Reporting</li></ul><h3><img src="/assets/stickers/wireless.svg" width="320" height="320" alt="" loading="lazy"><a href="/tracks/wireless/">Wireless</a><span>12 modules, 178 labs</span></h3><ul><li>Wireless fundamentals</li><li>Monitor mode and capture</li><li>WEP, WPA and WPA2 attacks</li><li>WPA3 and enterprise</li><li>Rogue AP and evil twin</li><li>Guest networks and portals</li><li>Bluetooth and BLE</li><li>RFID, NFC and SDR basics</li><li>Zigbee, LoRa and sub-GHz radio</li><li>Cellular and satellite</li><li>Wireless methodology and WIDS</li><li>Reporting and defence</li></ul>
+  </section>
+
+  <section>
+    <div class="cx-h"><h2>The other exams</h2></div>
+    <div class="cx-more"><a href="/certifications/root-web/"><img src="/assets/certs/root-web.svg" width="320" height="320" alt="" loading="lazy">ROOT-WEB</a><a href="/certifications/root-net/"><img src="/assets/certs/root-net.svg" width="320" height="320" alt="" loading="lazy">ROOT-NET</a><a href="/certifications/root-ad/"><img src="/assets/certs/root-ad.svg" width="320" height="320" alt="" loading="lazy">ROOT-AD</a><a href="/certifications/root-cloud/"><img src="/assets/certs/root-cloud.svg" width="320" height="320" alt="" loading="lazy">ROOT-CLOUD</a><a href="/certifications/root-mobile/"><img src="/assets/certs/root-mobile.svg" width="320" height="320" alt="" loading="lazy">ROOT-MOBILE</a><a href="/certifications/root-client/"><img src="/assets/certs/root-client.svg" width="320" height="320" alt="" loading="lazy">ROOT-CLIENT</a><a href="/certifications/root-ai/"><img src="/assets/certs/root-ai.svg" width="320" height="320" alt="" loading="lazy">ROOT-AI</a><a href="/certifications/root-red/"><img src="/assets/certs/root-red.svg" width="320" height="320" alt="" loading="lazy">ROOT-RED</a></div>
+  </section>
+
+  <section class="cx-end">
+    <div><h2>Good to know</h2><p>This is Shell School's own exam. No outside body accredits it, and it does not promise a job. Times, modules and the price may change before it opens.</p></div>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/shellschool" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/shellschool', 'popupwindow')" class="subscribe-form" id="notify">
+      <label for="bd-email" class="subscribe-label">Get an email when a new module or track opens</label>
+      <div class="subscribe-row"><input type="email" name="email" id="bd-email" placeholder="you@example.com" required><input type="hidden" value="1" name="embed"><button type="submit" class="btn btn-primary">Subscribe</button></div>
+    </form>
+  </section>
+  </main>
+
+</div>
+<footer class="ft">
+  <canvas data-lines aria-hidden="true"></canvas>
+  <div class="ft-w">
+    <div class="ft-b">
+      <a class="ft-l" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a>
+      <p>Learn hacking in your browser.</p>
+      <div class="ft-s" aria-hidden="true"><img src="/assets/stickers/web.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/wireless.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/malware.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/dfir.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/redteam.svg" width="320" height="320" alt="" loading="lazy"></div>
+    </div>
+    <ul aria-labelledby="ft-1"><li id="ft-1">Learn</li><li><a href="/#tracks">All tracks</a></li><li><a href="/tracks/foundations/">Foundations</a></li><li><a href="/tracks/foundations/#/commands">Commands</a></li><li><a href="/certifications/">Certifications</a></li><li><a href="/pricing/">Pricing</a></li></ul>
+    <ul aria-labelledby="ft-2"><li id="ft-2">You</li><li><a href="/account/">My profile</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Join free</a></li><li><a href="/verify/">Check a certificate</a></li></ul>
+    <ul aria-labelledby="ft-3"><li id="ft-3">Community</li><li><a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a></li></ul>
+    <ul aria-labelledby="ft-4"><li id="ft-4">Rules</li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/certificate-policy.html">Certificate policy</a></li></ul>
+    <p class="ft-c"><span>&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</span><a href="mailto:hello@shellschool.net">hello@shellschool.net</a></p>
+  </div>
+</footer>
+<script src="/assets/lines.js?v=b562b848" defer></script>
+
+<script>
+(function(){
+  // ---- Theme toggle ----
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme') || 'dark';
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('ss-theme', next); }catch(e){}
+  });
+
+
+  // ---- Signed in? Show the account button instead of Log in and Join ----
+  try{ if(document.cookie.indexOf('ss-in=1') >= 0){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
+  document.querySelector('.menu-theme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
+  document.addEventListener('click', function(e){ var m = document.querySelector('.nav-menu[open]'); if(m && (!m.contains(e.target) || e.target.closest('.nav-menu a'))) m.open = false; });
+
+})();
+</script>
+<script>(function(){var E=[].slice.call(document.querySelectorAll('.rv,.cx-run'));if(!('IntersectionObserver' in window)){E.forEach(function(x){x.classList.add('in')});return;}var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target);}});},{threshold:.2});E.forEach(function(x){o.observe(x)});})();</script>
+<script src="/assets/find.js?v=34275aa3" defer></script>
+
+</body>
+</html>
