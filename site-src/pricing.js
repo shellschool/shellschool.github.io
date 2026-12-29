@@ -2,7 +2,7 @@
 (function(){
   // one month in every currency. A year costs ten months.
   var P = { shell: { INR: 499, USD: 9, EUR: 9, GBP: 8, AUD: 14, CAD: 12, SGD: 12, AED: 35 }, root: { INR: 999, USD: 19, EUR: 19, GBP: 16, AUD: 29, CAD: 26, SGD: 26, AED: 70 } };
-  var NAME = { shell: 'Shell', root: 'Root' }, SIGN = { shell: 'you@shellschool:~$', root: 'root@shellschool:~#' }, WAYS = { INR: ['UPI', 'Card', 'Net banking', 'Wallet'], other: ['Card', 'PayPal'] };
+  var PASS = { INR: 4999, USD: 79, EUR: 75, GBP: 65, AUD: 119, CAD: 109, SGD: 105, AED: 290 }; var NAME = { shell: 'Shell', root: 'Root' }, SIGN = { shell: 'you@shellschool:~$', root: 'root@shellschool:~#' }, WAYS = { INR: ['UPI', 'Card', 'Net banking', 'Wallet'], other: ['Card', 'PayPal'] };
   var $ = function(s, r){ return (r || document).querySelector(s); }, all = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
   function keep(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function guess(){
@@ -15,6 +15,7 @@
   function cost(k){ return P[k][cur] * (per === 'y' ? 10 : 1); }
   function draw(){
     all('.pr-seg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.p === per)); });
+    var ps = $('#prPass'); if (ps) ps.textContent = money(PASS[cur]);
     Object.keys(P).forEach(function(k){
       var box = $('.pr-plan.' + k), m = P[k][cur];
       $('.pr-price b', box).textContent = money(cost(k)); $('.pr-price span', box).textContent = per === 'y' ? 'a year' : 'a month';

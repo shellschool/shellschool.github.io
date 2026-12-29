@@ -277,12 +277,23 @@ def pricing():
   </section>
 
   <section>
+    <div class="pr-h"><h2>Only here for a certificate?</h2><p>Buy an exam pass and skip the subscription. One price for each of the nine exams.</p></div>
+    <div class="pr-pass">
+      <div class="pr-pass-t"><p class="pr-prompt">exam@shellschool:~$<i></i></p><h3>Exam pass</h3><p class="pr-price"><b id="prPass">&nbsp;</b><span>once, for one exam</span></p>
+        <ul class="pr-list"><li>Every module the exam asks for<small>open for 6 months from the day you buy</small></li><li>One exam attempt<small>private targets, a clock and a report</small></li><li>A certificate with an ID anybody can check<small>when you pass</small></li></ul>
+        <p class="pr-soon">Exams are not open yet. Nothing can be bought today.</p></div>
+      <div class="pr-pass-x">{"".join(f'<a href="/certifications/{i}/"><img src="/assets/certs/{i}.svg" width="320" height="320" alt="" loading="lazy"><b>{i.upper()}</b></a>' for i,_ in EX)}</div>
+    </div>
+  </section>
+
+  <section>
     <div class="pr-h"><h2>Good to know</h2></div>
     <dl class="pr-faq">
       <div><dt>What is open today?</dt><dd>Foundations is complete and free. Web Application Security is opening module by module, and the other tracks follow one by one.</dd></div>
       <div><dt>How does the yearly price work?</dt><dd>You pay for 10 months and learn for 12. It is one payment for the whole year.</dd></div>
       <div><dt>Which currencies can I pay in?</dt><dd>Indian rupees, US, Australian, Canadian and Singapore dollars, euros, British pounds and UAE dirhams. Cards, UPI, net banking, wallets and PayPal are planned.</dd></div>
       <div><dt>I have a coupon. Where does it go?</dt><dd>Choose a plan and enter the code on the order sheet. It is checked and taken off when you pay.</dd></div>
+      <div><dt>Plan or exam pass?</dt><dd>A plan is for learning across many tracks, month by month. An exam pass is for one certificate: its modules for 6 months and one attempt.</dd></div>
       <div><dt>Can I move from Shell to Root later?</dt><dd>Yes. Shell is a part of Root, so nothing you have done is lost.</dd></div>
       <div><dt>What happens to my progress if I stop paying?</dt><dd>It stays. Your progress, badges and certificates belong to your account, and the free parts stay open.</dd></div>
     </dl>
@@ -363,7 +374,7 @@ def certpage(m):
   </section>
   <dl class="cx-facts">
     <div><dt>Exam time</dt><dd>{F[0][1]}</dd></div><div><dt>Study time</dt><dd>{F[1][1]}</dd></div><div><dt>Modules to complete</dt><dd>{F[2][1]}</dd></div>
-    <div><dt>Price</dt><dd>{PRICE[0]}<small>or {PRICE[1]}, for one attempt</small></dd></div>
+    <div><dt>Price</dt><dd>{PRICE[0]}<small>or {PRICE[1]}. 6 months of training and one attempt</small></dd></div>
   </dl>
 
   <section>
@@ -379,7 +390,7 @@ def certpage(m):
 
   <section>
     <div class="cx-h"><h2>Price</h2></div>
-    <div class="cx-price"><div><h2>One exam, one attempt</h2><p>You need the <span class="ptag {plan[0]}"><span class="s">{plan[2]}</span>{plan[1]}</span> plan to study the modules. The exam itself is paid once, when you book it. Exams are not open yet, so nothing can be bought today.</p></div><p class="n">{PRICE[0]}<small>or {PRICE[1]}. Planned price.</small></p></div>
+    <div class="cx-price"><div><h2>The exam pass: training and one attempt</h2><p>No subscription is needed. The pass opens every module this exam asks for, for 6 months, and includes one exam attempt. If you already have the <span class="ptag {plan[0]}"><span class="s">{plan[2]}</span>{plan[1]}</span> plan, you have the modules anyway and the pass adds the attempt. Exams are not open yet, so nothing can be bought today.</p></div><p class="n">{PRICE[0]}<small>or {PRICE[1]}. Planned price.</small></p></div>
   </section>
 
   <section class="cx-mods">
