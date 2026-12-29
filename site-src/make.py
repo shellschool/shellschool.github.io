@@ -12,7 +12,7 @@ OPEN={k[12:]:[m for m in t['modules'] if m.get('url')] for k,t in J.items()}; MO
 for k in MORE:
     if not (os.path.exists(H+f'tracks/{k}/index.html') and os.path.isdir(H+f'tracks/{k}/assets')): sys.exit(f'STOP: {k} has open modules in assets/modules.json, but no app in tracks/{k}/')
 st=o[o.index('<style>')+7:o.index('</style>')]
-c=rd(H+'certifications/index.html'); cs=c[c.index('<style>')+7:c.index('</style>')]; base=cs[:cs.index('  .hero{')]; tail=cs[cs.index('  .topbar{min-height:68px'):]
+c=rd(H+'site-src/certs-base.html'); cs=c[c.index('<style>')+7:c.index('</style>')]; base=cs[:cs.index('  .hero{')]; tail=cs[cs.index('  .topbar{min-height:68px'):]
 base=re.sub(r"  header, \.how-card.*?\n  \}\n","  header,.btn-secondary,.theme-toggle{transition:background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease),transform .2s var(--ease);}\n",base,flags=re.S)
 pl=[l for l in st.split('\n') if re.match(r"  (\.show-tabs|\.player|\.screen|\.big-play|\.player-bar|html\[data-theme=\"light\"\] \.player)",l)]
 pl.append("  @media (max-width:480px){ .show-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px;} .show-tabs button{padding:6px 4px;font-size:13px;line-height:1.25;border-radius:12px;min-height:46px;} .show-tabs i{left:14px;right:14px;bottom:4px;} .player{border-radius:14px;} .screen{aspect-ratio:741/700;} .screen video{object-position:100% 50%;} .big-play{width:68px;height:68px;margin:-34px 0 0 -34px;} .player-bar{gap:8px;padding:8px;} .player-bar p{display:none;} .player-bar button,.player-bar a{flex:1;justify-content:center;min-height:44px;padding:0 6px;font-size:13px;gap:6px;min-width:0;} }")
@@ -56,7 +56,7 @@ glass='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 # the school in numbers: stickers with the whole plan, and what is open today under each
 ST=T('foundations')['stats']; ALLM=sum(len(t['modules']) for t in J.values()); ALLL=sum(m['labs'] for t in J.values() for m in t['modules']); OPM=len(OPEN['foundations']); OPT=1+len(MORE); OPA=sum(map(len,OPEN.values())); OPL=sum(m['labs'] for x in OPEN.values() for m in x); PAID=any(m.get('paid') for x in OPEN.values() for m in x)
 add=lambda k:sum(t.get('stats',{}).get(k,0) for t in J.values())
-NUM=[('Tracks',len(J),'#34E27A',f'{OPT} open today','#tracks'),('Modules',ALLM,'#4FC3F7',f'{OPA} open today','/tracks/foundations/'),('Labs',ALLL,'#FFC53D',f'{OPL} open today','/tracks/foundations/'),('Tasks',add('tasks'),'#FF9A4D','all open today','/tracks/foundations/'),('Quiz',add('quiz'),'#FF8FB8','questions, all open today','/tracks/foundations/'),('Exams',len(EX),'#C792FF','planned','/certifications/')]
+NUM=[('Tracks',len(J),'#34E27A',f'{OPT} open today','#tracks'),('Modules',ALLM,'#4FC3F7',f'{OPA} open today','/tracks/foundations/'),('Labs',ALLL,'#FFC53D',f'{OPL} open today','/tracks/foundations/'),('Tasks',add('tasks'),'#FF9A4D','all open today','/tracks/foundations/'),('Quiz',add('quiz'),'#FF8FB8','questions, all open today','/tracks/foundations/'),('Exams',len(EX),'#C792FF','planned','/certifications/root-web/')]
 STATS=''.join(f'<li style="--c:{c}"><a href="{u}"><span class="tl"><span class="sk"><b data-n="{n}">{n:,}</b></span><span class="pl"><i>#</i> {t}</span></span><small>{d}</small></a></li>' for t,n,c,d,u in NUM)
 stick=lambda k,c,t:f'<a class="{c}" href="{href(k)}"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="{t}"></a>'
 home=f'''
@@ -127,7 +127,7 @@ home=f'''
   </section>
 
   <section class="nine">
-    <div class="nine-h"><div><h2>Then prove it</h2><p>Nine hands-on pentest exams are planned, each with its own badge.</p></div><a class="btn btn-secondary" href="/certifications/">See the nine exams</a></div>
+    <div class="nine-h"><div><h2>Then prove it</h2><p>Nine hands-on pentest exams are planned, each with its own badge.</p></div><a class="btn btn-secondary" href="/pricing/">Exam pass and plans</a></div>
     <ul>{ex}</ul>
   </section>
 
@@ -382,7 +382,6 @@ def certpage(m):
 <div class="wrap">
 
   <main class="cx">
-  <nav class="crumb" aria-label="You are here"><a href="/certifications/">All exams</a></nav>
   <section class="cx-hero">
     <div>
       <p class="cx-code">{cid.upper()} <span class="tag">Coming soon</span></p>
@@ -442,7 +441,7 @@ c=re.sub(r'(<article class="cert" id="(root-\w+)">.*?<h3>)(?!<a)(.*?)(</h3>)',la
 def put(s,k,x): return re.sub(rf'<!--{k}-->.*?<!--/{k}-->',lambda _:f'<!--{k}-->{x}<!--/{k}-->',s,flags=re.S)
 top=sh('top.html').strip(); SH=f'<link rel="stylesheet" href="/assets/shell.css?v={hv(sh("shell.css"))}">\n{fl}'; TOP=f'<div class="bg-grid"></div>\n{top}'; END=f'{foot}\n<script src="/assets/shell.js?v={hv(sh("shell.js"))}" defer></script>\n{find}'
 c=re.sub(r'<header>.*?</header>',lambda _:top.replace('<a href="/certifications/">','<a href="/certifications/" aria-current="page">'),c,flags=re.S); c=re.sub(r'\n?<link rel="stylesheet" href="/assets/foot.css[^>]*>','',c).replace('</head>','\n'+fl+'</head>',1)
-c=re.sub(r'\n?<script src="/assets/find\.js[^>]*></script>','',c).replace('</body>',find+'\n</body>'); wr(H+'certifications/index.html',put(c,'foot',foot))
+c=re.sub(r'\n?<script src="/assets/find\.js[^>]*></script>','',c).replace('</body>',find+'\n</body>'); wr(H+'site-src/certs-base.html',put(c,'foot',foot)); wr(H+'certifications/index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Certifications | Shell School</title><meta name="robots" content="noindex"><link rel="canonical" href="https://shellschool.net/certifications/root-web/"><meta http-equiv="refresh" content="0; url=/certifications/root-web/"></head><body><p><a href="/certifications/root-web/">The exams have their own pages now.</a></p></body></html>')
 import glob
 for f in [H+x+'.html' for x in ('terms','privacy','disclaimer','certificate-policy')]+[p for d in ('login','signup','account','admin','verify','demo') for p in glob.glob(H+d+'/**/index.html',recursive=True)]:
     x=rd(f); wr(f,put(put(put(x,'css',SH),'top',TOP),'foot',END))
