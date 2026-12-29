@@ -280,7 +280,7 @@ def pricing():
     <div class="pr-h"><h2>Compare the plans</h2></div>
     <div class="pr-acc">
       <p class="pr-prompt">you@shellschool:~$ ls -l access/<i></i></p>
-      <p class="pr-key"><span class="ptag guest"><span class="s">&gt;</span>Guest</span><span class="ptag shell"><span class="s">$</span>Shell</span><span class="ptag root"><span class="s">#</span>Root</span><em>A lit sign means the plan opens it.</em></p>
+      <p class="pr-key" aria-hidden="true"><em>A lit sign means the plan opens it.</em><span class="ac"><span class="ptag guest"><span class="s">&gt;</span>Guest</span><span class="ptag shell"><span class="s">$</span>Shell</span><span class="ptag root"><span class="s">#</span>Root</span></span></p>
       <ul>{"".join('<li><div><b>'+r[0]+'</b>'+(f'<small>{r[1]}</small>' if r[1] else '')+'</div><span class="ac">'+''.join((lambda k,sg,nm,v:f'<i class="{k}{" on" if v else ""}{" txt" if isinstance(v,str) else ""}" title="{nm}: {"yes" if v is True else "no" if v is False else v}"><span class="sr-only">{nm}: {"yes" if v is True else "no" if v is False else v}</span><span aria-hidden="true">{sg if not isinstance(v,str) else sg+" "+v}</span></i>')(k,sg,nm,v) for (k,sg,nm),v in zip((('g','&gt;','Guest'),('s','$','Shell'),('r','#','Root')),r[2:]))+'</span></li>' for r in [
         ('All of Foundations',f'{len(F)} modules, {nl("foundations")} labs',True,True,True),
         ('Modules 1 and 2 of every track','a free start in all 27 other tracks',True,True,True),
