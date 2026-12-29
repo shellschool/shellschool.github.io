@@ -184,6 +184,123 @@ def page(k):
 '''
     wr(H+f'tracks/{k}/index.html',h+link+hdr+body+'\n'+plain+'})();\n</script>\n'+find+'\n\n</body>\n</html>\n')
 for k in KEYS: page(k)
+
+# ---- the pricing page: plans follow the groups of the catalogue (tier: core, practice, optional) ----
+def pricing():
+    u='https://shellschool.net/pricing/'; desc='Start free: all of Foundations and the first two modules of every track. The Shell plan opens the core tracks, the Root plan opens everything.'
+    h=re.sub(r'<title>.*?</title>','<title>Pricing | Shell School</title>',head)
+    for a in ('name="description"','property="og:description"','name="twitter:description"'): h=re.sub(rf'(<meta {a} content=")[^"]*',lambda m:m[1]+desc,h)
+    for a in ('property="og:title"','name="twitter:title"'): h=re.sub(rf'(<meta {a} content=")[^"]*',lambda m:m[1]+'Pricing | Shell School',h)
+    h=re.sub(r'(<link rel="canonical" href=")[^"]*',r'\1'+u,h); h=re.sub(r'(<meta property="og:url" content=")[^"]*',r'\1'+u,h)
+    tier=lambda x:[k for k in ['foundations']+KEYS if T(k)['tier']==x]; core=[k for k in tier('core') if k!='foundations']; zones=tier('practice'); spec=tier('optional')
+    nm=lambda ks:sum(len(T(k)['modules']) for k in ks); nlabs=lambda ks:sum(nl(k) for k in ks); isopen=lambda k:any(m.get('url') for m in T(k)['modules'])
+    chip=lambda k:f'<li><a href="{href(k)}"><img src="/assets/stickers/{k}.svg" width="52" height="52" alt="" loading="lazy">{e(T(k)["name"])}'+('<em>open</em>' if isopen(k) else '')+'</a></li>'
+    chips=lambda ks:''.join(chip(k) for k in ks); names=lambda ks:', '.join(e(T(k)['name']) for k in ks)
+    body=f"""
+<div class="wrap">
+
+  <main class="pr">
+  <section class="pr-hero">
+    <h1>Start free. Pay when you go deeper.</h1>
+    <p class="pr-lede"><b>All of Foundations is free, and so are the first two modules of every other track.</b> A plan opens the rest: Shell for the core tracks, Root for everything.</p>
+    <div class="pr-ctl">
+      <div class="pr-seg" role="group" aria-label="How often you pay"><button type="button" data-p="m" aria-pressed="false">Monthly</button><button type="button" data-p="y" aria-pressed="true">Yearly <span>2 months free</span></button></div>
+      <label class="pr-cur"><span>Currency</span><select id="prCur" aria-label="Currency"><option value="INR">INR, Indian rupee</option><option value="USD">USD, US dollar</option><option value="EUR">EUR, euro</option><option value="GBP">GBP, British pound</option><option value="AUD">AUD, Australian dollar</option><option value="CAD">CAD, Canadian dollar</option><option value="SGD">SGD, Singapore dollar</option><option value="AED">AED, UAE dirham</option></select></label>
+    </div>
+  </section>
+
+  <section class="pr-plans" aria-label="Plans">
+    <article class="pr-plan guest">
+      <p class="pr-prompt">guest@shellschool:~$<i></i></p>
+      <h2>Guest</h2>
+      <p class="pr-for">Find out whether security is for you, and build the basics properly.</p>
+      <p class="pr-price"><b>Free</b><span>no card needed</span></p>
+      <p class="pr-note">Free stays free. There is no trial that runs out.</p>
+      <a class="btn btn-secondary" href="/signup/" data-out>Join free</a><a class="btn btn-secondary" href="/tracks/foundations/" data-in hidden>Open Foundations</a>
+      <ul class="pr-list">
+        <li>All of Foundations<small>{len(F)} modules, {nl('foundations')} labs</small></li>
+        <li>Modules 1 and 2 of every other track<small>as each track opens</small></li>
+        <li>A badge and a certificate for every module you finish</li>
+        <li>Your progress is saved, on computer and phone</li>
+      </ul>
+    </article>
+    <article class="pr-plan shell">
+      <p class="pr-prompt">you@shellschool:~$<i></i></p>
+      <h2>Shell</h2>
+      <p class="pr-for">The main path of a penetration tester, from the first web page to a whole company.</p>
+      <p class="pr-price"><b>&nbsp;</b><span></span></p>
+      <p class="pr-note"></p>
+      <button class="btn btn-secondary" type="button" data-buy="shell">Choose Shell</button>
+      <ul class="pr-list">
+        <li>Everything in Guest</li>
+        <li>All {len(core)} core tracks, every module<small>{names(core)}</small></li>
+        <li>{nm(core)} modules and {nlabs(core):,} labs when all are open</li>
+        <li>New modules of these tracks on the day they open</li>
+      </ul>
+    </article>
+    <article class="pr-plan root">
+      <p class="pr-prompt">root@shellschool:~#<i></i></p>
+      <h2>Root</h2>
+      <p class="pr-for">Every track, every practice zone. Nothing on Shell School stays locked.</p>
+      <p class="pr-price"><b>&nbsp;</b><span></span></p>
+      <p class="pr-note"></p>
+      <button class="btn btn-primary" type="button" data-buy="root">Choose Root</button>
+      <ul class="pr-list">
+        <li>Everything in Shell</li>
+        <li>All {len(spec)} specialist tracks<small>phones, devices, cloud containers, malware, forensics, detection and more</small></li>
+        <li>The {len(zones)} practice zones<small>{names(zones)}</small></li>
+        <li>{nm(core+spec+zones)} modules and {nlabs(core+spec+zones):,} labs when all are open</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <div class="pr-h"><h2>What each plan opens</h2><p>Tracks open one after another. A plan always includes every open module of its tracks, and the first two modules of each track stay free for everybody.</p></div>
+    <div class="pr-rows">
+      <div class="pr-row guest"><div><h3 data-s="&gt;">Guest</h3><p>Free with an account.</p></div><ul class="pr-chips">{chip('foundations')}<li><span class="txt">Modules 1 and 2 of all {len(core+spec+zones)} other tracks</span></li></ul></div>
+      <div class="pr-row shell"><div><h3 data-s="$">Shell</h3><p>Guest, and the {len(core)} core tracks complete.</p></div><ul class="pr-chips">{chips(core)}</ul></div>
+      <div class="pr-row root"><div><h3 data-s="#">Root</h3><p>Shell, and the {len(spec)} specialist tracks and {len(zones)} practice zones.</p></div><ul class="pr-chips">{chips(zones+spec)}</ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="pr-h"><h2>Good to know</h2></div>
+    <dl class="pr-faq">
+      <div><dt>What is open today?</dt><dd>Foundations is complete and free. Web Application Security opens next, and the other tracks follow one by one.</dd></div>
+      <div><dt>How does the yearly price work?</dt><dd>You pay for 10 months and learn for 12. It is one payment for the whole year.</dd></div>
+      <div><dt>Which currencies can I pay in?</dt><dd>Indian rupees, US, Australian, Canadian and Singapore dollars, euros, British pounds and UAE dirhams. Cards, UPI, net banking, wallets and PayPal are planned.</dd></div>
+      <div><dt>I have a coupon. Where does it go?</dt><dd>Choose a plan and enter the code on the order sheet. It is checked and taken off when you pay.</dd></div>
+      <div><dt>Can I move from Shell to Root later?</dt><dd>Yes. Shell is a part of Root, so nothing you have done is lost.</dd></div>
+      <div><dt>What happens to my progress if I stop paying?</dt><dd>It stays. Your progress, badges and certificates belong to your account, and the free parts stay open.</dd></div>
+    </dl>
+  </section>
+
+  <section class="pr-end">
+    <div><h2>Payments open soon</h2><p>You can already pick a plan and see your order. Leave your email and we tell you on the day paying works.</p></div>
+    {news}
+  </section>
+  </main>
+
+</div>
+<dialog class="pr-pay" id="prPay" aria-labelledby="prPayH">
+  <form method="dialog">
+    <header><div><p id="prPayP"></p><h2 id="prPayH">Your order</h2></div><button class="pr-x" type="button" data-close aria-label="Close">&times;</button></header>
+    <dl class="pr-sum" id="prSum"></dl>
+    <h3><label for="prCode">Coupon</label></h3>
+    <div class="pr-code"><input type="text" id="prCode" autocomplete="off" spellcheck="false" maxlength="20" placeholder="Code"><button class="btn btn-secondary" type="button" id="prApply">Apply</button></div>
+    <p class="pr-msg" id="prCodeMsg" role="status"></p>
+    <h3>How you pay</h3>
+    <fieldset class="pr-ways" id="prWays"></fieldset>
+    <button class="btn btn-primary pr-go" type="button" disabled>Payments open soon</button>
+    <p class="pr-fine">Nothing is charged today. <a href="#notify" data-close>Tell me when payments open</a></p>
+  </form>
+</dialog>
+{foot}
+"""
+    pc=rd(D+'pricing.css'); pj=rd(D+'pricing.js'); wr(H+'assets/pricing.css',pc); wr(H+'assets/pricing.js',pj)
+    hd=hdr.replace('<a href="/pricing/">','<a href="/pricing/" aria-current="page">')
+    wr(H+'pricing/index.html',h+link.replace('\n</head>',f'\n<link rel="stylesheet" href="/assets/pricing.css?v={hv(pc)}">\n</head>')+hd+body+'\n'+plain+'})();\n</script>\n'+f'<script src="/assets/pricing.js?v={hv(pj)}" defer></script>\n'+find+'\n\n</body>\n</html>\n')
+pricing()
 wr(H+'tracks/index.html','<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>All tracks | Shell School</title><link rel="canonical" href="https://shellschool.net/"><meta http-equiv="refresh" content="0;url=/#tracks"></head><body><p><a href="/#tracks">See all main modules</a></p></body></html>\n')
 # Foundations used to live at /foundations/. Old links keep working, with the lab they point to.
 wr(H+'foundations/index.html','<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Foundations | Shell School</title><link rel="canonical" href="https://shellschool.net/tracks/foundations/"><meta name="robots" content="noindex"><script>location.replace("/tracks/foundations/"+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=/tracks/foundations/"></noscript></head><body><p><a href="/tracks/foundations/">Foundations has moved here</a></p></body></html>\n')
