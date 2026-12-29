@@ -1,164 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="frame-src about: blob: data:">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Web Application Security | Shell School</title>
-<meta name="description" content="Web Application Security: Injection, SSRF, access control and the OWASP path. 27 modules with 424 hands-on labs planned.">
-<link rel="icon" href="/assets/favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="/assets/icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
-<meta property="og:title" content="Web Application Security | Shell School">
-<meta property="og:description" content="Web Application Security: Injection, SSRF, access control and the OWASP path. 27 modules with 424 hands-on labs planned.">
-<meta property="og:image" content="https://shellschool.net/assets/icon-512.png">
+<meta name="description" content="Hands-on web application security labs: find, prove and fix real weaknesses on simulated websites, in your browser. Nothing to install.">
+<meta name="theme-color" content="#0A0E0C">
+<link rel="canonical" href="https://shellschool.net/tracks/web/">
+<meta property="og:title" content="Web Application Security, Shell School">
+<meta property="og:description" content="Find, prove and fix the weaknesses of websites, hands-on, in your browser.">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://shellschool.net/tracks/web/">
+<meta property="og:image" content="https://shellschool.net/assets/share/track-web.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="color-scheme" content="dark light">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<script>
-  /* Set theme before first paint to avoid a flash of the wrong theme */
-  (function(){
-    try{
-      var saved = localStorage.getItem('ss-theme');
-      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', theme);
-    }catch(e){}
-  })();
-</script>
-<link rel="stylesheet" href="/assets/pages.css?v=4f0ba811">
-<link rel="stylesheet" href="/assets/foot.css?v=9d724cc5">
-</head><body>
-<div class="bg-grid"></div>
-
-<header>
-  <div class="wrap topbar">
-    <a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>
-    <nav class="nav-main" aria-label="Main">
-      <a href="/#tracks">Tracks</a>
-      <a href="/certifications/">Certifications</a>
-      <a href="/pricing/">Pricing</a>
-      <a href="/tracks/foundations/#/commands">Commands</a>
-      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
-    </nav>
-    <div class="nav-side">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
-      <a href="/login/" class="nav-login" data-out>Log in</a>
-      <a href="/signup/" class="nav-cta" data-out>Join free</a>
-      <a href="/account/" class="nav-cta" data-in hidden>My profile</a>
-      <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
-      <a href="/#tracks">Tracks</a>
-      <a href="/certifications/">Certifications</a>
-      <a href="/pricing/">Pricing</a>
-      <a href="/tracks/foundations/#/commands">Commands</a>
-      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
-        <button type="button" class="menu-theme">Dark or light</button>
-      </div></details>
-    </div>
-  </div>
-</header>
-<div class="wrap">
-
-  <main>
-  <nav class="crumb" aria-label="You are here"><a href="/#tracks">All tracks</a></nav>
-  <section class="th">
-    <img src="/assets/stickers/web.svg" width="320" height="320" alt="Web Application Security badge">
-    <div>
-      <div class="top"><h1>Web Application Security</h1><span class="tag">Coming soon</span></div>
-      <p class="sum">Injection, SSRF, access control and the OWASP path.</p>
-      <dl class="facts"><div><dt>Modules</dt><dd>27<small>one topic each</small></dd></div><div><dt>Labs</dt><dd>424<small>planned, all hands-on</small></dd></div><div><dt>Study time</dt><dd>About 320 hours<small>at 45 minutes for each lab</small></dd></div></dl>
-      <div class="cta-row"><a class="btn btn-primary" href="/tracks/foundations/">Start with Foundations</a><a class="btn btn-secondary" href="#notify">Tell me when it opens</a></div>
-    </div>
-  </section>
-  <section class="sub">
-    <div class="sub-h"><h2>What you will learn</h2><p>27 modules, in this order. Grey ones are still to come.</p></div>
-    <ol class="bwall">
-<li id="m1" class="off" title="Recon and fingerprinting (What a site runs on, hidden paths, old copies and how to map it all)"><img src="/assets/badges/web/01.svg" width="160" height="148" alt="" loading="lazy"><b>Recon and fingerprinting</b><small>Coming</small></li>
-<li id="m2" class="off" title="Authentication attacks (Logins, resets, MFA and sign-up forms, and how each one breaks)"><img src="/assets/badges/web/02.svg" width="160" height="148" alt="" loading="lazy"><b>Authentication attacks</b><small>Coming</small></li>
-<li id="m3" class="off" title="Session management (Cookies, tokens and logouts that do not do what they promise)"><img src="/assets/badges/web/03.svg" width="160" height="148" alt="" loading="lazy"><b>Session management</b><small>Coming</small></li>
-<li id="m4" class="off" title="JWT, OAuth and SSO attacks (Signed tokens and single sign-on, from weak keys to stolen codes)"><img src="/assets/badges/web/04.svg" width="160" height="148" alt="" loading="lazy"><b>JWT, OAuth and SSO attacks</b><small>Coming</small></li>
-<li id="m5" class="off" title="Access control and IDOR (Reaching records, pages and actions that belong to somebody else)"><img src="/assets/badges/web/05.svg" width="160" height="148" alt="" loading="lazy"><b>Access control and IDOR</b><small>Coming</small></li>
-<li id="m6" class="off" title="SQL and NoSQL injection (From one quote mark to the whole database, and the fix that ends it)"><img src="/assets/badges/web/06.svg" width="160" height="148" alt="" loading="lazy"><b>SQL and NoSQL injection</b><small>Coming</small></li>
-<li id="m7" class="off" title="Cross-site scripting (Script in somebody else&#x27;s browser: finding it, proving it, stopping it (XSS))"><img src="/assets/badges/web/07.svg" width="160" height="148" alt="" loading="lazy"><b>Cross-site scripting</b><small>Coming</small></li>
-<li id="m8" class="off" title="CSRF and clickjacking (Making a signed-in browser act by itself, and what stops it)"><img src="/assets/badges/web/08.svg" width="160" height="148" alt="" loading="lazy"><b>CSRF and clickjacking</b><small>Coming</small></li>
-<li id="m9" class="off" title="SSRF (Making the server fetch what you cannot reach yourself)"><img src="/assets/badges/web/09.svg" width="160" height="148" alt="" loading="lazy"><b>SSRF</b><small>Coming</small></li>
-<li id="m10" class="off" title="XXE and XML attacks (Entities, stylesheets and old parsers that read more than they should)"><img src="/assets/badges/web/10.svg" width="160" height="148" alt="" loading="lazy"><b>XXE and XML attacks</b><small>Coming</small></li>
-<li id="m11" class="off" title="File upload and path traversal (Uploads that run and downloads that reach the wrong folder)"><img src="/assets/badges/web/11.svg" width="160" height="148" alt="" loading="lazy"><b>File upload and path traversal</b><small>Coming</small></li>
-<li id="m12" class="off" title="Injection and deserialization (Commands, code and objects that arrive inside normal input)"><img src="/assets/badges/web/12.svg" width="160" height="148" alt="" loading="lazy"><b>Injection and deserialization</b><small>Coming</small></li>
-<li id="m13" class="off" title="Server-side template injection (Templates that calculate what the visitor typed)"><img src="/assets/badges/web/13.svg" width="160" height="148" alt="" loading="lazy"><b>Server-side template injection</b><small>Coming</small></li>
-<li id="m14" class="off" title="Business logic flaws (Every request is valid, only the idea is wrong)"><img src="/assets/badges/web/14.svg" width="160" height="148" alt="" loading="lazy"><b>Business logic flaws</b><small>Coming</small></li>
-<li id="m15" class="off" title="Smuggling, caching and CORS (Two servers that disagree, caches that remember and CORS that trusts all)"><img src="/assets/badges/web/15.svg" width="160" height="148" alt="" loading="lazy"><b>Smuggling, caching and CORS</b><small>Coming</small></li>
-<li id="m16" class="off" title="Redirects and host headers (Links, host names and parameters that lead somewhere else)"><img src="/assets/badges/web/16.svg" width="160" height="148" alt="" loading="lazy"><b>Redirects and host headers</b><small>Coming</small></li>
-<li id="m17" class="off" title="DOM and client-side attacks (Bugs that live only in the browser: sources, sinks and shared objects)"><img src="/assets/badges/web/17.svg" width="160" height="148" alt="" loading="lazy"><b>DOM and client-side attacks</b><small>Coming</small></li>
-<li id="m18" class="off" title="Race conditions (Two requests in the same moment, and pages cached for the wrong person)"><img src="/assets/badges/web/18.svg" width="160" height="148" alt="" loading="lazy"><b>Race conditions</b><small>Coming</small></li>
-<li id="m19" class="off" title="WebSockets and HTML5 (Live connections, workers, storage and other new browser powers)"><img src="/assets/badges/web/19.svg" width="160" height="148" alt="" loading="lazy"><b>WebSockets and HTML5</b><small>Coming</small></li>
-<li id="m20" class="off" title="CMS and framework testing (WordPress, Drupal, Laravel, Spring, Django and Node with their own habits)"><img src="/assets/badges/web/20.svg" width="160" height="148" alt="" loading="lazy"><b>CMS and framework testing</b><small>Coming</small></li>
-<li id="m21" class="off" title="Misconfiguration and takeover (Defaults, headers, open storage and names that point to nothing)"><img src="/assets/badges/web/21.svg" width="160" height="148" alt="" loading="lazy"><b>Misconfiguration and takeover</b><small>Coming</small></li>
-<li id="m22" class="off" title="Broken cryptography (Weak randomness, padding errors and keys in the wrong place)"><img src="/assets/badges/web/22.svg" width="160" height="148" alt="" loading="lazy"><b>Broken cryptography</b><small>Coming</small></li>
-<li id="m23" class="off" title="Outdated parts and supply chain (Libraries, build steps and outside scripts you ship as your own)"><img src="/assets/badges/web/23.svg" width="160" height="148" alt="" loading="lazy"><b>Outdated parts and supply chain</b><small>Coming</small></li>
-<li id="m24" class="off" title="Errors, logging and alerting (What a site says when it breaks, and what it should write down)"><img src="/assets/badges/web/24.svg" width="160" height="148" alt="" loading="lazy"><b>Errors, logging and alerting</b><small>Coming</small></li>
-<li id="m25" class="off" title="Secure code review (Reading source for web flaws: from input to danger, by hand and by tool (SAST))"><img src="/assets/badges/web/25.svg" width="160" height="148" alt="" loading="lazy"><b>Secure code review</b><small>Coming</small></li>
-<li id="m26" class="off" title="WAF testing and bypass (What a filter sees, what it misses and Burp for hard targets)"><img src="/assets/badges/web/26.svg" width="160" height="148" alt="" loading="lazy"><b>WAF testing and bypass</b><small>Coming</small></li>
-<li id="m27" class="off" title="Web pentest reporting (Findings, evidence and advice that a developer can use on Monday)"><img src="/assets/badges/web/27.svg" width="160" height="148" alt="" loading="lazy"><b>Web pentest reporting</b><small>Coming</small></li>
-    </ol>
-  </section>
-  <section class="ex"><img src="/assets/certs/root-web.svg" width="320" height="320" alt="" loading="lazy"><div><h2>ROOT-WEB exam</h2><p>Break a modern web app and the APIs behind it, then explain how to fix them. It covers this track and API Security. The exam is planned.</p></div><a class="btn btn-secondary" href="/certifications/#root-web">See the exam</a></section>
-  <section class="more">
-    <h2>More tracks</h2>
-    <div class="strip" tabindex="0" role="group" aria-label="More tracks"><a href="/tracks/api/"><img src="/assets/stickers/api.svg" width="320" height="320" alt="" loading="lazy">API Security</a><a href="/tracks/network/"><img src="/assets/stickers/network.svg" width="320" height="320" alt="" loading="lazy">Network Security</a><a href="/tracks/ad/"><img src="/assets/stickers/ad.svg" width="320" height="320" alt="" loading="lazy">Active Directory</a><a href="/tracks/privesc/"><img src="/assets/stickers/privesc.svg" width="320" height="320" alt="" loading="lazy">Privilege Escalation</a><a href="/tracks/wireless/"><img src="/assets/stickers/wireless.svg" width="320" height="320" alt="" loading="lazy">Wireless</a><a href="/tracks/thickclient/"><img src="/assets/stickers/thickclient.svg" width="320" height="320" alt="" loading="lazy">Thick Client</a><a href="/tracks/thinclient/"><img src="/assets/stickers/thinclient.svg" width="320" height="320" alt="" loading="lazy">Thin Client / VDI</a><a href="/tracks/redteam/"><img src="/assets/stickers/redteam.svg" width="320" height="320" alt="" loading="lazy">Red Teaming</a><a href="/tracks/foundations/"><img src="/assets/stickers/foundations.svg" width="320" height="320" alt="" loading="lazy">Foundations</a><a href="/tracks/cloud/"><img src="/assets/stickers/cloud.svg" width="320" height="320" alt="" loading="lazy">Cloud Security</a><a href="/tracks/k8s/"><img src="/assets/stickers/k8s.svg" width="320" height="320" alt="" loading="lazy">Containers &amp; Kubernetes</a><a href="/tracks/llm/"><img src="/assets/stickers/llm.svg" width="320" height="320" alt="" loading="lazy">AI / LLM Security</a><a href="/tracks/android/"><img src="/assets/stickers/android.svg" width="320" height="320" alt="" loading="lazy">Android Security</a><a href="/tracks/ios/"><img src="/assets/stickers/ios.svg" width="320" height="320" alt="" loading="lazy">iOS Security</a><a href="/tracks/iot/"><img src="/assets/stickers/iot.svg" width="320" height="320" alt="" loading="lazy">IoT</a><a href="/tracks/firmware/"><img src="/assets/stickers/firmware.svg" width="320" height="320" alt="" loading="lazy">Firmware</a><a href="/tracks/re/"><img src="/assets/stickers/re.svg" width="320" height="320" alt="" loading="lazy">Reverse Engineering</a><a href="/tracks/binexp/"><img src="/assets/stickers/binexp.svg" width="320" height="320" alt="" loading="lazy">Binary Exploitation</a><a href="/tracks/malware/"><img src="/assets/stickers/malware.svg" width="320" height="320" alt="" loading="lazy">Malware Analysis</a><a href="/tracks/detection/"><img src="/assets/stickers/detection.svg" width="320" height="320" alt="" loading="lazy">Detection Engineering</a><a href="/tracks/dfir/"><img src="/assets/stickers/dfir.svg" width="320" height="320" alt="" loading="lazy">DFIR</a><a href="/tracks/threatintel/"><img src="/assets/stickers/threatintel.svg" width="320" height="320" alt="" loading="lazy">Threat Intelligence</a><a href="/tracks/osint/"><img src="/assets/stickers/osint.svg" width="320" height="320" alt="" loading="lazy">OSINT</a><a href="/tracks/darknet/"><img src="/assets/stickers/darknet.svg" width="320" height="320" alt="" loading="lazy">Darknet &amp; OPSEC</a><a href="/tracks/tools/"><img src="/assets/stickers/tools.svg" width="320" height="320" alt="" loading="lazy">Security Tools</a><a href="/tracks/cves/"><img src="/assets/stickers/cves.svg" width="320" height="320" alt="" loading="lazy">Real-World CVEs</a><a href="/tracks/field/"><img src="/assets/stickers/field.svg" width="320" height="320" alt="" loading="lazy">Field Simulator</a></div>
-  </section>
-  <section class="end">
-    <div><h2>Not open yet</h2><p>Foundations is open and free. Web Application Security builds on it, so it is the right place to start.</p></div>
-    <form action="https://buttondown.com/api/emails/embed-subscribe/shellschool" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/shellschool', 'popupwindow')" class="subscribe-form" id="notify">
-      <label for="bd-email" class="subscribe-label">Get an email when a new module or track opens</label>
-      <div class="subscribe-row"><input type="email" name="email" id="bd-email" placeholder="you@example.com" required><input type="hidden" value="1" name="embed"><button type="submit" class="btn btn-primary">Subscribe</button></div>
-    </form>
-  </section>
-  </main>
-
-</div>
-<footer class="ft">
-  <canvas data-lines aria-hidden="true"></canvas>
-  <div class="ft-w">
-    <div class="ft-b">
-      <a class="ft-l" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a>
-      <p>Learn hacking in your browser.</p>
-      <div class="ft-s" aria-hidden="true"><img src="/assets/stickers/web.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/wireless.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/malware.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/dfir.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/redteam.svg" width="320" height="320" alt="" loading="lazy"></div>
-    </div>
-    <ul aria-labelledby="ft-1"><li id="ft-1">Learn</li><li><a href="/#tracks">All tracks</a></li><li><a href="/tracks/foundations/">Foundations</a></li><li><a href="/tracks/foundations/#/commands">Commands</a></li><li><a href="/certifications/">Certifications</a></li><li><a href="/pricing/">Pricing</a></li></ul>
-    <ul aria-labelledby="ft-2"><li id="ft-2">You</li><li><a href="/account/">My profile</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Join free</a></li><li><a href="/verify/">Check a certificate</a></li></ul>
-    <ul aria-labelledby="ft-3"><li id="ft-3">Community</li><li><a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a></li></ul>
-    <ul aria-labelledby="ft-4"><li id="ft-4">Rules</li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/certificate-policy.html">Certificate policy</a></li></ul>
-    <p class="ft-c"><span>&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</span><a href="mailto:hello@shellschool.net">hello@shellschool.net</a></p>
-  </div>
-</footer>
-<script src="/assets/lines.js?v=b562b848" defer></script>
-
-<script>
-(function(){
-  // ---- Theme toggle ----
-  var root = document.documentElement;
-  var toggle = document.getElementById('themeToggle');
-  toggle.addEventListener('click', function(){
-    var current = root.getAttribute('data-theme') || 'dark';
-    var next = current === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try{ localStorage.setItem('ss-theme', next); }catch(e){}
-  });
-
-
-  // ---- Signed in? Show the account button instead of Log in and Join ----
-  try{ if(document.cookie.indexOf('ss-in=1') >= 0){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
-  document.querySelector('.menu-theme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
-  document.addEventListener('click', function(e){ var m = document.querySelector('.nav-menu[open]'); if(m && (!m.contains(e.target) || e.target.closest('.nav-menu a'))) m.open = false; });
-
-})();
-</script>
-<script src="/assets/find.js?v=ed6fa5e2" defer></script>
-
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('ss-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.EGWTZQRI.css">
+</head>
+<body>
+<div id="app"><noscript><p style="padding:40px;max-width:40em">These labs run a simulated computer inside your browser, so they need JavaScript.</p></noscript></div>
+<script type="module" src="assets/app.B44AZW3Y.f92211.js"></script>
 </body>
 </html>

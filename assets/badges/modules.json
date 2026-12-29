@@ -286,5 +286,135 @@
 "labs": 16,
 "tasks": 211,
 "id": "32-toolkit"
+},
+"web-01": {
+"name": "Recon and fingerprinting",
+"short": "Recon",
+"color": "#2ED3B7",
+"skills": "What a site runs on, hidden paths, old copies and how to map it all.",
+"labs": 16,
+"tasks": 200,
+"id": "01-recon-and-fingerprinting",
+"track": "Web Application Security"
+},
+"web-02": {
+"name": "Authentication attacks",
+"short": "Logins",
+"color": "#34E27A",
+"skills": "Logins, resets, MFA and sign-up forms, and how each one breaks.",
+"labs": 17,
+"tasks": 225,
+"id": "02-authentication-attacks",
+"track": "Web Application Security"
+},
+"web-03": {
+"name": "Session management",
+"short": "Sessions",
+"color": "#4FC3F7",
+"skills": "Cookies, tokens and logouts that do not do what they promise.",
+"labs": 15,
+"tasks": 190,
+"id": "03-session-management",
+"track": "Web Application Security"
+},
+"web-04": {
+"name": "JWT, OAuth and SSO attacks",
+"short": "JWT and SSO",
+"color": "#8FA8FF",
+"skills": "Signed tokens and single sign-on, from weak keys to stolen codes.",
+"labs": 17,
+"tasks": 219,
+"id": "04-jwt-oauth-and-sso-attacks",
+"track": "Web Application Security"
+},
+"web-05": {
+"name": "Access control and IDOR",
+"short": "IDOR",
+"color": "#C9E64A",
+"skills": "Reaching records, pages and actions that belong to somebody else.",
+"labs": 16,
+"tasks": 193,
+"id": "05-access-control-and-idor",
+"track": "Web Application Security"
+},
+"web-06": {
+"name": "SQL and NoSQL injection",
+"short": "SQL injection",
+"color": "#FFC53D",
+"skills": "From one quote mark to the whole database, and the fix that ends it.",
+"labs": 18,
+"tasks": 214,
+"id": "06-sql-and-nosql-injection",
+"track": "Web Application Security"
+},
+"web-08": {
+"name": "CSRF and clickjacking",
+"short": "Clickjacking",
+"color": "#FF8FB8",
+"skills": "Making a signed-in browser act by itself, and what stops it.",
+"labs": 15,
+"tasks": 177,
+"id": "08-csrf-and-clickjacking",
+"track": "Web Application Security"
+},
+"web-09": {
+"name": "SSRF",
+"short": "SSRF",
+"color": "#C792FF",
+"skills": "Making the server fetch what you cannot reach yourself.",
+"labs": 15,
+"tasks": 185,
+"id": "09-ssrf",
+"track": "Web Application Security"
+},
+"web-10": {
+"name": "XXE and XML attacks",
+"short": "XXE",
+"color": "#FF6B63",
+"skills": "Entities, stylesheets and old parsers that read more than they should.",
+"labs": 14,
+"tasks": 163,
+"id": "10-xxe-and-xml-attacks",
+"track": "Web Application Security"
+},
+"web-11": {
+"name": "File upload and path traversal",
+"short": "File upload",
+"color": "#2ED3B7",
+"skills": "Uploads that run and downloads that reach the wrong folder.",
+"labs": 17,
+"tasks": 211,
+"id": "11-file-upload-and-path-traversal",
+"track": "Web Application Security"
+},
+"web-12": {
+"name": "Injection and deserialization",
+"short": "Injection",
+"color": "#34E27A",
+"skills": "Commands, code and objects that arrive inside normal input.",
+"labs": 17,
+"tasks": 206,
+"id": "12-injection-and-deserialization",
+"track": "Web Application Security"
+},
+"web-13": {
+"name": "Server-side template injection",
+"short": "Templates",
+"color": "#4FC3F7",
+"skills": "Templates that calculate what the visitor typed.",
+"labs": 15,
+"tasks": 184,
+"id": "13-server-side-template-injection",
+"track": "Web Application Security"
+},
+"web-15": {
+"name": "Smuggling, caching and CORS",
+"short": "Smuggling",
+"color": "#C9E64A",
+"skills": "Two servers that disagree, caches that remember and CORS that trusts all.",
+"labs": 17,
+"tasks": 205,
+"id": "15-smuggling-caching-and-cors",
+"track": "Web Application Security"
 }
 }

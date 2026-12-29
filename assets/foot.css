@@ -2,7 +2,7 @@
 .nav-side .nav-me{width:40px;min-height:40px;padding:0;justify-content:center;border:1px solid var(--border);border-radius:50%;background:var(--surface-raised);color:var(--ink)}.nav-side .nav-me:hover{border-color:var(--brand-blue)}.nav-me svg{width:19px;height:19px}@media(max-width:900px){.nav-side .nav-me{display:none}}
 @media(min-width:901px) and (max-width:1080px){.topbar .nav-main{gap:22px;margin-left:16px}}
 .nav-side .nav-who{display:inline-flex;align-items:center;gap:8px;padding:4px 16px 4px 5px;background:var(--surface-raised);color:var(--ink);border:1px solid var(--border)}.nav-side .nav-who:hover{border-color:var(--brand-green)}.nav-who img{width:30px;height:30px;display:block}.nav-who span{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:480px){.nav-side .nav-who{padding:4px}.nav-who span{display:none}}
-.topbar .nav-side a.nav-cta.nav-who{background:var(--surface-raised);color:var(--ink)}
+header .nav-side a.nav-cta.nav-who,header .nav-side a.nav-cta.nav-who:hover{background:var(--surface-raised) !important;color:var(--ink) !important;box-shadow:none !important}
 /* The footer of every page. Made in shellschool.github.io/site-src/shell, the same file is used in the Foundations app. */
 .ft,.ft *{box-sizing:border-box}
 .ft{--fb:#0F1513;--fl:#26302C;--fi:#F3F6F5;--fm:#A5B3AF;--fg:#34E27A;--fc:#4FC3F7;position:relative;display:block;margin:72px 0 0;padding:0;border:0;border-top:1px solid var(--fl);background:var(--fb);color:var(--fi);font:400 15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
