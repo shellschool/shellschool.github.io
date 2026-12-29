@@ -14,7 +14,7 @@ async function guest() {
 }
 // Somebody whose email is proven but who has no name or has not accepted the terms yet, for example after Google or GitHub.
 function finish(me) {
-  const n = note(), name = h('input', { id: 'name', value: me.name === 'Learner' ? '' : me.name, maxLength: 60, required: true, autocomplete: 'name' }), [, agree] = agreeBox(), b = h('button.btn.pri', { type: 'submit' }, 'Finish');
+  const n = note(), name = h('input', { id: 'name', value: me.name === 'Learner' ? '' : me.name, maxLength: 40, required: true, autocomplete: 'name' }), [, agree] = agreeBox(), b = h('button.btn.pri', { type: 'submit' }, 'Finish');
   narrow(h('h1', {}, 'One last step'), h('p.sub', {}, 'Tell us what to call you.'), n, h('form', { onsubmit: (e) => { e.preventDefault(); work(b, async () => { const d = await post('agree', { agree: true, name: name.value }); d.error ? say(n, words(d)) : go(wanted() || to('/account/')); }); } }, field('Name', name), agree, b), h('p.alt', {}, h('button.link', { type: 'button', onclick: out }, 'Log out')));
 }
 // What a member of staff can open, or the one step that is still missing.

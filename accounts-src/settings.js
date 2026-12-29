@@ -15,7 +15,7 @@ export async function sure(f) {
 const stopped = (d) => d?.error === 'stopped';
 
 function profile(me, n, again) {
-  const name = h('input', { id: 'setname', value: me.name, maxLength: 60, required: true, autocomplete: 'name' }), save = h('button.btn', { type: 'submit' }, 'Save name'), grid = h('div.avatars', { role: 'group', ariaLabel: 'Your sticker' });
+  const name = h('input', { id: 'setname', value: me.name, maxLength: 40, required: true, autocomplete: 'name' }), save = h('button.btn', { type: 'submit' }, 'Save name'), grid = h('div.avatars', { role: 'group', ariaLabel: 'Your sticker' });
   const draw = () => grid.replaceChildren(...AVATARS.map((k) => h('button', { type: 'button', ariaPressed: String(k === me.avatar), ariaLabel: k, title: k, onclick: async () => { const d = await post('me', { avatar: k }); if (d.error) return say(n, words(d)); me.avatar = k; draw(); const f = document.querySelector('.me .face'); if (f) f.src = `/assets/stickers/${k}.svg`; } }, sticker(k, 96)))); draw();
   return sec('Your badge', 'This name and sticker are on your badge. Certificates keep the name you give them.', inline('setname', 'Name', name, save, async () => { const d = await post('me', { name: name.value }); if (d.error) return say(n, words(d)); again('Your name is saved.'); }), h('h3', {}, 'Your sticker'), grid);
 }

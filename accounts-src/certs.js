@@ -19,7 +19,7 @@ function open(c, m) {
   document.body.append(d); d.showModal();
 }
 function claim(no, m, name, then) {
-  const { h, say, note, work, words } = kit, n = note(), i = h('input', { id: 'certname', value: /^learner$/i.test(name) ? '' : name, minLength: 2, maxLength: 60, required: true, autocomplete: 'name', placeholder: 'Your full name' }), b = h('button.btn.pri', { type: 'submit' }, 'Create certificate');
+  const { h, say, note, work, words } = kit, n = note(), i = h('input', { id: 'certname', value: /^learner$/i.test(name) ? '' : name, minLength: 2, maxLength: 40, required: true, autocomplete: 'name', placeholder: 'Your full name' }), b = h('button.btn.pri', { type: 'submit' }, 'Create certificate');
   const d = h('dialog', { onclose: () => d.remove() }, h('div.top', {}, h('h2', {}, 'Your name on the certificate'), h('button.btn.sm', { type: 'button', onclick: () => d.close() }, 'Close')), h('p.sub', {}, 'Write it the way you want an employer to read it. It cannot be changed afterwards, and anyone with the link can see it.'), n,
     h('form', { onsubmit: (e) => { e.preventDefault(); work(b, async () => { const c = await post('certs/claim', { no, name: i.value }); if (c.error) return say(n, /name not valid/.test(c.why) ? 'Use 2 to 60 letters. Numbers and signs like @ or < are not allowed.' : /not finished/.test(c.why) ? 'Your saved progress does not show every lab yet. Reload this page, then try again.' : words(c)); d.close(); then(c); }); } }, h('div.field', {}, h('label', { htmlFor: 'certname' }, 'Full name'), i), b));
   document.body.append(d); d.showModal(); i.select();
