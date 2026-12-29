@@ -1,86 +1,163 @@
-"""The Resources area of shellschool.net: the hub, the track checklists and the one methodology.
-Called from site-src/make.py with one line: resources.build(globals()). CSS and JS live in resources.css and resources.js."""
+"""The Resources area of shellschool.net: the track checklists and a methodology for each track.
+Called from site-src/make.py with one line: resources.build(globals()). CSS and JS live in resources.css and resources.js.
+Only the tracks in OPEN have a checklist and a methodology today; the others are shown grey until their modules exist."""
 
-# Who may open each track's checklist, shown as a plan tag. Foundations is for everybody; core needs Shell; practice and optional need Root.
-NEED = lambda k, tier: 'guest' if k == 'foundations' else ('shell' if tier == 'core' else 'root')
+OPEN = ('foundations', 'web')          # the same two names are in resources/mk-checklists.mjs and login/src/index.js of the private repo
+NEED = {'foundations': 'guest', 'web': 'shell'}
 PTAG = {'guest': ('guest', 'Guest', '&gt;'), 'shell': ('shell', 'Shell', '$'), 'root': ('root', 'Root', '#')}
+SOON = 'Coming with its modules'
+COL = ['#34E27A', '#4FC3F7', '#8FA8FF', '#FFC53D', '#FF9A4D', '#FF5A52', '#C792FF', '#2ED3B7']
 
-# The phases of an engagement, in order: title, why, what goes in, what comes out, and a colour for the diagram.
-PHASES = [
-  ('Scoping', 'Agree what may be tested, by whom, how and when, before anything else.',
-   'A request from somebody who has the right to ask.', 'Written permission, a scope you can point to, rules and contacts.', '#34E27A',
-   ['Check that the person who signs really owns the targets or may speak for the owner. Hosted and cloud systems often need a second yes.',
-    'Write down what is in scope, what is out, the dates and hours, and the techniques that are forbidden.',
-    'Agree the starting point: no knowledge, some knowledge, or accounts and documentation.',
-    'Fix the contacts and how a critical finding or an accident is reported on the same day.']),
-  ('Recon', 'Learn the target from the outside, with the lightest touch.',
-   'The scope and your permission.', 'A picture of what the target runs and exposes.', '#4FC3F7',
-   ['Start with public sources that send nothing to the target: names, addresses, documents, old copies.',
-    'Then look at the target itself: which hosts answer, which services and versions they show.',
-    'Check every address you find against the scope before you touch it.',
-    'Keep the raw output with the time. You will need it for the report.']),
-  ('Mapping', 'Turn what you found into a full list of what to test.',
-   'The recon picture.', 'Every entry point, role and sensitive function, written down.', '#8FA8FF',
-   ['List every way in: pages, parameters, API calls, ports, radios, people, doors.',
-    'Note who may do what: the roles, the accounts and the trust between systems.',
-    'Mark what matters most to the owner: money, personal data, control of the system.',
-    'Decide the order of testing from that list, the most valuable first.']),
-  ('Testing', 'Test each part and note where it is weak.',
-   'The map and the sensitive functions.', 'A list of likely weaknesses, ranked.', '#FFC53D',
-   ['Go through the map part by part with the checklist of the field. Do not jump to the interesting corner and forget the rest.',
-    'Test by hand first, then let tools cover the breadth, at a speed the target can bear.',
-    'Treat every scanner result as a question, not as a finding. Confirm it yourself.',
-    'Note what you tested and found sound. Coverage is part of the result.']),
-  ('Exploitation within the rules', 'Show that a weakness is real, with the smallest step the rules allow.',
-   'A ranked weakness.', 'A confirmed finding and what it gives an attacker.', '#FF9A4D',
-   ['Read the rules of engagement again before each exploit: is this technique, on this system, at this hour, allowed?',
-    'Take the least harmful proof: your own account, one record, one harmless command.',
-    'Read exploit code before you run it, and try it on a copy first when a crash would hurt.',
-    'Stop and call the contact at once if something breaks or if you find signs of a real intruder.']),
-  ('Evidence and clean-up', 'Record the proof so that others can repeat it, then leave the target as you found it.',
-   'A confirmed finding, and whatever you added or changed.', 'Proof with exact steps, output and time. A system back to normal.', '#FF5A52',
-   ['Save the request or command, the output and a screenshot, each with host, account and time.',
-    'Mask passwords and personal data in what you keep. Store the evidence encrypted.',
-    'Remove your files, accounts, jobs and tools, and undo each change.',
-    'Give the owner a list of everything you could not remove.']),
-  ('Reporting', 'Write it so the owner understands it and can fix it.',
-   'Your evidence and notes.', 'A clear report: summary, scope, findings, risk and fixes.', '#C792FF',
-   ['Open with a summary a manager can read: what was tested, the main risks, what to do first.',
-    'Write each finding with location, steps to repeat it, proof, impact and a fix.',
-    'Rate every finding on one agreed scale and explain the rating.',
-    'Say what was not tested and why. Send the report over a protected channel and talk it through.']),
-  ('Retest', 'Check that each fix works, and that it opened nothing new.',
-   'The report and the owner\u2019s fixes.', 'Each finding marked fixed, partly fixed or open, with the date.', '#2ED3B7',
-   ['Repeat the original steps for every finding that was fixed.',
-    'Try one way around each fix: another encoding, another route, another role.',
-    'Look at what the fix changed nearby.',
-    'Update the report with the status and date of each finding, then delete or hand over the data as agreed.']),
+# A methodology: lede, phases (title, why, in, out, what to do), decision points, evidence, reporting.
+WEB = dict(
+  title='Web application test: the method',
+  lede='How a web application penetration test runs from the first call to the retest: eight phases, what each one needs and produces, where you must decide, what to keep as evidence and what goes in the report.',
+  intro='Eight phases, in order. The first sets the rules, the last checks the fixes. Testing, proof and evidence repeat for every part of the application.',
+  phases=[
+    ('Scope and rules', 'Agree what is tested, with which accounts, when, and what is forbidden.',
+     'A request from somebody who may speak for the owner of the application.', 'Signed rules of engagement, a list of hosts and environments, test accounts and contacts.',
+     ['Check that the person who signs owns the application or may speak for the owner. A hosting or cloud provider can need a second yes.',
+      'Write down the addresses, the environment (production, staging or test), the dates and the hours.',
+      'Ask for two accounts for each role. Without them you cannot test access between users.',
+      'Write down what is forbidden, for example load that could stop the service, mail to real customers or changes to real orders.',
+      'Agree how a critical finding and an accident are reported on the same day, and to whom.']),
+    ('Recon', 'Learn what the application runs on and what it exposes, with the lightest touch.',
+     'The scope and your permission.', 'A list of hosts, technologies and versions, and of everything that is reachable.',
+     ['Begin with public sources that send nothing to the target.',
+      'Then look at the hosts in scope: what answers, which server, framework and parts it shows.',
+      'Check every address you find against the scope before you touch it.',
+      'Keep the raw output with the time. The report needs it.']),
+    ('Map and model', 'Turn what you found into one list of everything to test, in the order of what matters.',
+     'The recon picture and the test accounts.', 'Every function, entry point and role in one table, with the sensitive ones marked.',
+     ['Use every function once for each role, with your proxy recording.',
+      'List the entry points: addresses, parameters, forms, headers, cookies, uploads and messages from other systems.',
+      'Draw how sign-up, login, session, reset and logout work, request by request.',
+      'Note where the application talks to other systems: payment, mail, storage, single sign-on.',
+      'Ask what an attacker would want here (money, personal data, the admin area) and test that first.']),
+    ('Test by area', 'Go through the map area by area, so that nothing is skipped.',
+     'The map and the list of sensitive functions.', 'A list of suspected weaknesses and a list of what you tested and found sound.',
+     ['Work through the test areas in a fixed order. The table below lists them with our modules.',
+      'Test by hand first. Let tools cover the breadth afterwards, at a speed the target can bear.',
+      'Treat every scanner result as a question. It becomes a finding when you have confirmed it yourself.',
+      'Write down what you tested and found sound. Coverage is part of the result.']),
+    ('Prove within the rules', 'Show that a weakness is real, with the smallest step the rules allow.',
+     'A suspected weakness.', 'A confirmed finding and what it would give an attacker.',
+     ['Read the rules again before each proof: is this technique, on this system, at this hour, allowed?',
+      'Take the least harmful proof: your own second account, one record, one harmless value.',
+      'Stop when the point is proven. Do not read, copy or change data of real people.',
+      'Ask the contact before a step whose effect you cannot foresee.']),
+    ('Evidence and clean-up', 'Record the proof so that others can repeat it, then leave the application as you found it.',
+     'A confirmed finding and everything you added or changed.', 'Proof with exact steps and time. A system without your leftovers.',
+     ['Save the request, the response and a screenshot for each proof, with host, account and time.',
+      'Mask passwords, tokens and personal data in what you keep, and store it encrypted.',
+      'Remove your uploads, test orders, test accounts and stored test values.',
+      'Give the owner a list of what you could not remove.']),
+    ('Report', 'Write it so that a manager understands the risk and a developer can fix it.',
+     'Your evidence, your notes and your coverage list.', 'A report with summary, scope, findings, ratings and fixes.',
+     ['Open with a summary in plain words: what was tested, the main risks, what to do first.',
+      'Write each finding with location, steps to repeat it, proof, impact and a fix.',
+      'Rate all findings on one agreed scale and explain each rating.',
+      'Say what was not tested and why. Send the report over a protected channel and talk it through.']),
+    ('Retest', 'Check that each fix works and that it opened nothing new.',
+     'The report and the fixes of the owner.', 'Each finding marked fixed, partly fixed or open, with the date.',
+     ['Repeat the original steps for every finding that was fixed.',
+      'Try one way around each fix: another route, another role, another spelling of the same input.',
+      'Look at what the fix changed nearby.',
+      'Update the report, then delete or hand over the data as agreed.']),
+  ],
+  decide=[
+    ('You find an address that is not in the scope.', 'Do not touch it. Tell the contact and ask whether the scope is extended in writing.'),
+    ('A filter or firewall blocks your address.', 'Ask the contact. Whether the filter is part of the test or is opened for you is their choice, and the report says which one it was.'),
+    ('The application becomes slow or shows errors while you test.', 'Stop, note the time and what you sent, and call the contact.'),
+    ('You see data of real people.', 'Stop at the first record, mask it in your evidence and report it at once. That is enough proof.'),
+    ('You find signs that somebody else already broke in.', 'Stop testing that system and call the contact the same hour. This is an incident now and no longer your test.'),
+    ('A finding is critical.', 'Do not wait for the report. Use the same-day channel you agreed in the first phase.'),
+    ('Time runs out before the map is covered.', 'Finish the sensitive functions first and list the rest in the report as not tested.'),
+  ],
+  evidence=['The exact request and the full response, as text.', 'A screenshot that shows the address, the account and the time.',
+            'The account and role you used, and the address you came from.', 'The steps in order, so that a developer can repeat them without you.',
+            'For a finding that was sound in the retest: the same request with the new answer.'],
+  report=['Summary for managers: one page, no jargon.', 'Scope, dates, accounts and limits of the test.', 'How you worked, with the guide you followed.',
+          'Findings, the worst first: title, rating, location, steps, proof, impact, fix.', 'What was tested and found sound.', 'What was not tested and why.', 'After the retest: the status and date of every finding.'],
+)
+
+FND = dict(
+  title='First assessment of one machine: the method',
+  lede='The method for your first assessment of a single machine that you own or may test, such as a lab machine: eight phases from permission to retest, in the order of the Foundations track.',
+  intro='Eight phases, in order. The same shape as a professional job, at the size of one machine.',
+  phases=[
+    ('Permission and scope', 'Know what you may touch before you touch it.',
+     'A machine you own, or a written yes from its owner.', 'The target, the dates and the forbidden actions, written down.',
+     ['Get the permission in writing, with a start and an end date.', 'Write down the name and address of the target, and what is next to it and out of scope.',
+      'Note who to call when something breaks.', 'Decide where your notes are kept and who may read them.']),
+    ('Prepare', 'A clean, known place to work from.',
+     'Your own computer.', 'An updated testing machine, one folder for the job and a notes file with times.',
+     ['Update your testing machine and take a snapshot of it.', 'Make one folder for the job: notes, scans, evidence, report.',
+      'Write the time before every action in your notes.', 'Check that you reach the target, and only the target.']),
+    ('Discover', 'What is this machine, and what does it show to the network?',
+     'The target address.', 'A table of open ports, services and versions.',
+     ['Look up the names and addresses that belong to the target.', 'Find the open ports, the common ones first and all of them afterwards.',
+      'Read what each service says about itself.', 'Save all output with the time.']),
+    ('Look closer', 'One service at a time, from the outside in.',
+     'The table of services.', 'Notes for each service: what it offers without a login, names, versions.',
+     ['Open every web port in a browser and read the source and the headers.', 'See what file shares and other services offer without a password.',
+      'Note every username, mail address and software version you see.', 'Do not guess passwords yet. First finish looking.']),
+    ('Find weak points', 'Compare what you saw with what is known to be weak.',
+     'Your notes on each service.', 'A short list of ideas, ranked.',
+     ['Look up each product and version for published flaws.', 'Look for anything open without a login: shares, admin pages, backups.',
+      'Check whether logins and data travel encrypted.', 'Rank the ideas: what is most likely, and what would hurt most?']),
+    ('Prove with the smallest step', 'Show that a weakness is real, and stop there.',
+     'The idea at the top of your list.', 'One confirmed finding with proof.',
+     ['Pick the proof that changes the least on the target.', 'Read exploit code before you run it.',
+      'Keep the output with the time and your address.', 'Stop when the point is proven. Do not look at private data.']),
+    ('Clean up and report', 'Leave the machine as you found it and tell the owner what you saw.',
+     'Your proof and your notes.', 'A machine without your leftovers and a short report.',
+     ['Remove every file, account and tool you put on the target.', 'Check that the services still work as before.',
+      'Write a summary in plain words, then each finding: where, what, proof, risk, fix.', 'Add what worked well, not only what was broken.']),
+    ('Retest', 'A fix counts when you have seen it work.',
+     'The report and the fix.', 'Each finding marked fixed, partly fixed or open, with the date.',
+     ['Repeat the exact steps of every finding after the fix.', 'Check that the fix opened nothing new next to it.',
+      'Mark each finding with its status and the date.', 'Keep the before and after evidence together.']),
+  ],
+  decide=[
+    ('You are not sure whether an address is yours to test.', 'It is not, until the owner says so in writing.'),
+    ('A scan answers from a machine you did not expect.', 'Stop the scan and check the address you typed.'),
+    ('A service stops answering after your test.', 'Note the time and tell the owner. Do not try to hide it.'),
+    ('You have two ideas and little time.', 'Take the one that changes less on the target.'),
+    ('The proof would need private data.', 'Choose another proof, or describe the step and stop before it.'),
+  ],
+  evidence=['The command or request, and its output, as text.', 'The time, your address and the address of the target.', 'A screenshot when the proof is something you see.', 'The steps in order, so that somebody else can repeat them.'],
+  report=['Summary in plain words.', 'What was in scope and when you tested.', 'Each finding: where, what, proof, risk, fix.', 'What worked well.', 'After the retest: the status of each finding.'],
+)
+METHOD = {'web': WEB, 'foundations': FND}
+
+# The test areas of a web application test: the category of the OWASP Web Security Testing Guide and our modules for it.
+AREAS = [
+  ('Information Gathering', '01'), ('Configuration and Deployment Management Testing', '20 21 23'), ('Identity Management Testing', '02'),
+  ('Authentication Testing', '02 04'), ('Authorization Testing', '05'), ('Session Management Testing', '03 08'),
+  ('Input Validation Testing', '06 07 09 10 11 12 13 15 16'), ('Testing for Error Handling', '24'), ('Testing for Weak Cryptography', '22'),
+  ('Business Logic Testing', '14 18'), ('Client-side Testing', '17 19'), ('API Testing', ''),
 ]
-
-# How the eight phases line up with three public guides. Section names as the guides use them.
+EXTRA = '25 26 27'
+# Our phases beside the sections of PTES and the parts of the OWASP guide. Only names that were checked; a dash where we name no counterpart.
 MAP = [
-  ('Scoping', 'Pre-engagement Interactions', 'Not a test category. The guide puts testing inside the development life cycle.', 'Planning'),
-  ('Recon', 'Intelligence Gathering', 'Information Gathering (WSTG-INFO)', 'Discovery'),
-  ('Mapping', 'Threat Modeling', 'Information Gathering: entry points, execution paths and architecture', 'Discovery'),
-  ('Testing', 'Vulnerability Analysis', 'The test categories from Configuration and Deployment Management to API Testing', 'Discovery: vulnerability analysis'),
-  ('Exploitation within the rules', 'Exploitation', 'Part of each test case', 'Attack'),
-  ('Evidence and clean-up', 'Post Exploitation', 'Not a named part of the guide', 'Attack, and notes kept for the report'),
-  ('Reporting', 'Reporting', 'Reporting', 'Reporting'),
-  ('Retest', 'Not a named section', 'Not a named part of the guide', 'Not a named phase'),
+  ('Scope and rules', 'Pre-engagement Interactions', ''), ('Recon', 'Intelligence Gathering', 'Information Gathering'), ('Map and model', 'Threat Modeling', 'Information Gathering'),
+  ('Test by area', 'Vulnerability Analysis', 'The test categories in the table above'), ('Prove within the rules', 'Exploitation', ''),
+  ('Evidence and clean-up', 'Post Exploitation', ''), ('Report', 'Reporting', 'Reporting'), ('Retest', '', ''),
 ]
 
 
 def build(g):
   H, e, rd, wr, D, hv = g['H'], g['e'], g['rd'], g['wr'], g['D'], g['hv']
   head, link, hdr, foot, plain, find = g['head'], g['link'], g['hdr'], g['foot'], g['plain'], g['find']
-  news, glass, J, T, href, KEYS = g['news'], g['glass'], g['J'], g['T'], g['href'], g['KEYS']
+  news, J, T, KEYS = g['news'], g['J'], g['T'], g['KEYS']
   import re
 
   css = rd(D + 'resources.css'); js = rd(D + 'resources.js')
   wr(H + 'assets/resources.css', css); wr(H + 'assets/resources.js', js)
   CV, JV = hv(css), hv(js)
 
-  def top(title, desc, path):
+  def page(path, title, desc, body, script=''):
     u = 'https://shellschool.net' + path
     h = re.sub(r'<title>.*?</title>', f'<title>{e(title)} | Shell School</title>', head)
     for a in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
@@ -89,65 +166,41 @@ def build(g):
       h = re.sub(rf'(<meta {a} content=")[^"]*', lambda m: m[1] + e(title) + ' | Shell School', h)
     h = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\1' + u, h)
     h = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\1' + u, h)
-    # the top bar: mark the Resources item as the current page
-    hd = hdr  # the Certifications and Resources dropdowns share one pattern from the lead; no per-page marker on the summary
-    return h, hd
-
-  def page(path, title, desc, body, script=''):
-    h, hd = top(title, desc, path)
     out = h + link.replace('\n</head>', f'\n<link rel="stylesheet" href="/assets/resources.css?v={CV}">\n</head>')
-    out += hd + body + '\n' + plain + '})();\n</script>\n' + script + find + '\n\n</body>\n</html>\n'
+    out += hdr + body + '\n' + plain + '})();\n</script>\n' + script + find + '\n\n</body>\n</html>\n'
     wr(H + path.strip('/') + '/index.html', out)
 
-  # ---- /resources/ : three tiles ----
-  ICON = {
-    'cmd': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg>',
-    'check': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-    'method': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 6H14a2 2 0 0 1 2 2v1.5M8.5 18H14a2 2 0 0 0 2-2v-1.5"/></svg>',
-  }
-  tiles = [
-    ('c1', ICON['cmd'], 'Commands', 'Every command you meet in the labs, explained, with examples you can copy. Opens in Foundations.', '/tracks/foundations/#/commands', 'Open commands'),
-    ('c2', ICON['check'], 'Checklists', 'The working order of a real job in each field, from scope to retest. Tick the steps as you go.', '/resources/checklists/', 'See checklists'),
-    ('c3', ICON['method'], 'Methodology', 'One method for every kind of engagement, from scoping to retest, and how it maps to PTES, OWASP and NIST.', '/resources/methodology/', 'Read the methodology'),
-  ]
-  th = ''.join(
-    f'<a class="rs-tile {c}" href="{u}"><span class="rs-ic">{ic}</span><h2>{e(name)}</h2><p>{e(desc)}</p><span class="rs-go">{e(go)} &rarr;</span></a>'
-    for c, ic, name, desc, u, go in tiles)
-  body = f'''
-<div class="wrap">
-  <main>
-  <nav class="rs-crumb" aria-label="You are here"><a href="/">Home</a> / Resources</nav>
-  <section class="rs-hero">
-    <h1>Resources</h1>
-    <p class="rs-lede">Three things to keep beside you while you learn: a command reference, a checklist for every field, and one methodology for the whole job.</p>
-  </section>
-  <section class="rs-tiles">{th}</section>
-  </main>
-</div>
-{foot}
-'''
-  page('/resources/', 'Resources', 'The command reference, the field checklists and the methodology of Shell School, in one place.', body)
+  def hero(h1, lede, sticker, crumb):
+    return (f'<nav class="rs-crumb" aria-label="You are here"><a href="/">Home</a> / {crumb}</nav>\n'
+            f'  <section class="rs-hero"><div><h1>{e(h1)}</h1><p class="rs-lede">{e(lede)}</p></div>'
+            f'<img class="rs-stk" src="/assets/resources/{sticker}.svg" width="320" height="320" alt=""></section>')
 
-  # ---- /resources/checklists/ : the track wall ----
-  wall = ''
-  for k in ['foundations'] + KEYS:
-    t = T(k); need = NEED(k, t['tier']); p = PTAG[need]
-    wall += (f'<li><button type="button" data-k="{k}" data-need="{need}">'
-             f'<img src="/assets/stickers/{k}.svg" width="320" height="320" alt="" loading="lazy">'
-             f'<b>{e(t["name"])}</b><span class="ptag {p[0]}"><span class="s">{p[2]}</span>{p[1]}</span></button></li>\n')
+  # /resources/ itself is gone: a small stub sends old links to the checklists
+  wr(H + 'resources/index.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Checklists | Shell School</title><meta name="robots" content="noindex"><link rel="canonical" href="https://shellschool.net/resources/checklists/"><meta http-equiv="refresh" content="0; url=/resources/checklists/"></head><body><p><a href="/resources/checklists/">The checklists are here.</a></p></body></html>')
+
+  def wall(kind):
+    out = ''
+    for k in ['foundations'] + KEYS:
+      t = T(k); img = f'<img src="/assets/stickers/{k}.svg" width="320" height="320" alt="" loading="lazy">'
+      if k not in OPEN:
+        out += f'<li class="soon"><div>{img}<b>{e(t["name"])}</b><small>{SOON}</small></div></li>\n'
+      elif kind == 'check':
+        p = PTAG[NEED[k]]
+        out += f'<li><button type="button" data-k="{k}" data-need="{NEED[k]}">{img}<b>{e(t["name"])}</b><span class="ptag {p[0]}"><span class="s">{p[2]}</span>{p[1]}</span></button></li>\n'
+      else:
+        out += f'<li><a href="/resources/methodology/{k}/">{img}<b>{e(t["name"])}</b><small class="go">Read</small></a></li>\n'
+    return out
+
+  # ---- /resources/checklists/ ----
   body = f'''
 <div class="wrap">
   <main>
-  <nav class="rs-crumb" aria-label="You are here"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Checklists</nav>
-  <section class="rs-hero">
-    <h1>Checklists</h1>
-    <p class="rs-lede">Pick a field. Each checklist is the working order of a real job in that field, from permission and recon to report and retest. Tick the steps as you do them; your ticks are saved in this browser.</p>
-  </section>
+  {hero('Checklists', 'The working order of a real job, from permission and recon to report and retest. Tick the steps as you do them; your ticks are saved in this browser.', 'checklists', 'Checklists')}
   <section class="rs-sec">
-    <h2>Pick a field</h2>
-    <p class="rs-sub">Foundations is free: a free account (Guest) is enough. The core tracks come with the Shell plan, and the specialist and practice tracks with Root.</p>
+    <h2>Pick a track</h2>
+    <p class="rs-sub">Two checklists are open today: Foundations, free with an account (Guest), and Web Application Security, with a paid plan. Each other track gets its checklist when its modules are built.</p>
     <ul class="rs-wall" id="rsWall">
-{wall}    </ul>
+{wall('check')}    </ul>
     <div class="rs-panel" id="rsPanel" aria-live="polite" hidden></div>
   </section>
   <section class="rs-end">
@@ -158,62 +211,98 @@ def build(g):
 </div>
 {foot}
 '''
-  page('/resources/checklists/', 'Checklists', 'A working checklist for every Shell School track, from scope and recon to report and retest.', body,
+  page('/resources/checklists/', 'Checklists', 'Working checklists for Shell School tracks, from scope and recon to report and retest. Foundations and Web Application Security are open.', body,
        script=f'<script src="/assets/resources.js?v={JV}" defer></script>\n')
 
-  # ---- /resources/methodology/ : the one methodology ----
-  flow = ''.join(
-    f'<li style="--c:{col}"><span class="n">{i}</span><b>{e(t)}</b><small>{e(why.split(".")[0])}</small></li>'
-    for i, (t, why, _, _, col, _) in enumerate(PHASES, 1))
-  io = '<div class="hd"><span>Phase</span><span>What goes in</span><span>What comes out</span></div>' + ''.join(
-    f'<div><h4>{e(t)}</h4><span><b>In</b>{e(gi)}</span><span><b>Out</b>{e(go)}</span></div>'
-    for t, _, gi, go, _, _ in PHASES)
-  steps = ''.join(
-    f'<section class="rs-step" style="--c:{col}"><h3><span class="n">{i}</span>{e(t)}</h3><p>{e(why)}</p><ul>' + ''.join(f'<li>{e(x)}</li>' for x in st) + '</ul></section>'
-    for i, (t, why, _, _, col, st) in enumerate(PHASES, 1))
-  rows = ''.join(
-    f'<tr><th scope="row">{e(ours)}</th><td>{e(ptes)}</td><td>{e(wstg)}</td><td>{e(nist)}</td></tr>'
-    for ours, ptes, wstg, nist in MAP)
-  loop = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.7 3H21"/><path d="M21 3v4h-4"/><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.7-3H3"/><path d="M3 21v-4h4"/></svg>'
+  # ---- /resources/methodology/ : the wall ----
   body = f'''
 <div class="wrap">
   <main>
-  <nav class="rs-crumb" aria-label="You are here"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Methodology</nav>
-  <section class="rs-hero">
-    <h1>Methodology</h1>
-    <p class="rs-lede">One order of work runs through every field. Learn it once and the checklists make sense: each is this method, shaped to a particular job.</p>
+  {hero('Methodology', 'Every track has its own method: the order of the work, what each phase needs and produces, and where you must decide. Free to read, no account needed.', 'methodology', 'Methodology')}
+  <section class="rs-sec">
+    <h2>Pick a track</h2>
+    <p class="rs-sub">Foundations and Web Application Security are written. Each other track gets its methodology when its modules are built.</p>
+    <ul class="rs-wall">
+{wall('method')}    </ul>
   </section>
-  <div class="rs-body">
-    <h2>The phases of an engagement</h2>
-    <p class="rs-sub">Eight phases, in order, for every kind of engagement: a web application, a network, a cloud account, a phone app, a building. The first sets the rules, the last checks the fixes.</p>
-    <div class="rs-flow" role="img" aria-label="The eight phases in order: {e(", ".join(p[0] for p in PHASES))}.">
-      <ol>{flow}</ol>
-    </div>
-    <p class="rs-loop">{loop} Testing, exploitation and evidence repeat: each proof teaches you something that sends you back to look again.</p>
-
-    <h2>What to do in each phase</h2>
-    <p class="rs-sub">The same moves in every field. The checklists fill in the tools and the details.</p>
-    <div class="rs-steps">{steps}</div>
-
-    <h2>What goes in and what comes out</h2>
-    <p class="rs-sub">A phase is done when it has produced the thing the next phase needs.</p>
-    <div class="rs-io">{io}</div>
-
-    <h2>How it maps to the standards</h2>
-    <p>The same work is described by three widely used guides. The names differ, the order is much the same. Use whichever your client asks for; the method does not change. Where a guide has no part of its own for a phase, the table says so.</p>
-    <div class="rs-mapwrap"><table class="rs-map">
-      <caption>Shell School phases lined up with PTES, the OWASP Web Security Testing Guide (stable, 4.2) and NIST SP 800-115.</caption>
-      <thead><tr><th scope="col">Shell School</th><th scope="col">PTES</th><th scope="col">OWASP WSTG</th><th scope="col">NIST SP 800-115</th></tr></thead>
-      <tbody>{rows}</tbody>
-    </table></div>
-    <p class="rs-note">PTES, the Penetration Testing Execution Standard, has seven main sections: pre-engagement interactions, intelligence gathering, threat modeling, vulnerability analysis, exploitation, post exploitation and reporting. The OWASP Web Security Testing Guide groups web tests into information gathering, configuration and deployment management, identity management, authentication, authorization, session management, input validation, error handling, weak cryptography, business logic, client-side and API testing, then reporting. NIST SP 800-115 describes four phases of a penetration test: planning, discovery, attack and reporting, with a loop from attack back to discovery.</p>
-  </div>
   <section class="rs-end">
-    <div><h2>See it in practice</h2><p>Each track checklist is this method applied to one field. Start with the Foundations checklist, which is free with an account.</p></div>
+    <div><h2>Method first, checklist second</h2><p>The methodology says why the work has this order. The checklist of the same track is the list you tick while you do it.</p><p><a class="btn btn-secondary" href="/resources/checklists/">See the checklists</a></p></div>
     {news}
   </section>
   </main>
 </div>
 {foot}
 '''
-  page('/resources/methodology/', 'Methodology', 'The phases of a penetration test, what each needs and produces, and how they map to PTES, OWASP WSTG and NIST SP 800-115.', body)
+  page('/resources/methodology/', 'Methodology', 'The method of each Shell School track, phase by phase. Foundations and Web Application Security are open.', body)
+
+  # ---- /resources/methodology/<track>/ ----
+  loop = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.7 3H21"/><path d="M21 3v4h-4"/><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.7-3H3"/><path d="M3 21v-4h4"/></svg>'
+  WM = {f'{i:02d}': m['n'] for i, m in enumerate(J['shellschool-web']['modules'], 1)}
+  mods = lambda s: ''.join(f'<span class="rs-mod"><b>{n}</b>{e(WM[n])}</span>' for n in s.split())
+  for k in OPEN:
+    M, t = METHOD[k], T(k); PH = M['phases']
+    flow = ''.join(f'<li style="--c:{COL[i]}"><span class="n">{i + 1}</span><b>{e(p[0])}</b></li>' for i, p in enumerate(PH))
+    steps = ''.join(f'<section class="rs-step" style="--c:{COL[i]}"><h3><span class="n">{i + 1}</span>{e(p[0])}</h3><p>{e(p[1])}</p><ul>' + ''.join(f'<li>{e(x)}</li>' for x in p[4]) + '</ul></section>' for i, p in enumerate(PH))
+    io = '<div class="hd"><span>Phase</span><span>What goes in</span><span>What comes out</span></div>' + ''.join(f'<div><h4>{e(p[0])}</h4><span><b>In</b>{e(p[2])}</span><span><b>Out</b>{e(p[3])}</span></div>' for p in PH)
+    dec = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in M['decide'])
+    li = lambda xs: ''.join(f'<li>{e(x)}</li>' for x in xs)
+    extra = ''
+    if k == 'web':
+      rows = ''.join(f'<tr><th scope="row">{e(a)}</th><td>{mods(m) if m else "Has its own track here: API Security."}</td></tr>' for a, m in AREAS)
+      mp = ''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b) or "&ndash;"}</td><td>{e(c) or "&ndash;"}</td></tr>' for a, b, c in MAP)
+      extra = f'''
+    <h2>The test areas</h2>
+    <p>Phase 4 goes through these areas in this order. They are the test categories of the OWASP Web Security Testing Guide; beside each stand the modules of this track that teach it.</p>
+    <div class="rs-mapwrap"><table class="rs-map rs-areas">
+      <thead><tr><th scope="col">Test area of the guide</th><th scope="col">Our modules</th></tr></thead>
+      <tbody>{rows}</tbody>
+    </table></div>
+    <p class="rs-note">Three modules go beyond the test categories: {mods(EXTRA)}</p>
+
+    <h2>How it maps to the standards</h2>
+    <p>Clients often ask which guide a test follows. The work is the same; the names differ.</p>
+    <div class="rs-mapwrap"><table class="rs-map">
+      <caption>Our phases beside the sections of the Penetration Testing Execution Standard (PTES) and the parts of the OWASP Web Security Testing Guide. A dash means we name no counterpart.</caption>
+      <thead><tr><th scope="col">Shell School</th><th scope="col">PTES</th><th scope="col">OWASP guide</th></tr></thead>
+      <tbody>{mp}</tbody>
+    </table></div>
+    <p class="rs-note">A third guide that clients name is NIST SP 800-115, the Technical Guide to Information Security Testing and Assessment. Read the guide your client names before the kick-off and use its words in the report.</p>'''
+    body = f'''
+<div class="wrap">
+  <main>
+  <nav class="rs-crumb" aria-label="You are here"><a href="/">Home</a> / <a href="/resources/methodology/">Methodology</a> / {e(t["name"])}</nav>
+  <section class="rs-hero"><div><h1>{e(M["title"])}</h1><p class="rs-lede">{e(M["lede"])}</p></div><img class="rs-stk" src="/assets/stickers/{k}.svg" width="320" height="320" alt=""></section>
+  <div class="rs-body">
+    <h2>The phases</h2>
+    <p class="rs-sub">{e(M["intro"])}</p>
+    <div class="rs-flow" role="img" aria-label="The phases in order: {e(", ".join(p[0] for p in PH))}."><ol>{flow}</ol></div>
+    <p class="rs-loop">{loop} A proof often shows you something new. Then you go back, look again and test again.</p>
+
+    <h2>What to do in each phase</h2>
+    <div class="rs-steps">{steps}</div>
+
+    <h2>What goes in and what comes out</h2>
+    <p class="rs-sub">A phase is done when it has produced what the next phase needs.</p>
+    <div class="rs-io">{io}</div>
+
+    <h2>Decision points</h2>
+    <p class="rs-sub">The moments where you stop and choose. Decide them before they happen.</p>
+    <dl class="rs-dec">{dec}</dl>
+
+    <h2>Evidence</h2>
+    <p class="rs-sub">For every finding, keep:</p>
+    <ul class="rs-list">{li(M["evidence"])}</ul>
+
+    <h2>The report</h2>
+    <p class="rs-sub">In this order:</p>
+    <ol class="rs-list">{li(M["report"])}</ol>{extra}
+  </div>
+  <section class="rs-end">
+    <div><h2>Do it with the checklist</h2><p>The {e(t["name"])} checklist is this method as a list to tick. {"It is free with an account." if k == "foundations" else "It comes with a paid plan."}</p><p><a class="btn btn-secondary" href="/resources/checklists/#{k}">Open the checklist</a></p></div>
+    {news}
+  </section>
+  </main>
+</div>
+{foot}
+'''
+    page(f'/resources/methodology/{k}/', M['title'], M['lede'], body)

@@ -288,8 +288,8 @@ def pricing():
         (f'The {len(spec)} specialist tracks, complete',f'{nm(spec)} modules',False,False,True),
         (f'The {len(zones)} practice zones',names(zones),False,False,True),
         ('Badges and certificates for modules','with an ID anybody can check',True,True,True),
-        ('Commands and methodology','',True,True,True),
-        ('Pentest checklists','from recon to report','Foundations','Core tracks','All tracks'),
+        ('Commands and methodology','Foundations and Web today, more with each track',True,True,True),
+        ('Pentest checklists','two today, more with each track','Foundations','+ Web','+ Web'),
         ('Saved progress, on computer and phone','nothing to install',True,True,True),
         ('Discount on exam passes','with a yearly plan',False,'15%','30%')])}</ul>
     </div>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web application test: the method | Shell School</title>
+<meta name="description" content="How a web application penetration test runs from the first call to the retest: eight phases, what each one needs and produces, where you must decide, what to keep as evidence and what goes in the report.">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<meta property="og:title" content="Web application test: the method | Shell School">
+<meta property="og:description" content="How a web application penetration test runs from the first call to the retest: eight phases, what each one needs and produces, where you must decide, what to keep as evidence and what goes in the report.">
+<meta property="og:image" content="https://shellschool.net/assets/icon-512.png">
+<meta property="og:url" content="https://shellschool.net/resources/methodology/web/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before first paint to avoid a flash of the wrong theme */
+  (function(){
+    try{
+      var saved = localStorage.getItem('ss-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    }catch(e){}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/pages.css?v=4f0ba811">
+<link rel="stylesheet" href="/assets/foot.css?v=715e4086">
+<link rel="stylesheet" href="/assets/resources.css?v=3ce5e452">
+</head><body>
+<div class="bg-grid"></div>
+
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>
+    <nav class="nav-main" aria-label="Main">
+      <a href="/#tracks">Tracks</a>
+      <details class="nav-dd"><summary>Certifications</summary><div><a href="/certifications/root-web/"><img src="/assets/certs/root-web.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-WEB</b>Rooted Web &amp; API Pentester</span></a><a href="/certifications/root-net/"><img src="/assets/certs/root-net.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-NET</b>Rooted Network Pentester</span></a><a href="/certifications/root-ad/"><img src="/assets/certs/root-ad.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-AD</b>Rooted Active Directory Pentester</span></a><a href="/certifications/root-cloud/"><img src="/assets/certs/root-cloud.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-CLOUD</b>Rooted Cloud Pentester</span></a><a href="/certifications/root-mobile/"><img src="/assets/certs/root-mobile.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-MOBILE</b>Rooted Mobile Pentester</span></a><a href="/certifications/root-device/"><img src="/assets/certs/root-device.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-DEVICE</b>Rooted Device Pentester</span></a><a href="/certifications/root-client/"><img src="/assets/certs/root-client.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-CLIENT</b>Rooted Desktop App Pentester</span></a><a href="/certifications/root-ai/"><img src="/assets/certs/root-ai.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-AI</b>Rooted AI Pentester</span></a><a href="/certifications/root-red/"><img src="/assets/certs/root-red.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-RED</b>Rooted Red Teamer</span></a></div></details>
+      <a href="/pricing/">Pricing</a>
+      <details class="nav-dd nav-res"><summary>Resources</summary><div><a href="/tracks/foundations/#/commands"><img src="/assets/resources/commands.svg" width="64" height="64" alt="" loading="lazy"><span><b>COMMANDS</b>Every command of the labs, explained</span></a><a href="/resources/checklists/"><img src="/assets/resources/checklists.svg" width="64" height="64" alt="" loading="lazy"><span><b>CHECKLISTS</b>A real job, step by step, track by track</span></a><a href="/resources/methodology/"><img src="/assets/resources/methodology.svg" width="64" height="64" alt="" loading="lazy"><span><b>METHODOLOGY</b>The method of each track, from scope to retest</span></a></div></details>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <div class="nav-side">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="/login/" class="nav-login" data-out>Log in</a>
+      <a href="/signup/" class="nav-cta" data-out>Join free</a>
+      <a href="/account/" class="nav-cta" data-in hidden>My profile</a>
+      <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
+      <a href="/#tracks">Tracks</a>
+      <a href="/certifications/root-web/">Certifications</a>
+      <a href="/pricing/">Pricing</a>
+      <span class="menu-h">Resources</span>
+      <a class="sub" href="/tracks/foundations/#/commands"><img src="/assets/resources/commands.svg" width="64" height="64" alt="" loading="lazy">Commands</a>
+      <a class="sub" href="/resources/checklists/"><img src="/assets/resources/checklists.svg" width="64" height="64" alt="" loading="lazy">Checklists</a>
+      <a class="sub" href="/resources/methodology/"><img src="/assets/resources/methodology.svg" width="64" height="64" alt="" loading="lazy">Methodology</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+        <button type="button" class="menu-theme">Dark or light</button>
+      </div></details>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+  <nav class="rs-crumb" aria-label="You are here"><a href="/">Home</a> / <a href="/resources/methodology/">Methodology</a> / Web Application Security</nav>
+  <section class="rs-hero"><div><h1>Web application test: the method</h1><p class="rs-lede">How a web application penetration test runs from the first call to the retest: eight phases, what each one needs and produces, where you must decide, what to keep as evidence and what goes in the report.</p></div><img class="rs-stk" src="/assets/stickers/web.svg" width="320" height="320" alt=""></section>
+  <div class="rs-body">
+    <h2>The phases</h2>
+    <p class="rs-sub">Eight phases, in order. The first sets the rules, the last checks the fixes. Testing, proof and evidence repeat for every part of the application.</p>
+    <div class="rs-flow" role="img" aria-label="The phases in order: Scope and rules, Recon, Map and model, Test by area, Prove within the rules, Evidence and clean-up, Report, Retest."><ol><li style="--c:#34E27A"><span class="n">1</span><b>Scope and rules</b></li><li style="--c:#4FC3F7"><span class="n">2</span><b>Recon</b></li><li style="--c:#8FA8FF"><span class="n">3</span><b>Map and model</b></li><li style="--c:#FFC53D"><span class="n">4</span><b>Test by area</b></li><li style="--c:#FF9A4D"><span class="n">5</span><b>Prove within the rules</b></li><li style="--c:#FF5A52"><span class="n">6</span><b>Evidence and clean-up</b></li><li style="--c:#C792FF"><span class="n">7</span><b>Report</b></li><li style="--c:#2ED3B7"><span class="n">8</span><b>Retest</b></li></ol></div>
+    <p class="rs-loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.7 3H21"/><path d="M21 3v4h-4"/><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.7-3H3"/><path d="M3 21v-4h4"/></svg> A proof often shows you something new. Then you go back, look again and test again.</p>
+
+    <h2>What to do in each phase</h2>
+    <div class="rs-steps"><section class="rs-step" style="--c:#34E27A"><h3><span class="n">1</span>Scope and rules</h3><p>Agree what is tested, with which accounts, when, and what is forbidden.</p><ul><li>Check that the person who signs owns the application or may speak for the owner. A hosting or cloud provider can need a second yes.</li><li>Write down the addresses, the environment (production, staging or test), the dates and the hours.</li><li>Ask for two accounts for each role. Without them you cannot test access between users.</li><li>Write down what is forbidden, for example load that could stop the service, mail to real customers or changes to real orders.</li><li>Agree how a critical finding and an accident are reported on the same day, and to whom.</li></ul></section><section class="rs-step" style="--c:#4FC3F7"><h3><span class="n">2</span>Recon</h3><p>Learn what the application runs on and what it exposes, with the lightest touch.</p><ul><li>Begin with public sources that send nothing to the target.</li><li>Then look at the hosts in scope: what answers, which server, framework and parts it shows.</li><li>Check every address you find against the scope before you touch it.</li><li>Keep the raw output with the time. The report needs it.</li></ul></section><section class="rs-step" style="--c:#8FA8FF"><h3><span class="n">3</span>Map and model</h3><p>Turn what you found into one list of everything to test, in the order of what matters.</p><ul><li>Use every function once for each role, with your proxy recording.</li><li>List the entry points: addresses, parameters, forms, headers, cookies, uploads and messages from other systems.</li><li>Draw how sign-up, login, session, reset and logout work, request by request.</li><li>Note where the application talks to other systems: payment, mail, storage, single sign-on.</li><li>Ask what an attacker would want here (money, personal data, the admin area) and test that first.</li></ul></section><section class="rs-step" style="--c:#FFC53D"><h3><span class="n">4</span>Test by area</h3><p>Go through the map area by area, so that nothing is skipped.</p><ul><li>Work through the test areas in a fixed order. The table below lists them with our modules.</li><li>Test by hand first. Let tools cover the breadth afterwards, at a speed the target can bear.</li><li>Treat every scanner result as a question. It becomes a finding when you have confirmed it yourself.</li><li>Write down what you tested and found sound. Coverage is part of the result.</li></ul></section><section class="rs-step" style="--c:#FF9A4D"><h3><span class="n">5</span>Prove within the rules</h3><p>Show that a weakness is real, with the smallest step the rules allow.</p><ul><li>Read the rules again before each proof: is this technique, on this system, at this hour, allowed?</li><li>Take the least harmful proof: your own second account, one record, one harmless value.</li><li>Stop when the point is proven. Do not read, copy or change data of real people.</li><li>Ask the contact before a step whose effect you cannot foresee.</li></ul></section><section class="rs-step" style="--c:#FF5A52"><h3><span class="n">6</span>Evidence and clean-up</h3><p>Record the proof so that others can repeat it, then leave the application as you found it.</p><ul><li>Save the request, the response and a screenshot for each proof, with host, account and time.</li><li>Mask passwords, tokens and personal data in what you keep, and store it encrypted.</li><li>Remove your uploads, test orders, test accounts and stored test values.</li><li>Give the owner a list of what you could not remove.</li></ul></section><section class="rs-step" style="--c:#C792FF"><h3><span class="n">7</span>Report</h3><p>Write it so that a manager understands the risk and a developer can fix it.</p><ul><li>Open with a summary in plain words: what was tested, the main risks, what to do first.</li><li>Write each finding with location, steps to repeat it, proof, impact and a fix.</li><li>Rate all findings on one agreed scale and explain each rating.</li><li>Say what was not tested and why. Send the report over a protected channel and talk it through.</li></ul></section><section class="rs-step" style="--c:#2ED3B7"><h3><span class="n">8</span>Retest</h3><p>Check that each fix works and that it opened nothing new.</p><ul><li>Repeat the original steps for every finding that was fixed.</li><li>Try one way around each fix: another route, another role, another spelling of the same input.</li><li>Look at what the fix changed nearby.</li><li>Update the report, then delete or hand over the data as agreed.</li></ul></section></div>
+
+    <h2>What goes in and what comes out</h2>
+    <p class="rs-sub">A phase is done when it has produced what the next phase needs.</p>
+    <div class="rs-io"><div class="hd"><span>Phase</span><span>What goes in</span><span>What comes out</span></div><div><h4>Scope and rules</h4><span><b>In</b>A request from somebody who may speak for the owner of the application.</span><span><b>Out</b>Signed rules of engagement, a list of hosts and environments, test accounts and contacts.</span></div><div><h4>Recon</h4><span><b>In</b>The scope and your permission.</span><span><b>Out</b>A list of hosts, technologies and versions, and of everything that is reachable.</span></div><div><h4>Map and model</h4><span><b>In</b>The recon picture and the test accounts.</span><span><b>Out</b>Every function, entry point and role in one table, with the sensitive ones marked.</span></div><div><h4>Test by area</h4><span><b>In</b>The map and the list of sensitive functions.</span><span><b>Out</b>A list of suspected weaknesses and a list of what you tested and found sound.</span></div><div><h4>Prove within the rules</h4><span><b>In</b>A suspected weakness.</span><span><b>Out</b>A confirmed finding and what it would give an attacker.</span></div><div><h4>Evidence and clean-up</h4><span><b>In</b>A confirmed finding and everything you added or changed.</span><span><b>Out</b>Proof with exact steps and time. A system without your leftovers.</span></div><div><h4>Report</h4><span><b>In</b>Your evidence, your notes and your coverage list.</span><span><b>Out</b>A report with summary, scope, findings, ratings and fixes.</span></div><div><h4>Retest</h4><span><b>In</b>The report and the fixes of the owner.</span><span><b>Out</b>Each finding marked fixed, partly fixed or open, with the date.</span></div></div>
+
+    <h2>Decision points</h2>
+    <p class="rs-sub">The moments where you stop and choose. Decide them before they happen.</p>
+    <dl class="rs-dec"><div><dt>You find an address that is not in the scope.</dt><dd>Do not touch it. Tell the contact and ask whether the scope is extended in writing.</dd></div><div><dt>A filter or firewall blocks your address.</dt><dd>Ask the contact. Whether the filter is part of the test or is opened for you is their choice, and the report says which one it was.</dd></div><div><dt>The application becomes slow or shows errors while you test.</dt><dd>Stop, note the time and what you sent, and call the contact.</dd></div><div><dt>You see data of real people.</dt><dd>Stop at the first record, mask it in your evidence and report it at once. That is enough proof.</dd></div><div><dt>You find signs that somebody else already broke in.</dt><dd>Stop testing that system and call the contact the same hour. This is an incident now and no longer your test.</dd></div><div><dt>A finding is critical.</dt><dd>Do not wait for the report. Use the same-day channel you agreed in the first phase.</dd></div><div><dt>Time runs out before the map is covered.</dt><dd>Finish the sensitive functions first and list the rest in the report as not tested.</dd></div></dl>
+
+    <h2>Evidence</h2>
+    <p class="rs-sub">For every finding, keep:</p>
+    <ul class="rs-list"><li>The exact request and the full response, as text.</li><li>A screenshot that shows the address, the account and the time.</li><li>The account and role you used, and the address you came from.</li><li>The steps in order, so that a developer can repeat them without you.</li><li>For a finding that was sound in the retest: the same request with the new answer.</li></ul>
+
+    <h2>The report</h2>
+    <p class="rs-sub">In this order:</p>
+    <ol class="rs-list"><li>Summary for managers: one page, no jargon.</li><li>Scope, dates, accounts and limits of the test.</li><li>How you worked, with the guide you followed.</li><li>Findings, the worst first: title, rating, location, steps, proof, impact, fix.</li><li>What was tested and found sound.</li><li>What was not tested and why.</li><li>After the retest: the status and date of every finding.</li></ol>
+    <h2>The test areas</h2>
+    <p>Phase 4 goes through these areas in this order. They are the test categories of the OWASP Web Security Testing Guide; beside each stand the modules of this track that teach it.</p>
+    <div class="rs-mapwrap"><table class="rs-map rs-areas">
+      <thead><tr><th scope="col">Test area of the guide</th><th scope="col">Our modules</th></tr></thead>
+      <tbody><tr><th scope="row">Information Gathering</th><td><span class="rs-mod"><b>01</b>Recon and fingerprinting</span></td></tr><tr><th scope="row">Configuration and Deployment Management Testing</th><td><span class="rs-mod"><b>20</b>CMS and framework testing</span><span class="rs-mod"><b>21</b>Misconfiguration and takeover</span><span class="rs-mod"><b>23</b>Outdated parts and supply chain</span></td></tr><tr><th scope="row">Identity Management Testing</th><td><span class="rs-mod"><b>02</b>Authentication attacks</span></td></tr><tr><th scope="row">Authentication Testing</th><td><span class="rs-mod"><b>02</b>Authentication attacks</span><span class="rs-mod"><b>04</b>JWT, OAuth and SSO attacks</span></td></tr><tr><th scope="row">Authorization Testing</th><td><span class="rs-mod"><b>05</b>Access control and IDOR</span></td></tr><tr><th scope="row">Session Management Testing</th><td><span class="rs-mod"><b>03</b>Session management</span><span class="rs-mod"><b>08</b>CSRF and clickjacking</span></td></tr><tr><th scope="row">Input Validation Testing</th><td><span class="rs-mod"><b>06</b>SQL and NoSQL injection</span><span class="rs-mod"><b>07</b>Cross-site scripting</span><span class="rs-mod"><b>09</b>SSRF</span><span class="rs-mod"><b>10</b>XXE and XML attacks</span><span class="rs-mod"><b>11</b>File upload and path traversal</span><span class="rs-mod"><b>12</b>Injection and deserialization</span><span class="rs-mod"><b>13</b>Server-side template injection</span><span class="rs-mod"><b>15</b>Smuggling, caching and CORS</span><span class="rs-mod"><b>16</b>Redirects and host headers</span></td></tr><tr><th scope="row">Testing for Error Handling</th><td><span class="rs-mod"><b>24</b>Errors, logging and alerting</span></td></tr><tr><th scope="row">Testing for Weak Cryptography</th><td><span class="rs-mod"><b>22</b>Broken cryptography</span></td></tr><tr><th scope="row">Business Logic Testing</th><td><span class="rs-mod"><b>14</b>Business logic flaws</span><span class="rs-mod"><b>18</b>Race conditions</span></td></tr><tr><th scope="row">Client-side Testing</th><td><span class="rs-mod"><b>17</b>DOM and client-side attacks</span><span class="rs-mod"><b>19</b>WebSockets and HTML5</span></td></tr><tr><th scope="row">API Testing</th><td>Has its own track here: API Security.</td></tr></tbody>
+    </table></div>
+    <p class="rs-note">Three modules go beyond the test categories: <span class="rs-mod"><b>25</b>Secure code review</span><span class="rs-mod"><b>26</b>WAF testing and bypass</span><span class="rs-mod"><b>27</b>Web pentest reporting</span></p>
+
+    <h2>How it maps to the standards</h2>
+    <p>Clients often ask which guide a test follows. The work is the same; the names differ.</p>
+    <div class="rs-mapwrap"><table class="rs-map">
+      <caption>Our phases beside the sections of the Penetration Testing Execution Standard (PTES) and the parts of the OWASP Web Security Testing Guide. A dash means we name no counterpart.</caption>
+      <thead><tr><th scope="col">Shell School</th><th scope="col">PTES</th><th scope="col">OWASP guide</th></tr></thead>
+      <tbody><tr><th scope="row">Scope and rules</th><td>Pre-engagement Interactions</td><td>&ndash;</td></tr><tr><th scope="row">Recon</th><td>Intelligence Gathering</td><td>Information Gathering</td></tr><tr><th scope="row">Map and model</th><td>Threat Modeling</td><td>Information Gathering</td></tr><tr><th scope="row">Test by area</th><td>Vulnerability Analysis</td><td>The test categories in the table above</td></tr><tr><th scope="row">Prove within the rules</th><td>Exploitation</td><td>&ndash;</td></tr><tr><th scope="row">Evidence and clean-up</th><td>Post Exploitation</td><td>&ndash;</td></tr><tr><th scope="row">Report</th><td>Reporting</td><td>Reporting</td></tr><tr><th scope="row">Retest</th><td>&ndash;</td><td>&ndash;</td></tr></tbody>
+    </table></div>
+    <p class="rs-note">A third guide that clients name is NIST SP 800-115, the Technical Guide to Information Security Testing and Assessment. Read the guide your client names before the kick-off and use its words in the report.</p>
+  </div>
+  <section class="rs-end">
+    <div><h2>Do it with the checklist</h2><p>The Web Application Security checklist is this method as a list to tick. It comes with a paid plan.</p><p><a class="btn btn-secondary" href="/resources/checklists/#web">Open the checklist</a></p></div>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/shellschool" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/shellschool', 'popupwindow')" class="subscribe-form" id="notify">
+      <label for="bd-email" class="subscribe-label">Get an email when a new module or track opens</label>
+      <div class="subscribe-row"><input type="email" name="email" id="bd-email" placeholder="you@example.com" required><input type="hidden" value="1" name="embed"><button type="submit" class="btn btn-primary">Subscribe</button></div>
+    </form>
+  </section>
+  </main>
+</div>
+<footer class="ft">
+  <canvas data-lines aria-hidden="true"></canvas>
+  <div class="ft-w">
+    <div class="ft-b">
+      <a class="ft-l" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a>
+      <p>Learn hacking in your browser.</p>
+      <div class="ft-s" aria-hidden="true"><img src="/assets/stickers/web.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/wireless.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/malware.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/dfir.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/redteam.svg" width="320" height="320" alt="" loading="lazy"></div>
+    </div>
+    <ul aria-labelledby="ft-1"><li id="ft-1">Learn</li><li><a href="/#tracks">All tracks</a></li><li><a href="/tracks/foundations/">Foundations</a></li><li><a href="/tracks/foundations/#/commands">Commands</a></li><li><a href="/resources/checklists/">Checklists</a></li><li><a href="/resources/methodology/">Methodology</a></li><li><a href="/certifications/root-web/">Certifications</a></li><li><a href="/pricing/">Pricing</a></li></ul>
+    <ul aria-labelledby="ft-2"><li id="ft-2">You</li><li><a href="/account/">My profile</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Join free</a></li><li><a href="/verify/">Check a certificate</a></li></ul>
+    <ul aria-labelledby="ft-3"><li id="ft-3">Community</li><li><a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a></li></ul>
+    <ul aria-labelledby="ft-4"><li id="ft-4">Rules</li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/certificate-policy.html">Certificate policy</a></li></ul>
+    <p class="ft-c"><span>&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</span><a href="mailto:hello@shellschool.net">hello@shellschool.net</a></p>
+  </div>
+</footer>
+<script src="/assets/lines.js?v=b562b848" defer></script>
+
+<script>
+(function(){
+  // ---- Theme toggle ----
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme') || 'dark';
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('ss-theme', next); }catch(e){}
+  });
+
+
+  // ---- Signed in? Show the account button instead of Log in and Join ----
+  try{ if(document.cookie.indexOf('ss-in=1') >= 0){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
+  document.querySelector('.menu-theme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
+  document.addEventListener('click', function(e){ var m = document.querySelector('.nav-menu[open]'); if(m && (!m.contains(e.target) || e.target.closest('.nav-menu a'))) m.open = false; });
+
+})();
+</script>
+<script src="/assets/find.js?v=34275aa3" defer></script>
+
+</body>
+</html>

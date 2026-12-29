@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First assessment of one machine: the method | Shell School</title>
+<meta name="description" content="The method for your first assessment of a single machine that you own or may test, such as a lab machine: eight phases from permission to retest, in the order of the Foundations track.">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<meta property="og:title" content="First assessment of one machine: the method | Shell School">
+<meta property="og:description" content="The method for your first assessment of a single machine that you own or may test, such as a lab machine: eight phases from permission to retest, in the order of the Foundations track.">
+<meta property="og:image" content="https://shellschool.net/assets/icon-512.png">
+<meta property="og:url" content="https://shellschool.net/resources/methodology/foundations/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  /* Set theme before first paint to avoid a flash of the wrong theme */
+  (function(){
+    try{
+      var saved = localStorage.getItem('ss-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    }catch(e){}
+  })();
+</script>
+<link rel="stylesheet" href="/assets/pages.css?v=4f0ba811">
+<link rel="stylesheet" href="/assets/foot.css?v=715e4086">
+<link rel="stylesheet" href="/assets/resources.css?v=3ce5e452">
+</head><body>
+<div class="bg-grid"></div>
+
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>
+    <nav class="nav-main" aria-label="Main">
+      <a href="/#tracks">Tracks</a>
+      <details class="nav-dd"><summary>Certifications</summary><div><a href="/certifications/root-web/"><img src="/assets/certs/root-web.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-WEB</b>Rooted Web &amp; API Pentester</span></a><a href="/certifications/root-net/"><img src="/assets/certs/root-net.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-NET</b>Rooted Network Pentester</span></a><a href="/certifications/root-ad/"><img src="/assets/certs/root-ad.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-AD</b>Rooted Active Directory Pentester</span></a><a href="/certifications/root-cloud/"><img src="/assets/certs/root-cloud.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-CLOUD</b>Rooted Cloud Pentester</span></a><a href="/certifications/root-mobile/"><img src="/assets/certs/root-mobile.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-MOBILE</b>Rooted Mobile Pentester</span></a><a href="/certifications/root-device/"><img src="/assets/certs/root-device.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-DEVICE</b>Rooted Device Pentester</span></a><a href="/certifications/root-client/"><img src="/assets/certs/root-client.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-CLIENT</b>Rooted Desktop App Pentester</span></a><a href="/certifications/root-ai/"><img src="/assets/certs/root-ai.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-AI</b>Rooted AI Pentester</span></a><a href="/certifications/root-red/"><img src="/assets/certs/root-red.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-RED</b>Rooted Red Teamer</span></a></div></details>
+      <a href="/pricing/">Pricing</a>
+      <details class="nav-dd nav-res"><summary>Resources</summary><div><a href="/tracks/foundations/#/commands"><img src="/assets/resources/commands.svg" width="64" height="64" alt="" loading="lazy"><span><b>COMMANDS</b>Every command of the labs, explained</span></a><a href="/resources/checklists/"><img src="/assets/resources/checklists.svg" width="64" height="64" alt="" loading="lazy"><span><b>CHECKLISTS</b>A real job, step by step, track by track</span></a><a href="/resources/methodology/"><img src="/assets/resources/methodology.svg" width="64" height="64" alt="" loading="lazy"><span><b>METHODOLOGY</b>The method of each track, from scope to retest</span></a></div></details>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <div class="nav-side">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="/login/" class="nav-login" data-out>Log in</a>
+      <a href="/signup/" class="nav-cta" data-out>Join free</a>
+      <a href="/account/" class="nav-cta" data-in hidden>My profile</a>
+      <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
+      <a href="/#tracks">Tracks</a>
+      <a href="/certifications/root-web/">Certifications</a>
+      <a href="/pricing/">Pricing</a>
+      <span class="menu-h">Resources</span>
+      <a class="sub" href="/tracks/foundations/#/commands"><img src="/assets/resources/commands.svg" width="64" height="64" alt="" loading="lazy">Commands</a>
+      <a class="sub" href="/resources/checklists/"><img src="/assets/resources/checklists.svg" width="64" height="64" alt="" loading="lazy">Checklists</a>
+      <a class="sub" href="/resources/methodology/"><img src="/assets/resources/methodology.svg" width="64" height="64" alt="" loading="lazy">Methodology</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+        <button type="button" class="menu-theme">Dark or light</button>
+      </div></details>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <main>
+  <nav class="rs-crumb" aria-label="You are here"><a href="/">Home</a> / <a href="/resources/methodology/">Methodology</a> / Foundations</nav>
+  <section class="rs-hero"><div><h1>First assessment of one machine: the method</h1><p class="rs-lede">The method for your first assessment of a single machine that you own or may test, such as a lab machine: eight phases from permission to retest, in the order of the Foundations track.</p></div><img class="rs-stk" src="/assets/stickers/foundations.svg" width="320" height="320" alt=""></section>
+  <div class="rs-body">
+    <h2>The phases</h2>
+    <p class="rs-sub">Eight phases, in order. The same shape as a professional job, at the size of one machine.</p>
+    <div class="rs-flow" role="img" aria-label="The phases in order: Permission and scope, Prepare, Discover, Look closer, Find weak points, Prove with the smallest step, Clean up and report, Retest."><ol><li style="--c:#34E27A"><span class="n">1</span><b>Permission and scope</b></li><li style="--c:#4FC3F7"><span class="n">2</span><b>Prepare</b></li><li style="--c:#8FA8FF"><span class="n">3</span><b>Discover</b></li><li style="--c:#FFC53D"><span class="n">4</span><b>Look closer</b></li><li style="--c:#FF9A4D"><span class="n">5</span><b>Find weak points</b></li><li style="--c:#FF5A52"><span class="n">6</span><b>Prove with the smallest step</b></li><li style="--c:#C792FF"><span class="n">7</span><b>Clean up and report</b></li><li style="--c:#2ED3B7"><span class="n">8</span><b>Retest</b></li></ol></div>
+    <p class="rs-loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 6.7 3H21"/><path d="M21 3v4h-4"/><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-6.7-3H3"/><path d="M3 21v-4h4"/></svg> A proof often shows you something new. Then you go back, look again and test again.</p>
+
+    <h2>What to do in each phase</h2>
+    <div class="rs-steps"><section class="rs-step" style="--c:#34E27A"><h3><span class="n">1</span>Permission and scope</h3><p>Know what you may touch before you touch it.</p><ul><li>Get the permission in writing, with a start and an end date.</li><li>Write down the name and address of the target, and what is next to it and out of scope.</li><li>Note who to call when something breaks.</li><li>Decide where your notes are kept and who may read them.</li></ul></section><section class="rs-step" style="--c:#4FC3F7"><h3><span class="n">2</span>Prepare</h3><p>A clean, known place to work from.</p><ul><li>Update your testing machine and take a snapshot of it.</li><li>Make one folder for the job: notes, scans, evidence, report.</li><li>Write the time before every action in your notes.</li><li>Check that you reach the target, and only the target.</li></ul></section><section class="rs-step" style="--c:#8FA8FF"><h3><span class="n">3</span>Discover</h3><p>What is this machine, and what does it show to the network?</p><ul><li>Look up the names and addresses that belong to the target.</li><li>Find the open ports, the common ones first and all of them afterwards.</li><li>Read what each service says about itself.</li><li>Save all output with the time.</li></ul></section><section class="rs-step" style="--c:#FFC53D"><h3><span class="n">4</span>Look closer</h3><p>One service at a time, from the outside in.</p><ul><li>Open every web port in a browser and read the source and the headers.</li><li>See what file shares and other services offer without a password.</li><li>Note every username, mail address and software version you see.</li><li>Do not guess passwords yet. First finish looking.</li></ul></section><section class="rs-step" style="--c:#FF9A4D"><h3><span class="n">5</span>Find weak points</h3><p>Compare what you saw with what is known to be weak.</p><ul><li>Look up each product and version for published flaws.</li><li>Look for anything open without a login: shares, admin pages, backups.</li><li>Check whether logins and data travel encrypted.</li><li>Rank the ideas: what is most likely, and what would hurt most?</li></ul></section><section class="rs-step" style="--c:#FF5A52"><h3><span class="n">6</span>Prove with the smallest step</h3><p>Show that a weakness is real, and stop there.</p><ul><li>Pick the proof that changes the least on the target.</li><li>Read exploit code before you run it.</li><li>Keep the output with the time and your address.</li><li>Stop when the point is proven. Do not look at private data.</li></ul></section><section class="rs-step" style="--c:#C792FF"><h3><span class="n">7</span>Clean up and report</h3><p>Leave the machine as you found it and tell the owner what you saw.</p><ul><li>Remove every file, account and tool you put on the target.</li><li>Check that the services still work as before.</li><li>Write a summary in plain words, then each finding: where, what, proof, risk, fix.</li><li>Add what worked well, not only what was broken.</li></ul></section><section class="rs-step" style="--c:#2ED3B7"><h3><span class="n">8</span>Retest</h3><p>A fix counts when you have seen it work.</p><ul><li>Repeat the exact steps of every finding after the fix.</li><li>Check that the fix opened nothing new next to it.</li><li>Mark each finding with its status and the date.</li><li>Keep the before and after evidence together.</li></ul></section></div>
+
+    <h2>What goes in and what comes out</h2>
+    <p class="rs-sub">A phase is done when it has produced what the next phase needs.</p>
+    <div class="rs-io"><div class="hd"><span>Phase</span><span>What goes in</span><span>What comes out</span></div><div><h4>Permission and scope</h4><span><b>In</b>A machine you own, or a written yes from its owner.</span><span><b>Out</b>The target, the dates and the forbidden actions, written down.</span></div><div><h4>Prepare</h4><span><b>In</b>Your own computer.</span><span><b>Out</b>An updated testing machine, one folder for the job and a notes file with times.</span></div><div><h4>Discover</h4><span><b>In</b>The target address.</span><span><b>Out</b>A table of open ports, services and versions.</span></div><div><h4>Look closer</h4><span><b>In</b>The table of services.</span><span><b>Out</b>Notes for each service: what it offers without a login, names, versions.</span></div><div><h4>Find weak points</h4><span><b>In</b>Your notes on each service.</span><span><b>Out</b>A short list of ideas, ranked.</span></div><div><h4>Prove with the smallest step</h4><span><b>In</b>The idea at the top of your list.</span><span><b>Out</b>One confirmed finding with proof.</span></div><div><h4>Clean up and report</h4><span><b>In</b>Your proof and your notes.</span><span><b>Out</b>A machine without your leftovers and a short report.</span></div><div><h4>Retest</h4><span><b>In</b>The report and the fix.</span><span><b>Out</b>Each finding marked fixed, partly fixed or open, with the date.</span></div></div>
+
+    <h2>Decision points</h2>
+    <p class="rs-sub">The moments where you stop and choose. Decide them before they happen.</p>
+    <dl class="rs-dec"><div><dt>You are not sure whether an address is yours to test.</dt><dd>It is not, until the owner says so in writing.</dd></div><div><dt>A scan answers from a machine you did not expect.</dt><dd>Stop the scan and check the address you typed.</dd></div><div><dt>A service stops answering after your test.</dt><dd>Note the time and tell the owner. Do not try to hide it.</dd></div><div><dt>You have two ideas and little time.</dt><dd>Take the one that changes less on the target.</dd></div><div><dt>The proof would need private data.</dt><dd>Choose another proof, or describe the step and stop before it.</dd></div></dl>
+
+    <h2>Evidence</h2>
+    <p class="rs-sub">For every finding, keep:</p>
+    <ul class="rs-list"><li>The command or request, and its output, as text.</li><li>The time, your address and the address of the target.</li><li>A screenshot when the proof is something you see.</li><li>The steps in order, so that somebody else can repeat them.</li></ul>
+
+    <h2>The report</h2>
+    <p class="rs-sub">In this order:</p>
+    <ol class="rs-list"><li>Summary in plain words.</li><li>What was in scope and when you tested.</li><li>Each finding: where, what, proof, risk, fix.</li><li>What worked well.</li><li>After the retest: the status of each finding.</li></ol>
+  </div>
+  <section class="rs-end">
+    <div><h2>Do it with the checklist</h2><p>The Foundations checklist is this method as a list to tick. It is free with an account.</p><p><a class="btn btn-secondary" href="/resources/checklists/#foundations">Open the checklist</a></p></div>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/shellschool" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/shellschool', 'popupwindow')" class="subscribe-form" id="notify">
+      <label for="bd-email" class="subscribe-label">Get an email when a new module or track opens</label>
+      <div class="subscribe-row"><input type="email" name="email" id="bd-email" placeholder="you@example.com" required><input type="hidden" value="1" name="embed"><button type="submit" class="btn btn-primary">Subscribe</button></div>
+    </form>
+  </section>
+  </main>
+</div>
+<footer class="ft">
+  <canvas data-lines aria-hidden="true"></canvas>
+  <div class="ft-w">
+    <div class="ft-b">
+      <a class="ft-l" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a>
+      <p>Learn hacking in your browser.</p>
+      <div class="ft-s" aria-hidden="true"><img src="/assets/stickers/web.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/wireless.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/malware.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/dfir.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/redteam.svg" width="320" height="320" alt="" loading="lazy"></div>
+    </div>
+    <ul aria-labelledby="ft-1"><li id="ft-1">Learn</li><li><a href="/#tracks">All tracks</a></li><li><a href="/tracks/foundations/">Foundations</a></li><li><a href="/tracks/foundations/#/commands">Commands</a></li><li><a href="/resources/checklists/">Checklists</a></li><li><a href="/resources/methodology/">Methodology</a></li><li><a href="/certifications/root-web/">Certifications</a></li><li><a href="/pricing/">Pricing</a></li></ul>
+    <ul aria-labelledby="ft-2"><li id="ft-2">You</li><li><a href="/account/">My profile</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Join free</a></li><li><a href="/verify/">Check a certificate</a></li></ul>
+    <ul aria-labelledby="ft-3"><li id="ft-3">Community</li><li><a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a></li></ul>
+    <ul aria-labelledby="ft-4"><li id="ft-4">Rules</li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/certificate-policy.html">Certificate policy</a></li></ul>
+    <p class="ft-c"><span>&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</span><a href="mailto:hello@shellschool.net">hello@shellschool.net</a></p>
+  </div>
+</footer>
+<script src="/assets/lines.js?v=b562b848" defer></script>
+
+<script>
+(function(){
+  // ---- Theme toggle ----
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme') || 'dark';
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem('ss-theme', next); }catch(e){}
+  });
+
+
+  // ---- Signed in? Show the account button instead of Log in and Join ----
+  try{ if(document.cookie.indexOf('ss-in=1') >= 0){ document.querySelectorAll('[data-out]').forEach(function(x){ x.hidden = true; }); document.querySelectorAll('[data-in]').forEach(function(x){ x.hidden = false; }); } }catch(e){}
+  document.querySelector('.menu-theme').addEventListener('click', function(){ document.getElementById('themeToggle').click(); });
+  document.addEventListener('click', function(e){ var m = document.querySelector('.nav-menu[open]'); if(m && (!m.contains(e.target) || e.target.closest('.nav-menu a'))) m.open = false; });
+
+})();
+</script>
+<script src="/assets/find.js?v=34275aa3" defer></script>
+
+</body>
+</html>

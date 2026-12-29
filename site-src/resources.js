@@ -66,6 +66,7 @@
         if (r.s === 401) return locked(d, 'out');
         if (r.s === 403 && d.error === 'plan') return locked(d, 'plan');
         if (d.phases) return locked(d, d.error === 'out' ? 'out' : 'plan');
+        if (r.s === 404) { panel.innerHTML = '<p class="rs-empty">This checklist comes with the modules of its track.</p>'; return; }
         panel.innerHTML = '<p class="rs-empty">This checklist could not be loaded right now. Please try again.</p>';
       })
       .catch(function () { panel.innerHTML = '<p class="rs-empty">This checklist could not be loaded right now. Please try again.</p>'; });
