@@ -277,10 +277,28 @@ def pricing():
   </section>
 
   <section>
+    <div class="pr-h"><h2>Compare the plans</h2></div>
+    <div class="pr-cmp-w"><table class="pr-cmp">
+      <thead><tr><th scope="col">What you get</th><th scope="col"><span class="ptag guest"><span class="s">&gt;</span>Guest</span></th><th scope="col"><span class="ptag shell"><span class="s">$</span>Shell</span></th><th scope="col" class="hi"><span class="ptag root"><span class="s">#</span>Root</span></th></tr></thead>
+      <tbody>{"".join('<tr><th scope="row">'+r[0]+(f'<small>{r[1]}</small>' if r[1] else '')+'</th>'+''.join(('<td'+(' class="hi"' if i==2 else '')+'>'+('<span class="y" aria-label="Yes"></span>' if v is True else '<span class="n" aria-label="No"></span>' if v is False else f'<b>{v}</b>')+'</td>') for i,v in enumerate(r[2:]))+'</tr>' for r in [
+        ('All of Foundations',f'{len(F)} modules, {nl("foundations")} labs',True,True,True),
+        ('Modules 1 and 2 of every track','a free start in all 27 other tracks',True,True,True),
+        (f'The {len(core)} core tracks, complete',f'{nm(core)} modules',False,True,True),
+        (f'The {len(spec)} specialist tracks, complete',f'{nm(spec)} modules',False,False,True),
+        (f'The {len(zones)} practice zones',names(zones),False,False,True),
+        ('Badges and certificates for modules','with an ID anybody can check',True,True,True),
+        ('Commands and methodology','',True,True,True),
+        ('Pentest checklists','from recon to report','Foundations','Core tracks','All tracks'),
+        ('Saved progress, on computer and phone','nothing to install',True,True,True),
+        ('Discount on exam passes','with a yearly plan',False,'15%','30%')])}</tbody>
+    </table></div>
+  </section>
+
+  <section>
     <div class="pr-h"><h2>Only here for a certificate?</h2><p>Buy an exam pass and skip the subscription. One price for each of the nine exams.</p></div>
     <div class="pr-pass">
       <div class="pr-pass-t"><p class="pr-prompt">exam@shellschool:~$<i></i></p><h3>Exam pass</h3><p class="pr-price"><b id="prPass">&nbsp;</b><span>once, for one exam</span></p>
-        <ul class="pr-list"><li>Every module the exam asks for<small>open for 6 months from the day you buy</small></li><li>One exam attempt<small>private targets, a clock and a report</small></li><li>A certificate with an ID anybody can check<small>when you pass</small></li></ul>
+        <ul class="pr-list"><li>Every module the exam asks for<small>open for 6 months from the day you buy</small></li><li>One exam attempt<small>private targets, a clock and a report</small></li><li>Cheaper with a yearly plan<small>15% off with Shell, 30% off with Root</small></li><li>A certificate with an ID anybody can check<small>when you pass</small></li></ul>
         <p class="pr-soon">Exams are not open yet. Nothing can be bought today.</p></div>
       <div class="pr-pass-x">{"".join(f'<a href="/certifications/{i}/"><img src="/assets/certs/{i}.svg" width="320" height="320" alt="" loading="lazy"><b>{i.upper()}</b></a>' for i,_ in EX)}</div>
     </div>
