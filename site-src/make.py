@@ -39,7 +39,7 @@ nl=lambda k:sum(m['labs'] for m in T(k)['modules'])
 state=lambda k:'Open now' if len(OPEN[k])==len(T(k)['modules']) else f'{len(OPEN[k])} module{"" if len(OPEN[k])==1 else "s"} open'
 def card(k,j):
     t=T(k); s3=short(k); x=next((a for a,b in EX if k in b.split()),None)
-    return f'<li data-k="{k}" data-j="{j}"{" class="+chr(34)+"now"+chr(34) if OPEN[k] else ""} style="--c:{COL[k]}"'+('' if j=='break' else ' hidden')+f'><a href="{href(k)}"><span class="pic"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="" loading="lazy">'+(f'<em>{state(k)}</em>' if OPEN[k] else '')+f'</span><span class="tb"><b>{e(t["name"])}</b><p>{e(t["description"])}.</p><ul class="top3">'+''.join(f'<li>{e(y)}</li>' for y in s3[:2])+f'<li>{len(s3)-2} more</li></ul><span class="tm"><i><strong>{len(t["modules"])}</strong> modules</i><i><strong>{nl(k)}</strong> labs</i><i class="h">{hours(nl(k)).replace("About ","")}</i>'+(lambda p:f'<span class="pl {p[0]}" title="Modules 1 and 2 are free. The {p[1]} plan opens the rest."><i>{p[2]}</i>{p[1]}</span>')(('shell','Shell','$') if t['tier']=='core' else ('root','Root','#'))+'</span></span></a></li>\n'
+    return f'<li data-k="{k}" data-j="{j}"{" class="+chr(34)+"now"+chr(34) if OPEN[k] else ""} style="--c:{COL[k]}"'+('' if j=='break' else ' hidden')+f'><a href="{href(k)}"><span class="pic"><img src="/assets/stickers/{k}.svg" width="320" height="320" alt="" loading="lazy">'+(f'<em>{state(k)}</em>' if OPEN[k] else '')+f'</span><span class="tb"><b>{e(t["name"])}</b><p>{e(t["description"])}.</p><ul class="top3">'+''.join(f'<li>{e(y)}</li>' for y in s3[:2])+f'<li>{len(s3)-2} more</li></ul><span class="tm"><i><strong>{len(t["modules"])}</strong> modules</i><i><strong>{nl(k)}</strong> labs</i><i class="h">{hours(nl(k)).replace("About ","")}</i>'+(lambda p:f'<span class="ptag {p[0]}" title="Modules 1 and 2 are free. The {p[1]} plan opens the rest."><span class="s">{p[2]}</span>{p[1]}</span>')(('shell','Shell','$') if t['tier']=='core' else ('root','Root','#'))+'</span></span></a></li>\n'
 CARDS=''.join(card(k,j) for j,_,x in JOBS for k in x.split())
 FAN={'break':'network web redteam','cloud':'k8s cloud llm','devices':'android iot firmware','software':'re malware binexp','catch':'dfir detection darknet','zones':'cves tools field'}
 CATS=''.join(f'<button class="cat" type="button" data-j="{j}" data-d="{e(CAT[j][1])}" style="--c:{CAT[j][0]}" aria-pressed="{"true" if j=="break" else "false"}"><span class="fan">'+''.join(f'<img src="/assets/stickers/{k}.svg" width="320" height="320" alt="">' for k in FAN[j].split())+f'</span><b>{n}</b><small>{len(x.split())} tracks</small></button>\n' for j,n,x in JOBS)
@@ -225,7 +225,7 @@ def pricing():
   <section class="pr-plans" aria-label="Plans">
     <article class="pr-plan guest">
       <p class="pr-prompt">guest@shellschool:~$<i></i></p>
-      <h2>Guest</h2>
+      <h2>Guest <span class="ptag guest"><span class="s">&gt;</span>Guest</span></h2>
       <p class="pr-for">Find out whether security is for you, and build the basics properly.</p>
       <p class="pr-price"><b>Free</b><span>no card needed</span></p>
       <p class="pr-note">Free stays free. There is no trial that runs out.</p>
@@ -239,7 +239,7 @@ def pricing():
     </article>
     <article class="pr-plan shell">
       <p class="pr-prompt">you@shellschool:~$<i></i></p>
-      <h2>Shell</h2>
+      <h2>Shell <span class="ptag shell"><span class="s">$</span>Shell</span></h2>
       <p class="pr-for">The main path of a penetration tester, from the first web page to a whole company.</p>
       <p class="pr-price"><b>&nbsp;</b><span></span></p>
       <p class="pr-note"></p>
@@ -253,7 +253,7 @@ def pricing():
     </article>
     <article class="pr-plan root">
       <p class="pr-prompt">root@shellschool:~#<i></i></p>
-      <h2>Root</h2>
+      <h2>Root <span class="ptag root"><span class="s">#</span>Root</span></h2>
       <p class="pr-for">Every track, every practice zone. Nothing on Shell School stays locked.</p>
       <p class="pr-price"><b>&nbsp;</b><span></span></p>
       <p class="pr-note"></p>
@@ -270,9 +270,9 @@ def pricing():
   <section>
     <div class="pr-h"><h2>What each plan opens</h2><p>Tracks open one after another. A plan always includes every open module of its tracks, and the first two modules of each track stay free for everybody.</p></div>
     <div class="pr-rows">
-      <div class="pr-row guest"><div><h3 data-s="&gt;">Guest</h3><p>Free with an account.</p></div><ul class="pr-chips">{chip('foundations')}<li class="plus"><span><b>+ 2 modules</b><small>the first two of each of the {len(core+spec+zones)} other tracks</small></span></li></ul></div>
-      <div class="pr-row shell"><div><h3 data-s="$">Shell</h3><p>Guest, and the {len(core)} core tracks complete.</p></div><ul class="pr-chips">{chips(core)}</ul></div>
-      <div class="pr-row root"><div><h3 data-s="#">Root</h3><p>Shell, and the {len(spec)} specialist tracks and {len(zones)} practice zones.</p></div><ul class="pr-chips">{chips(zones+spec)}</ul></div>
+      <div class="pr-row guest"><div><h3><span class="ptag big guest"><span class="s">&gt;</span>Guest</span></h3><p>Free with an account.</p></div><ul class="pr-chips">{chip('foundations')}<li class="plus"><span><b>+ 2 modules</b><small>the first two of each of the {len(core+spec+zones)} other tracks</small></span></li></ul></div>
+      <div class="pr-row shell"><div><h3><span class="ptag big shell"><span class="s">$</span>Shell</span></h3><p>Guest, and the {len(core)} core tracks complete.</p></div><ul class="pr-chips">{chips(core)}</ul></div>
+      <div class="pr-row root"><div><h3><span class="ptag big root"><span class="s">#</span>Root</span></h3><p>Shell, and the {len(spec)} specialist tracks and {len(zones)} practice zones.</p></div><ul class="pr-chips">{chips(zones+spec)}</ul></div>
     </div>
   </section>
 

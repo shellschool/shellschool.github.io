@@ -4,9 +4,9 @@
   if(!/(?:^|;\s*)ss-in=1/.test(document.cookie)){ try{ localStorage.removeItem('ss-me'); }catch(e){} return; }
   function draw(m){
     if(!m || !m.n) return; var first = String(m.n).trim().split(/\s+/)[0].slice(0, 18), pic = /^[a-z0-9-]+$/.test(m.a || '') ? m.a : 'foundations';
-    document.querySelectorAll('a.nav-cta[data-in]').forEach(function(a){ var i = document.createElement('img'), s = document.createElement('span'); i.src = '/assets/stickers/' + pic + '.svg'; i.alt = ''; i.width = 30; i.height = 30; s.textContent = first; a.textContent = ''; a.append(i, s); a.classList.add('nav-who'); a.setAttribute('aria-label', 'My profile, ' + m.n); });
+    document.querySelectorAll('a.nav-cta[data-in]').forEach(function(a){ var i = document.createElement('img'), s = document.createElement('span'); i.src = '/assets/stickers/' + pic + '.svg'; i.alt = ''; i.width = 30; i.height = 30; s.textContent = first; a.textContent = ''; a.append(i, s); if(m.p){ var g = document.createElement('span'); g.className = 'ps ' + m.p; g.textContent = m.p === 'root' ? '#' : m.p === 'shell' ? '$' : '>'; g.title = (m.p === 'root' ? 'Root' : m.p === 'shell' ? 'Shell' : 'Guest') + ' plan'; a.append(g); } a.classList.add('nav-who'); a.setAttribute('aria-label', 'My profile, ' + m.n); });
   }
   var c = null; try{ c = JSON.parse(localStorage.getItem('ss-me')); }catch(e){}
-  if(c) draw(c); if(c && Date.now() - c.t < 6e5 && !/^\/account/.test(location.pathname)) return;
-  fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){ if(d && d.step === 'in' && d.me){ var m = { n: d.me.name, a: d.me.avatar, t: Date.now() }; try{ localStorage.setItem('ss-me', JSON.stringify(m)); }catch(e){} draw(m); } }).catch(function(){});
+  if(c) draw(c); if(c && c.p && Date.now() - c.t < 6e5 && !/^\/account/.test(location.pathname)) return;
+  fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' }).then(function(r){ return r.json(); }).then(function(d){ if(d && d.step === 'in' && d.me){ var m = { n: d.me.name, a: d.me.avatar, t: Date.now(), p: (d.me.plan === 'paid' && (!d.me.plan_until || new Date(d.me.plan_until) > new Date())) || (d.me.role && d.me.role !== 'learner') ? 'root' : 'guest' }; try{ localStorage.setItem('ss-me', JSON.stringify(m)); }catch(e){} draw(m); } }).catch(function(){});
 })();

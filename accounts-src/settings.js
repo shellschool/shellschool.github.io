@@ -55,5 +55,5 @@ function data(n, me) {
 }
 export function settings(me, n, again) {
   const paid = me.plan === 'paid' && (!me.plan_until || new Date(me.plan_until) > new Date());
-  return h('div.settings', {}, profile(me, n, again), email(me, n, again), password(me, n, again), twoStep(me, n, again), devices(n), activity(), sec('Plan', paid ? `Paid${me.plan_until ? `, until ${day(me.plan_until)}` : ''}. All open tracks are unlocked.` : 'Free. All Foundations labs are included. Paid tracks are coming later.'), data(n, me));
+  return h('div.settings', {}, profile(me, n, again), email(me, n, again), password(me, n, again), twoStep(me, n, again), devices(n), activity(), sec('Plan', paid ? `Root${me.plan_until ? `, until ${day(me.plan_until)}` : ''}. Everything that is open is unlocked.` : 'Guest. All of Foundations and the first two modules of every other track are included.'), data(n, me));
 }
