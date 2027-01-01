@@ -546,5 +546,15 @@
 "tasks": 190,
 "id": "27-web-pentest-reporting",
 "track": "Web Application Security"
+},
+"web-25": {
+"name": "Secure code review",
+"short": "Code review",
+"color": "#C9E64A",
+"skills": "Reading source for web flaws: from input to danger, by hand and by tool (SAST).",
+"labs": 17,
+"tasks": 230,
+"id": "25-secure-code-review",
+"track": "Web Application Security"
 }
 }
