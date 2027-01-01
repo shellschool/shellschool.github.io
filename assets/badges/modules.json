@@ -416,5 +416,45 @@
 "tasks": 205,
 "id": "15-smuggling-caching-and-cors",
 "track": "Web Application Security"
+},
+"web-07": {
+"name": "Cross-site scripting",
+"short": "XSS",
+"color": "#FF9A4D",
+"skills": "Script in somebody else's browser: finding it, proving it, stopping it (XSS).",
+"labs": 17,
+"tasks": 200,
+"id": "07-cross-site-scripting",
+"track": "Web Application Security"
+},
+"web-16": {
+"name": "Redirects and host headers",
+"short": "Redirects",
+"color": "#FFC53D",
+"skills": "Links, host names and parameters that lead somewhere else.",
+"labs": 14,
+"tasks": 186,
+"id": "16-redirects-and-host-headers",
+"track": "Web Application Security"
+},
+"web-18": {
+"name": "Race conditions",
+"short": "Race",
+"color": "#FF8FB8",
+"skills": "Two requests in the same moment, and pages cached for the wrong person.",
+"labs": 14,
+"tasks": 177,
+"id": "18-race-conditions",
+"track": "Web Application Security"
+},
+"web-20": {
+"name": "CMS and framework testing",
+"short": "CMS testing",
+"color": "#FF6B63",
+"skills": "WordPress, Drupal, Laravel, Spring, Django and Node with their own habits.",
+"labs": 17,
+"tasks": 220,
+"id": "20-cms-and-framework-testing",
+"track": "Web Application Security"
 }
 }
