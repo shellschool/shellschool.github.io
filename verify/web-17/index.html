@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin">
+<title>Certificate check | Shell School</title>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Shell School"><meta property="og:title" content="DOM and client-side attacks certificate, Shell School"><meta property="og:description" content="Every lab finished. Bugs that live only in the browser: sources, sinks and shared objects."><meta property="og:image" content="https://shellschool.net/assets/share/web-17.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<!--css--><link rel="stylesheet" href="/assets/shell.css?v=0dca7e12">
+<link rel="stylesheet" href="/assets/foot.css?v=715e4086"><!--/css-->
+<link rel="stylesheet" href="/assets/accounts/account.css?v=f5678a41">
+<script src="/assets/accounts/theme.js"></script>
+</head>
+<body data-page="verify">
+<!--top--><div class="bg-grid"></div>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/"><span class="glyph">&gt;_</span><span>Shell<span class="school">School</span></span></a>
+    <nav class="nav-main" aria-label="Main">
+      <a href="/#tracks">Tracks</a>
+      <details class="nav-dd"><summary>Certifications</summary><div><a href="/certifications/root-web/"><img src="/assets/certs/root-web.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-WEB</b>Rooted Web &amp; API Pentester</span></a><a href="/certifications/root-net/"><img src="/assets/certs/root-net.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-NET</b>Rooted Network Pentester</span></a><a href="/certifications/root-ad/"><img src="/assets/certs/root-ad.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-AD</b>Rooted Active Directory Pentester</span></a><a href="/certifications/root-cloud/"><img src="/assets/certs/root-cloud.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-CLOUD</b>Rooted Cloud Pentester</span></a><a href="/certifications/root-mobile/"><img src="/assets/certs/root-mobile.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-MOBILE</b>Rooted Mobile Pentester</span></a><a href="/certifications/root-device/"><img src="/assets/certs/root-device.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-DEVICE</b>Rooted Device Pentester</span></a><a href="/certifications/root-client/"><img src="/assets/certs/root-client.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-CLIENT</b>Rooted Desktop App Pentester</span></a><a href="/certifications/root-ai/"><img src="/assets/certs/root-ai.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-AI</b>Rooted AI Pentester</span></a><a href="/certifications/root-red/"><img src="/assets/certs/root-red.svg" width="64" height="64" alt="" loading="lazy"><span><b>ROOT-RED</b>Rooted Red Teamer</span></a></div></details>
+      <a href="/pricing/">Pricing</a>
+      <details class="nav-dd nav-res"><summary>Resources</summary><div><a href="/tracks/foundations/#/commands"><img src="/assets/resources/commands.svg" width="64" height="64" alt="" loading="lazy"><span><b>COMMANDS</b>Every command of the labs, explained</span></a><a href="/resources/checklists/"><img src="/assets/resources/checklists.svg" width="64" height="64" alt="" loading="lazy"><span><b>CHECKLISTS</b>A real job, step by step, track by track</span></a><a href="/resources/methodology/"><img src="/assets/resources/methodology.svg" width="64" height="64" alt="" loading="lazy"><span><b>METHODOLOGY</b>The method of each track, from scope to retest</span></a></div></details>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <div class="nav-side">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light mode" type="button">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="/login/" class="nav-login" data-out>Log in</a>
+      <a href="/signup/" class="nav-cta" data-out>Join free</a>
+      <a href="/account/" class="nav-cta" data-in hidden>My profile</a>
+      <details class="nav-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div>
+      <a href="/#tracks">Tracks</a>
+      <a href="/certifications/root-web/">Certifications</a>
+      <a href="/pricing/">Pricing</a>
+      <span class="menu-h">Resources</span>
+      <a class="sub" href="/tracks/foundations/#/commands"><img src="/assets/resources/commands.svg" width="64" height="64" alt="" loading="lazy">Commands</a>
+      <a class="sub" href="/resources/checklists/"><img src="/assets/resources/checklists.svg" width="64" height="64" alt="" loading="lazy">Checklists</a>
+      <a class="sub" href="/resources/methodology/"><img src="/assets/resources/methodology.svg" width="64" height="64" alt="" loading="lazy">Methodology</a>
+      <a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Community</a>
+        <button type="button" class="menu-theme">Dark or light</button>
+      </div></details>
+    </div>
+  </div>
+</header><!--/top-->
+<div class="wrap">
+<main>
+<div id="app" aria-live="polite"><p class="sub">Loading...</p><noscript><p class="sub">This page needs JavaScript.</p></noscript></div>
+
+</main>
+</div>
+<!--foot--><footer class="ft">
+  <canvas data-lines aria-hidden="true"></canvas>
+  <div class="ft-w">
+    <div class="ft-b">
+      <a class="ft-l" href="/"><i>&gt;_</i><span>Shell<b>School</b></span></a>
+      <p>Learn hacking in your browser.</p>
+      <div class="ft-s" aria-hidden="true"><img src="/assets/stickers/web.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/wireless.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/malware.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/dfir.svg" width="320" height="320" alt="" loading="lazy"><img src="/assets/stickers/redteam.svg" width="320" height="320" alt="" loading="lazy"></div>
+    </div>
+    <ul aria-labelledby="ft-1"><li id="ft-1">Learn</li><li><a href="/#tracks">All tracks</a></li><li><a href="/tracks/foundations/">Foundations</a></li><li><a href="/tracks/foundations/#/commands">Commands</a></li><li><a href="/resources/checklists/">Checklists</a></li><li><a href="/resources/methodology/">Methodology</a></li><li><a href="/certifications/root-web/">Certifications</a></li><li><a href="/pricing/">Pricing</a></li></ul>
+    <ul aria-labelledby="ft-2"><li id="ft-2">You</li><li><a href="/account/">My profile</a></li><li><a href="/login/">Log in</a></li><li><a href="/signup/">Join free</a></li><li><a href="/verify/">Check a certificate</a></li></ul>
+    <ul aria-labelledby="ft-3"><li id="ft-3">Community</li><li><a href="https://discord.gg/6eKJEcJVRJ" target="_blank" rel="noopener">Discord</a></li><li><a href="https://www.youtube.com/@shellschoolnet" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://github.com/shellschool" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://buttondown.com/shellschool" target="_blank" rel="noopener">Newsletter</a></li></ul>
+    <ul aria-labelledby="ft-4"><li id="ft-4">Rules</li><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/disclaimer.html">Disclaimer</a></li><li><a href="/certificate-policy.html">Certificate policy</a></li></ul>
+    <p class="ft-c"><span>&copy; 2026 Shell School. Labs and curriculum are MIT-licensed, repo by repo. Authorised testing only: all targets are fictional.</span><a href="mailto:hello@shellschool.net">hello@shellschool.net</a></p>
+  </div>
+</footer>
+<script src="/assets/lines.js?v=b562b848" defer></script>
+<script src="/assets/shell.js?v=81cf5b7d" defer></script>
+<script src="/assets/find.js?v=34275aa3" defer></script><!--/foot-->
+<script type="module" src="/assets/accounts/app.js?v=f5678a41"></script>
+</body>
+</html>

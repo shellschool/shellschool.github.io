@@ -456,5 +456,95 @@
 "tasks": 220,
 "id": "20-cms-and-framework-testing",
 "track": "Web Application Security"
+},
+"web-14": {
+"name": "Business logic flaws",
+"short": "Logic flaws",
+"color": "#8FA8FF",
+"skills": "Every request is valid, only the idea is wrong.",
+"labs": 16,
+"tasks": 212,
+"id": "14-business-logic-flaws",
+"track": "Web Application Security"
+},
+"web-17": {
+"name": "DOM and client-side attacks",
+"short": "DOM attacks",
+"color": "#FF9A4D",
+"skills": "Bugs that live only in the browser: sources, sinks and shared objects.",
+"labs": 16,
+"tasks": 201,
+"id": "17-dom-and-client-side-attacks",
+"track": "Web Application Security"
+},
+"web-19": {
+"name": "WebSockets and HTML5",
+"short": "WebSockets",
+"color": "#C792FF",
+"skills": "Live connections, workers, storage and other new browser powers.",
+"labs": 14,
+"tasks": 186,
+"id": "19-websockets-and-html5",
+"track": "Web Application Security"
+},
+"web-21": {
+"name": "Misconfiguration and takeover",
+"short": "Misconfig",
+"color": "#2ED3B7",
+"skills": "Defaults, headers, open storage and names that point to nothing.",
+"labs": 15,
+"tasks": 190,
+"id": "21-misconfiguration-and-takeover",
+"track": "Web Application Security"
+},
+"web-22": {
+"name": "Broken cryptography",
+"short": "Weak crypto",
+"color": "#34E27A",
+"skills": "Weak randomness, padding errors and keys in the wrong place.",
+"labs": 15,
+"tasks": 187,
+"id": "22-broken-cryptography",
+"track": "Web Application Security"
+},
+"web-23": {
+"name": "Outdated parts and supply chain",
+"short": "Supply chain",
+"color": "#4FC3F7",
+"skills": "Libraries, build steps and outside scripts you ship as your own.",
+"labs": 15,
+"tasks": 203,
+"id": "23-outdated-parts-and-supply-chain",
+"track": "Web Application Security"
+},
+"web-24": {
+"name": "Errors, logging and alerting",
+"short": "Error logs",
+"color": "#8FA8FF",
+"skills": "What a site says when it breaks, and what it should write down.",
+"labs": 14,
+"tasks": 182,
+"id": "24-errors-logging-and-alerting",
+"track": "Web Application Security"
+},
+"web-26": {
+"name": "WAF testing and bypass",
+"short": "WAF bypass",
+"color": "#FFC53D",
+"skills": "What a filter sees, what it misses and Burp for hard targets.",
+"labs": 16,
+"tasks": 182,
+"id": "26-waf-testing-and-bypass",
+"track": "Web Application Security"
+},
+"web-27": {
+"name": "Web pentest reporting",
+"short": "Reporting",
+"color": "#FF9A4D",
+"skills": "Findings, evidence and advice that a developer can use on Monday.",
+"labs": 15,
+"tasks": 190,
+"id": "27-web-pentest-reporting",
+"track": "Web Application Security"
 }
 }
